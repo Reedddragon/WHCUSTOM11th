@@ -1,43 +1,177 @@
-name: Inspect Chaos restoration details
+name: Restore Chaos Terminator datasheets
 on:
   push:
     branches: [repair/chaos-terminator-restore]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  inspect:
+  restore:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 1
       - shell: bash
         run: |
           set -euo pipefail
           git fetch --depth=1 origin backup-before-bsdata-sync-2026-10-25
           git show 'FETCH_HEAD:Chaos - Chaos Space Marines.json' > /tmp/old.json
           python3 - <<'PY'
-          import json
-          a=json.load(open('Chaos - Chaos Space Marines.json'))['catalogue']; b=json.load(open('/tmp/old.json'))['catalogue']
-          names={'Chaos Terminator Squad','Obliterators','Mutilators','Abaddon the Despoiler','Chaos Lord in Terminator Armour','Sorcerer in Terminator Armour','Kravek Morne','Warsmith','Siegebreaker','Tyrant Siege Terminators'}
+          import json, copy, re, pathlib, collections
+          p=pathlib.Path('Chaos - Chaos Space Marines.json')
+          raw=p.read_bytes().decode('utf-8')
+          original=json.loads(raw); revised=copy.deepcopy(original)
+          a=revised['catalogue']; b=json.load(open('/tmp/old.json'))['catalogue']
+          aa={x['name']:x for x in a['sharedSelectionEntries']}
+          bb={x['name']:x for x in b['sharedSelectionEntries']}
+          names={'Chaos Terminator Squad','Obliterators','Mutilators','Abaddon the Despoiler','Chaos Lord in Terminator Armour','Sorcerer in Terminator Armour','Kravek Morne'}
+          assert names <= aa.keys() and names <= bb.keys()
+          orig={x['name']:x for x in original['catalogue']['sharedSelectionEntries']}
           def walk(x):
               if isinstance(x,dict):
                   yield x
                   for v in x.values(): yield from walk(v)
               elif isinstance(x,list):
                   for v in x: yield from walk(v)
-          for label,d in [('MAIN',a),('OLD',b)]:
-              print('CATALOGUE',label)
-              for e in d['sharedSelectionEntries']:
-                  if e['name'] not in names: continue
-                  print('UNIT',e['name'])
-                  if 'associations' in e: print('ASSOC',json.dumps(e['associations']))
-                  if 'Sorcerer' in e['name']: print('LINKS',json.dumps(e.get('infoLinks')),json.dumps([x for x in e.get('profiles',[]) if x['name'] in ['Leader','Support']]))
-                  if e['name'] in ['Obliterators','Mutilators','Chaos Terminator Squad']:
-                      for o in walk(e):
-                          if not ('name' in o and ('constraints' in o or 'modifiers' in o or 'modifierGroups' in o)): continue
-                          if o.get('type') in ['upgrade'] and not o.get('constraints') and not o.get('modifiers'): continue
-                          print('NODE',o['name'],o.get('id'),json.dumps({k:o[k] for k in ['costs','constraints','modifiers','modifierGroups'] if k in o and (o[k])},ensure_ascii=False))
-                      print('STRUCT',json.dumps([(o.get('name'),o.get('id'),o.get('targetId'),o.get('type')) for o in walk(e) if o.get('type') in ['model','selectionEntry','selectionEntryGroup','upgrade']],ensure_ascii=False))
-              print('SUPPORT EXAMPLE',[(e['name'],e.get('associations'),[x for x in e.get('categoryLinks',[]) if x['name']=='Support'],[x for x in e.get('infoLinks',[]) if x['name']=='Support']) for e in d['sharedSelectionEntries'] if any(x.get('name')=='Support' for x in e.get('categoryLinks',[]))][:1])
+          def byid(x,id):
+              found=[v for v in walk(x) if v.get('id')==id]
+              assert len(found)==1,(id,len(found))
+              return found[0]
+          pts='51b2-306e-1021-d207'
+          def setpts(e,n):
+              costs=e.setdefault('costs',[])
+              matches=[v for v in costs if v.get('typeId')==pts]
+              assert len(matches)<=1
+              if matches: matches[0]['value']=n
+              else: costs.insert(0,{'name':'pts','typeId':pts,'value':n})
+          def oldpts(e):
+              return next(v['value'] for v in e['costs'] if v['typeId']==pts)
+          for name in names-{'Obliterators','Mutilators'}:
+              setpts(aa[name],oldpts(bb[name]))
+          for name in ['Obliterators','Mutilators']:
+              e=aa[name]; old=bb[name]
+              model=next(x for x in e['selectionEntries'] if x['type']=='model')
+              om=next(x for x in old['selectionEntries'] if x['type']=='model')
+              setpts(e,0)
+              setpts(model,oldpts(om))
+              for c in model['constraints']:
+                  match=next((x for x in om['constraints'] if x['id']==c['id']),None)
+                  if match and c['field']=='selections': c['value']=match['value']
+              e['modifiers']=[x for x in e.get('modifiers',[]) if x.get('field')!=pts]
+              assert sorted(c['value'] for c in model['constraints'] if c['field']=='selections')==[2,4]
+              assert oldpts(model) in [40,50]
+              print(name,'2-4 models, points per model',oldpts(model))
+          name='Chaos Terminator Squad'
+          e=aa[name]; old=bb[name]; modern=orig[name]
+          mod=next(x for x in e['modifiers'] if x['field']==pts)
+          mod['value']=next(x['value'] for x in old['modifiers'] if x['field']==pts)
+          assert (oldpts(e),mod['value'])==(170,300)
+          ability=next(x for x in e['profiles'] if x['name']=='Despoilers')
+          source=next(x for x in old['profiles'] if x['name']=='Despoilers')
+          ability['characteristics']=copy.deepcopy(source['characteristics'])
+          # Restore elite/ordinary group composition, keeping the current model variants and weapons.
+          group=byid(e,'9977-c11-280e-fb88')
+          oldgroup=byid(old,'9977-c11-280e-fb88')
+          elite=copy.deepcopy(byid(group,'fb50-52da-26d0-b692'))
+          oldelite=byid(oldgroup,'fb50-52da-26d0-b692')
+          elite['name']=oldelite['name']
+          elite['constraints']=copy.deepcopy(oldelite['constraints'])
+          elite['modifiers']=[x for x in elite.get('modifiers',[]) if x.get('field')!='error']
+          if not elite['modifiers']: elite.pop('modifiers')
+          ordinary=copy.deepcopy(byid(oldgroup,'a1c6-1bc4-e5be-eecb'))
+          variants=[copy.deepcopy(x) for x in group.get('selectionEntries',[]) if x.get('type')=='model' and x['id']!=elite['id']]
+          assert len(variants)>=2,[(x.get('name'),x.get('type')) for x in group.get('selectionEntries',[])]
+          for v in variants:
+              for c in v.get('constraints',[]):
+                  if c.get('field')=='selections' and c.get('type')=='max' and c.get('scope')=='parent': c['value']=5
+          ordinary['selectionEntries']=variants
+          group['selectionEntries']=[elite]
+          group['selectionEntryGroups']=[ordinary]
+          for key in ('defaultSelectionEntryId','defaultSelectionEntryId2'):
+              if key in oldgroup: group[key]=oldgroup[key]
+          # Champion: restore pre-sync ranged/melee choices, preserve current champion and
+          # modern weapon characteristics and current Crusade weapon modifications.
+          champ=byid(e,'bbc7-c418-7e46-61b0')
+          oc=byid(old,'bbc7-c418-7e46-61b0')
+          mc=byid(modern,'bbc7-c418-7e46-61b0')
+          currentprofiles={x['name']:x for x in walk(modern) if x.get('typeName') in ['Ranged Weapons','Melee Weapons'] and 'characteristics' in x}
+          for x in walk(oc):
+              if x.get('typeName') in ['Ranged Weapons','Melee Weapons'] and 'characteristics' in x:
+                  assert x['name'] in currentprofiles,x['name']
+          oldgroups=copy.deepcopy(oc.get('selectionEntryGroups',[]))
+          assert oldgroups
+          modernlinks={x.get('targetId'):x for x in walk(mc) if x.get('type')=='selectionEntry' and x.get('targetId') and x.get('entryLinks')}
+          for x in walk(oldgroups):
+              if x.get('typeName') in ['Ranged Weapons','Melee Weapons'] and 'characteristics' in x:
+                  x['characteristics']=copy.deepcopy(currentprofiles[x['name']]['characteristics'])
+              if x.get('type')=='selectionEntry' and x.get('targetId') in modernlinks:
+                  x['entryLinks']=copy.deepcopy(modernlinks[x['targetId']]['entryLinks'])
+          champ['selectionEntryGroups']=oldgroups
+          print('Chaos Terminator Squad: 170/300; Despoilers wound re-roll; four elite models and optional ordinary models; restored champion wargear')
+          # Restore former Support role using the existing native association implementation.
+          s=aa['Sorcerer in Terminator Armour']
+          assert next(x for x in bb[s['name']]['profiles'] if x['name']=='Support')
+          template=aa['Warsmith']['associations'][0]
+          assert template['name']=='Supporting'
+          assoc=s['associations'][0]
+          for k in ('name','label','min','defaultSelectionEntryId'):
+              assoc[k]=template[k]
+          exemplar=aa['Exalted Champion [Legends]']
+          for k in ('categoryLinks','infoLinks'):
+              target=next(x for x in exemplar[k] if x['name']=='Support')
+              dest=next(x for x in s[k] if x['name']=='Leader')
+              dest['name']='Support'; dest['targetId']=target['targetId']
+          next(x for x in s['profiles'] if x['name']=='Leader')['name']='Support'
+          # Re-add Tyrant Siege Terminators to both existing Kravek association branches.
+          k=aa['Kravek Morne']
+          tyrant='4c81-6302-449d-2a3f'
+          assert any(x.get('targetId')==tyrant for x in aa['Tyrant Siege Terminators']['categoryLinks'])
+          groups=[x for x in walk(k['associations']) if x.get('type')=='or' and any(y.get('childId')=='556-c3f3-9aa3-32d8' for y in x.get('conditions',[]))]
+          assert len(groups)==2
+          for g in groups:
+              assert not any(x.get('childId')==tyrant for x in g['conditions'])
+              x=copy.deepcopy(next(x for x in g['conditions'] if x['childId']=='556-c3f3-9aa3-32d8'))
+              x.update(childId=tyrant,childName='Tyrant Siege Terminators')
+              g['conditions'].insert(0,x)
+          next(x for x in k['profiles'] if x['name']=='Leader')['characteristics'][0]['$text']='This model can be attached to the following units: TYRANT SIEGE TERMINATORS, CHAOS TERMINATOR SQUAD, MUTILATORS, OBLITERATORS'
+          # All current ranged/melee characteristics remain unchanged wherever retained.
+          for n in names:
+              before={(x['name'],x['typeName']):x['characteristics'] for x in walk(orig[n]) if x.get('typeName') in ['Ranged Weapons','Melee Weapons'] and 'characteristics' in x}
+              after={(x['name'],x['typeName']):x['characteristics'] for x in walk(aa[n]) if x.get('typeName') in ['Ranged Weapons','Melee Weapons'] and 'characteristics' in x}
+              assert before==after,(n,before.keys(),after.keys())
+          for n in ['Warsmith','Siegebreaker','Tyrant Siege Terminators']:
+              assert aa[n]==orig[n],n
+          assert all(aa[n]==orig[n] for n in aa if n not in names)
+          assert all(a[k]==original['catalogue'][k] for k in a if k!='sharedSelectionEntries')
+          # New IDs must not collide with any existing IDs outside their original occurrences.
+          before=collections.Counter(x['id'] for x in walk(original) if 'id' in x)
+          after=collections.Counter(x['id'] for x in walk(revised) if 'id' in x)
+          assert not [(i,n,before[i]) for i,n in after.items() if n>max(1,before[i])],[(i,n,before[i]) for i,n in after.items() if n>max(1,before[i])]
+          # Replace only seven root objects, preserving unrelated file bytes.
+          decoder=json.JSONDecoder()
+          pattern=re.compile(r'^      \{\r?\n',re.M)
+          replacements=[]
+          for m in pattern.finditer(raw):
+              obj,end=decoder.raw_decode(raw,m.start()+6)
+              n=obj.get('name')
+              if n in names and obj.get('id')==orig[n]['id']:
+                  assert obj==orig[n]
+                  newline='\r\n' if '\r\n' in raw else '\n'
+                  block=json.dumps(aa[n],ensure_ascii=False,indent=2)
+                  block=newline.join(('      '+line if i else line) for i,line in enumerate(block.splitlines()))
+                  replacements.append((m.start()+6,end,block,n))
+          assert {n for _,_,_,n in replacements}==names and len(replacements)==len(names)
+          for start,end,block,n in reversed(replacements): raw=raw[:start]+block+raw[end:]
+          assert json.loads(raw)==revised
+          p.write_bytes(raw.encode('utf-8'))
+          print('Verified all seven entries, modern weapon profiles, unchanged unrelated catalogue and existing Warsmith/Siegebreaker associations.')
           PY
+          git diff --check
+          git add -- 'Chaos - Chaos Space Marines.json'
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore Chaos Terminators and Terminator-armoured characters'
+          git push origin HEAD:refs/heads/main
+          git ls-remote origin refs/heads/main
