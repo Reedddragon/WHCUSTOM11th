@@ -1,121 +1,33 @@
-name: Compare daemon engines (read only main)
+name: Isolated catalogue access probe
 on:
   push:
     branches: [review/daemon-engine-comparison]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  compare:
+  probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: review/daemon-engine-comparison
           fetch-depth: 1
       - shell: bash
         run: |
           set -euo pipefail
-          git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main +refs/heads/backup-before-bsdata-sync-2026-10-25:refs/remotes/origin/backup-before-bsdata-sync-2026-10-25
+          git fetch --depth=1 origin main
+          git fetch --depth=1 origin backup-before-bsdata-sync-2026-10-25
           python3 - <<'PY'
-          import json, subprocess, re, pathlib
-          filename='Chaos - Chaos Space Marines.json'
-          refs=['origin/backup-before-bsdata-sync-2026-10-25','origin/main']
-          def git(*args):
-              return subprocess.check_output(['git',*args],text=True)
-          def walk(o):
-              if isinstance(o,dict):
-                  yield o
-                  for v in o.values(): yield from walk(v)
-              elif isinstance(o,list):
-                  for v in o: yield from walk(v)
-          def load(ref):
-              c=json.loads(git('show',ref+':'+filename))['catalogue']
-              idx={x['id']:x for x in walk(c) if 'id' in x}
-              units={x['id']:x for x in c.get('sharedSelectionEntries',[])+c.get('selectionEntries',[]) if x.get('type')=='unit'}
-              return c,idx,units
-          data=[load(r) for r in refs]
-          pattern=re.compile(r'defiler|forgefiend|maulerfiend|venomcrawler|heldrake|lord of skulls|brass scorpion|blood slaughterer|decimator|daemon engine|hellforged|hell blade|hell talon|greater blight drone|blight drone|kytan|daemon vehicle|dreadclaw|kharybdis|soul grinder',re.I)
-          def cats(u,idx):
-              return sorted(set(idx.get(l.get('targetId'),{}).get('name',l.get('name','')) for l in u.get('categoryLinks',[])))
-          def selected(u,idx):
-              k=' '.join(cats(u,idx)).lower()
-              return bool(pattern.search(u.get('name',''))) or ('vehicle' in k and ('daemon' in k or 'daemonic' in k))
-          def summarize(u,idx,c):
-              seen=set()
-              profiles={}
-              gear={}
-              costs={}
-              constraints={}
-              def visit(o,path='',depth=0):
-                  if not isinstance(o,dict) or depth>10:return
-                  name=o.get('name','')
-                  p=(path+'/'+name).strip('/') if name else path
-                  for pr in o.get('profiles',[]):
-                      t=pr.get('typeName','')
-                      key=t+' | '+pr.get('name','')
-                      v={a.get('name','?'):a.get('$text',a.get('value',a.get('text',''))) for a in pr.get('characteristics',[])}
-                      profiles[key]=v
-                  for r in o.get('rules',[]):
-                      profiles['Rule | '+r.get('name','')]=r.get('description','')
-                  if o.get('costs'):
-                      vals=[(x.get('name'),x.get('value')) for x in o['costs'] if x.get('value') not in [0,'0',0.0]]
-                      if vals:costs[p]=vals
-                  for m in o.get('modifiers',[]):
-                      if m.get('field') in {x.get('id') for x in c.get('costTypes',[])} or m.get('field') in {x.get('typeId') for x in o.get('costs',[])}:
-                          costs.setdefault(p+' [modifier]',[]).append(m)
-                  if o.get('constraints'):
-                      constraints[p]=[{k:v for k,v in x.items() if k in ('type','field','scope','value','shared','includeChildSelections')} for x in o['constraints']]
-                  for f in ['selectionEntries','selectionEntryGroups','entryLinks','infoLinks']:
-                      for a in o.get(f,[]):
-                          if f=='entryLinks':
-                              gear[(p+'/'+a.get('name','')).strip('/')]=a.get('targetId','')
-                          visit(a,p,depth+1)
-                          tid=a.get('targetId')
-                          if tid in idx and tid not in seen:
-                              seen.add(tid)
-                              visit(idx[tid],p,depth+1)
-              visit(u)
-              return {'categories':cats(u,idx),'profiles':profiles,'gear':sorted(gear),'costs':costs,'constraints':constraints}
-          pairs={}
-          for n,(c,idx,units) in enumerate(data):
-              for i,u in units.items():
-                  if selected(u,idx):
-                      pairs.setdefault(i,[None,None])[n]=u
-          for i,pair in pairs.items():
-              for n in [0,1]:
-                  if pair[n] is None: pair[n]=data[n][2].get(i)
-          # Also match replaced IDs by exact names.
-          for i,pair in list(pairs.items()):
-              if pair[0] is not None and pair[1] is None:
-                  name=pair[0].get('name')
-                  hits=[u for u in data[1][2].values() if u.get('name')==name]
-                  if len(hits)==1:
-                      pair[1]=hits[0]
-                      if hits[0]['id']!=i:pairs.pop(hits[0]['id'],None)
-          lines=['REFS '+str([(r,git('rev-parse',r).strip()) for r in refs]),'CATALOGUE '+filename,'UNIT COUNTS '+str([len(x[2]) for x in data])]
-          def compact(x):return json.dumps(x,ensure_ascii=False,separators=(',',':'))
-          for i,pair in sorted(pairs.items(),key=lambda p:(p[1][0] or p[1][1]).get('name','')):
-              names=[u.get('name') if u else None for u in pair]
-              lines.append('\nUNIT '+compact(names)+' '+i)
-              a,b=[summarize(u,data[n][1],data[n][0]) if u else {} for n,u in enumerate(pair)]
-              for k in ['categories','costs','profiles','gear','constraints']:
-                  x,y=a.get(k),b.get(k)
-                  if k=='costs' or k=='categories':
-                      lines.append(k+' '+compact([x,y]))
-                  elif isinstance(x,dict) and isinstance(y,dict):
-                      for key in sorted(set(x)|set(y)):
-                          if x.get(key)!=y.get(key):
-                              lines.append(k+' '+key+' '+compact([x.get(key),y.get(key)]))
-                  elif x!=y:
-                      if isinstance(x,list) and isinstance(y,list):lines.append(k+' '+compact([sorted(set(x)-set(y)),sorted(set(y)-set(x))]))
-                      else:lines.append(k+' '+compact([x,y]))
-              # Current weapon profiles for modernization, including unchanged ones.
-              weapons={k:v for k,v in b.get('profiles',{}).items() if re.search(r'weapon|ranged|melee',k,re.I)}
-              lines.append('current weapons '+compact(weapons))
-          pathlib.Path('daemon-engine-comparison.txt').write_text('\n'.join(lines)+'\n')
-          print('Compared',len(pairs),'unit IDs')
+          import json, pathlib
+          p=pathlib.Path('Chaos - Chaos Space Marines.json')
+          data=json.loads(p.read_bytes())
+          assert data['catalogue']['sharedSelectionEntries']
+          pathlib.Path('daemon-engine-write-probe.txt').write_text('Catalogue parsed successfully; no catalogue changes.\n')
           PY
-          git add daemon-engine-comparison.txt
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Generate daemon engine comparison report [skip ci]'
+          git add daemon-engine-write-probe.txt
+          git diff --cached --quiet && exit 0
+          git commit -m 'Verify isolated catalogue write access [skip ci]'
           git push origin HEAD:refs/heads/review/daemon-engine-comparison
