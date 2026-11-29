@@ -1,4 +1,4 @@
-name: Restore pre-sync Havocs points
+name: Restore pre-sync Vashtorr points
 on:
   push:
     branches: [review/daemon-engine-comparison]
@@ -19,7 +19,7 @@ jobs:
           git fetch --depth=1 origin backup-before-bsdata-sync-2026-10-25
           python3 - <<'PY'
           import json,copy,re,pathlib,subprocess
-          targets={'Chaos - Chaos Space Marines.json':{'946c-d784-c8be-f21':(135,100)}}
+          targets={'Chaos - Chaos Space Marines.json':{'dcc0-b70c-9779-e6c9':(220,170)}}
           decoder=json.JSONDecoder()
           for filename,changes in targets.items():
               p=pathlib.Path(filename)
@@ -78,6 +78,6 @@ jobs:
           git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Restore pre-sync Havocs points'
+          git commit -m 'Restore pre-sync Vashtorr points'
           git push origin HEAD:refs/heads/main
           git ls-remote origin refs/heads/main
