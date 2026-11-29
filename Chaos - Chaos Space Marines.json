@@ -5938,13 +5938,41 @@
         "typeId": "8a40-4aaa-c780-9046",
         "typeName": "Melee Weapons",
         "characteristics": [
-          {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
-          {"name": "A", "$text": "3", "typeId": "2337-daa1-6682-b110"},
-          {"name": "WS", "$text": "4+", "typeId": "95d1-95f-45b4-11d6"},
-          {"name": "S", "$text": "8", "typeId": "ab33-d393-96ce-ccba"},
-          {"name": "AP", "$text": "-2", "typeId": "41a0-1301-112a-e2f2"},
-          {"name": "D", "$text": "2", "typeId": "3254-9fe6-d824-513e"},
-          {"name": "Keywords", "$text": "Anti-VEHICLE 3+", "typeId": "893f-9000-ccf7-648e"}
+          {
+            "name": "Range",
+            "$text": "Melee",
+            "typeId": "914c-b413-91e3-a132"
+          },
+          {
+            "name": "A",
+            "$text": "3",
+            "typeId": "2337-daa1-6682-b110"
+          },
+          {
+            "name": "WS",
+            "$text": "4+",
+            "typeId": "95d1-95f-45b4-11d6"
+          },
+          {
+            "name": "S",
+            "$text": "8",
+            "typeId": "ab33-d393-96ce-ccba"
+          },
+          {
+            "name": "AP",
+            "$text": "-2",
+            "typeId": "41a0-1301-112a-e2f2"
+          },
+          {
+            "name": "D",
+            "$text": "2",
+            "typeId": "3254-9fe6-d824-513e"
+          },
+          {
+            "name": "Keywords",
+            "$text": "Anti-Vehicle 3+, Anti-Monster 3+",
+            "typeId": "893f-9000-ccf7-648e"
+          }
         ]
       },
       {
@@ -29021,7 +29049,7 @@
             "name": "4-9 Chaos Terminators",
             "id": "9977-c11-280e-fb88",
             "collective": false,
-            "defaultSelectionEntryId": "d30b-b831-35ff-d173",
+            "defaultSelectionEntryId": "fb50-52da-26d0-b692",
             "hidden": false,
             "import": true,
             "sortIndex": 3,
@@ -29469,421 +29497,6 @@
                       {
                         "name": "Chaos Terminator",
                         "id": "3f0c-c4b7-d636-00c2",
-                        "hidden": false,
-                        "targetId": "d935-b801-f3a2-411e",
-                        "type": "profile"
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Accursed weapon and combi-weapon",
-                    "id": "8ca9-fb24-a35c-1f20",
-                    "collective": false,
-                    "hidden": false,
-                    "import": true,
-                    "type": "model",
-                    "constraints": [
-                      {
-                        "id": "7c07-2aef-7d04-f7a6",
-                        "field": "selections",
-                        "includeChildForces": false,
-                        "includeChildSelections": false,
-                        "percentValue": false,
-                        "scope": "parent",
-                        "shared": true,
-                        "type": "max",
-                        "value": 5
-                      }
-                    ],
-                    "costs": [
-                      {
-                        "name": "pts",
-                        "typeId": "51b2-306e-1021-d207",
-                        "value": 0
-                      }
-                    ],
-                    "entryLinks": [
-                      {
-                        "name": "Accursed weapon",
-                        "id": "de90-4359-6ed3-90eb",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "8094-a17b-7550-a066",
-                        "type": "selectionEntry",
-                        "constraints": [
-                          {
-                            "id": "a10d-887a-51db-c2a8",
-                            "field": "selections",
-                            "includeChildForces": false,
-                            "includeChildSelections": false,
-                            "percentValue": false,
-                            "scope": "parent",
-                            "shared": true,
-                            "type": "min",
-                            "value": 1
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Combi-weapon",
-                        "id": "b391-8024-c3a1-eb0",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "cc61-d9ed-f24-e511",
-                        "type": "selectionEntry",
-                        "constraints": [
-                          {
-                            "id": "aeb6-a3e7-4513-6c6f",
-                            "field": "selections",
-                            "includeChildForces": false,
-                            "includeChildSelections": false,
-                            "percentValue": false,
-                            "scope": "parent",
-                            "shared": true,
-                            "type": "min",
-                            "value": 1
-                          }
-                        ]
-                      }
-                    ],
-                    "infoLinks": [
-                      {
-                        "name": "Chaos Terminator",
-                        "id": "4864-7928-09fb-cf69",
-                        "hidden": false,
-                        "targetId": "d935-b801-f3a2-411e",
-                        "type": "profile"
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Power fist and combi-weapon",
-                    "id": "6841-4405-b260-2e6e",
-                    "collective": false,
-                    "hidden": false,
-                    "import": true,
-                    "type": "model",
-                    "constraints": [
-                      {
-                        "id": "ef9d-f0c9-ca0c-388b",
-                        "field": "selections",
-                        "includeChildForces": false,
-                        "includeChildSelections": false,
-                        "percentValue": false,
-                        "scope": "parent",
-                        "shared": true,
-                        "type": "max",
-                        "value": 5
-                      }
-                    ],
-                    "costs": [
-                      {
-                        "name": "pts",
-                        "typeId": "51b2-306e-1021-d207",
-                        "value": 0
-                      }
-                    ],
-                    "entryLinks": [
-                      {
-                        "name": "Power fist",
-                        "id": "2b20-8249-3b1f-905b",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "8154-2146-1197-90be",
-                        "type": "selectionEntry",
-                        "constraints": [
-                          {
-                            "id": "c963-60ac-1c59-7573",
-                            "field": "selections",
-                            "includeChildForces": false,
-                            "includeChildSelections": false,
-                            "percentValue": false,
-                            "scope": "parent",
-                            "shared": true,
-                            "type": "min",
-                            "value": 1
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Combi-weapon",
-                        "id": "d4dc-46be-790d-51be",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "cc61-d9ed-f24-e511",
-                        "type": "selectionEntry",
-                        "constraints": [
-                          {
-                            "id": "6e0-3771-dbc-1786",
-                            "field": "selections",
-                            "includeChildForces": false,
-                            "includeChildSelections": false,
-                            "percentValue": false,
-                            "scope": "parent",
-                            "shared": true,
-                            "type": "min",
-                            "value": 1
-                          }
-                        ]
-                      }
-                    ],
-                    "infoLinks": [
-                      {
-                        "name": "Chaos Terminator",
-                        "id": "7690-6f8e-2ab0-0940",
-                        "hidden": false,
-                        "targetId": "d935-b801-f3a2-411e",
-                        "type": "profile"
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Chainfist and combi-bolter",
-                    "id": "7ff1-c84-f86d-6ee1",
-                    "collective": false,
-                    "hidden": false,
-                    "import": true,
-                    "type": "model",
-                    "constraints": [
-                      {
-                        "id": "7c07-2aef-7d04-f7a6",
-                        "field": "selections",
-                        "includeChildForces": false,
-                        "includeChildSelections": false,
-                        "percentValue": false,
-                        "scope": "parent",
-                        "shared": true,
-                        "type": "max",
-                        "value": 5
-                      }
-                    ],
-                    "costs": [
-                      {
-                        "name": "pts",
-                        "typeId": "51b2-306e-1021-d207",
-                        "value": 0
-                      }
-                    ],
-                    "entryLinks": [
-                      {
-                        "name": "Chainfist",
-                        "id": "58fa-7692-7dee-1958",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "8a3b-f35b-1b6a-6196",
-                        "type": "selectionEntry",
-                        "constraints": [
-                          {
-                            "id": "2c13-f4b4-7f8f-ebc2",
-                            "field": "selections",
-                            "includeChildForces": false,
-                            "includeChildSelections": false,
-                            "percentValue": false,
-                            "scope": "parent",
-                            "shared": true,
-                            "type": "min",
-                            "value": 1
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Combi-bolter",
-                        "id": "683d-eed1-9c47-2809",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "86e9-72cc-9b3d-e7b6",
-                        "type": "selectionEntry",
-                        "constraints": [
-                          {
-                            "id": "d4c9-44c6-6c7d-a576",
-                            "field": "selections",
-                            "includeChildForces": false,
-                            "includeChildSelections": false,
-                            "percentValue": false,
-                            "scope": "parent",
-                            "shared": true,
-                            "type": "min",
-                            "value": 1
-                          }
-                        ]
-                      }
-                    ],
-                    "infoLinks": [
-                      {
-                        "name": "Chaos Terminator",
-                        "id": "45c2-88cc-707a-5360",
-                        "hidden": false,
-                        "targetId": "d935-b801-f3a2-411e",
-                        "type": "profile"
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Power fist and combi-bolter",
-                    "id": "c8ef-5f11-beec-4598",
-                    "collective": false,
-                    "hidden": false,
-                    "import": true,
-                    "type": "model",
-                    "constraints": [
-                      {
-                        "id": "6b68-97d3-65da-a715",
-                        "field": "selections",
-                        "includeChildForces": false,
-                        "includeChildSelections": false,
-                        "percentValue": false,
-                        "scope": "parent",
-                        "shared": true,
-                        "type": "max",
-                        "value": 5
-                      }
-                    ],
-                    "costs": [
-                      {
-                        "name": "pts",
-                        "typeId": "51b2-306e-1021-d207",
-                        "value": 0
-                      }
-                    ],
-                    "entryLinks": [
-                      {
-                        "name": "Combi-bolter",
-                        "id": "c6b8-f97a-e801-827e",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "86e9-72cc-9b3d-e7b6",
-                        "type": "selectionEntry",
-                        "constraints": [
-                          {
-                            "id": "2df9-521-a837-a007",
-                            "field": "selections",
-                            "includeChildForces": false,
-                            "includeChildSelections": false,
-                            "percentValue": false,
-                            "scope": "parent",
-                            "shared": true,
-                            "type": "min",
-                            "value": 1
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Power fist",
-                        "id": "6e7b-2e38-9057-b69",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "8154-2146-1197-90be",
-                        "type": "selectionEntry",
-                        "constraints": [
-                          {
-                            "id": "c963-60ac-1c59-7573",
-                            "field": "selections",
-                            "includeChildForces": false,
-                            "includeChildSelections": false,
-                            "percentValue": false,
-                            "scope": "parent",
-                            "shared": true,
-                            "type": "min",
-                            "value": 1
-                          }
-                        ]
-                      }
-                    ],
-                    "infoLinks": [
-                      {
-                        "name": "Chaos Terminator",
-                        "id": "bfa4-0ab5-94fb-e476",
-                        "hidden": false,
-                        "targetId": "d935-b801-f3a2-411e",
-                        "type": "profile"
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Chainfist and combi-weapon",
-                    "id": "591-6801-1561-ec80",
-                    "collective": false,
-                    "hidden": false,
-                    "import": true,
-                    "type": "model",
-                    "constraints": [
-                      {
-                        "id": "7c07-2aef-7d04-f7a6",
-                        "field": "selections",
-                        "includeChildForces": false,
-                        "includeChildSelections": false,
-                        "percentValue": false,
-                        "scope": "parent",
-                        "shared": true,
-                        "type": "max",
-                        "value": 5
-                      }
-                    ],
-                    "costs": [
-                      {
-                        "name": "pts",
-                        "typeId": "51b2-306e-1021-d207",
-                        "value": 0
-                      }
-                    ],
-                    "entryLinks": [
-                      {
-                        "name": "Chainfist",
-                        "id": "35fc-7f2e-aa58-11f9",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "8a3b-f35b-1b6a-6196",
-                        "type": "selectionEntry",
-                        "constraints": [
-                          {
-                            "id": "fff0-a1d7-e4af-f95e",
-                            "field": "selections",
-                            "includeChildForces": false,
-                            "includeChildSelections": false,
-                            "percentValue": false,
-                            "scope": "parent",
-                            "shared": true,
-                            "type": "min",
-                            "value": 1
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Combi-weapon",
-                        "id": "6292-7b14-e2e2-2ebb",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "cc61-d9ed-f24-e511",
-                        "type": "selectionEntry",
-                        "constraints": [
-                          {
-                            "id": "d4c9-44c6-6c7d-a576",
-                            "field": "selections",
-                            "includeChildForces": false,
-                            "includeChildSelections": false,
-                            "percentValue": false,
-                            "scope": "parent",
-                            "shared": true,
-                            "type": "min",
-                            "value": 1
-                          }
-                        ]
-                      }
-                    ],
-                    "infoLinks": [
-                      {
-                        "name": "Chaos Terminator",
-                        "id": "4740-5c63-1240-f2ca",
                         "hidden": false,
                         "targetId": "d935-b801-f3a2-411e",
                         "type": "profile"
@@ -30564,22 +30177,32 @@
             "shared": true,
             "type": "max",
             "value": 1
-          },
-          {"id": "55e4-7647-d0c0-5fc6", "field": "selections", "includeChildSelections": true, "scope": "203d-c50f-a438-4982", "shared": true, "type": "max", "value": 2}
-        ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 0}],
-        "infoLinks": [
-          {"name": "Anti", "id": "4932-2af2-e5d2-98e", "hidden": false, "targetId": "4111-82e3-9444-e942", "type": "rule"},
-          {"name": "Chainfist", "id": "41cd-cf5e-9f09-19df", "hidden": false, "targetId": "9418-65ca-7638-22ac", "type": "profile"}
-        ],
-        "modifiers": [
-          {
-            "field": "55e4-7647-d0c0-5fc6",
-            "type": "set",
-            "value": 1,
-            "conditions": [{"childId": "model", "field": "selections", "includeChildSelections": true, "scope": "203d-c50f-a438-4982", "shared": true, "type": "lessThan", "value": 10}]
           }
-        ]
+        ],
+        "costs": [
+          {
+            "name": "pts",
+            "typeId": "51b2-306e-1021-d207",
+            "value": 0
+          }
+        ],
+        "infoLinks": [
+          {
+            "name": "Anti",
+            "id": "4932-2af2-e5d2-98e",
+            "hidden": false,
+            "targetId": "4111-82e3-9444-e942",
+            "type": "rule"
+          },
+          {
+            "name": "Chainfist",
+            "id": "41cd-cf5e-9f09-19df",
+            "hidden": false,
+            "targetId": "9418-65ca-7638-22ac",
+            "type": "profile"
+          }
+        ],
+        "modifiers": []
       },
       {
         "name": "Power fist",
@@ -30600,18 +30223,16 @@
             "shared": true,
             "type": "max",
             "value": 1
-          },
-          {"id": "dc97-25d5-522e-4213", "field": "selections", "includeChildSelections": true, "scope": "203d-c50f-a438-4982", "shared": true, "type": "max", "value": 6}
-        ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 0}],
-        "modifiers": [
-          {
-            "field": "dc97-25d5-522e-4213",
-            "type": "set",
-            "value": 3,
-            "conditions": [{"childId": "model", "field": "selections", "includeChildSelections": true, "scope": "203d-c50f-a438-4982", "shared": true, "type": "lessThan", "value": 10}]
           }
         ],
+        "costs": [
+          {
+            "name": "pts",
+            "typeId": "51b2-306e-1021-d207",
+            "value": 0
+          }
+        ],
+        "modifiers": [],
         "profiles": [
           {
             "name": "Power fist",
@@ -30620,13 +30241,40 @@
             "typeId": "8a40-4aaa-c780-9046",
             "typeName": "Melee Weapons",
             "characteristics": [
-              {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
-              {"name": "A", "$text": "3", "typeId": "2337-daa1-6682-b110"},
-              {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
-              {"name": "S", "$text": "8", "typeId": "ab33-d393-96ce-ccba"},
-              {"name": "AP", "$text": "-2", "typeId": "41a0-1301-112a-e2f2"},
-              {"name": "D", "$text": "2", "typeId": "3254-9fe6-d824-513e"},
-              {"name": "Keywords", "typeId": "893f-9000-ccf7-648e"}
+              {
+                "name": "Range",
+                "$text": "Melee",
+                "typeId": "914c-b413-91e3-a132"
+              },
+              {
+                "name": "A",
+                "$text": "3",
+                "typeId": "2337-daa1-6682-b110"
+              },
+              {
+                "name": "WS",
+                "$text": "3+",
+                "typeId": "95d1-95f-45b4-11d6"
+              },
+              {
+                "name": "S",
+                "$text": "8",
+                "typeId": "ab33-d393-96ce-ccba"
+              },
+              {
+                "name": "AP",
+                "$text": "-2",
+                "typeId": "41a0-1301-112a-e2f2"
+              },
+              {
+                "name": "D",
+                "$text": "2",
+                "typeId": "3254-9fe6-d824-513e"
+              },
+              {
+                "name": "Keywords",
+                "typeId": "893f-9000-ccf7-648e"
+              }
             ]
           }
         ]
