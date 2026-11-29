@@ -1,4 +1,4 @@
-name: Inspect Chaos Terminator restoration
+name: Inspect Chaos restoration details
 on:
   push:
     branches: [repair/chaos-terminator-restore]
@@ -11,42 +11,33 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 1
       - shell: bash
         run: |
           set -euo pipefail
           git fetch --depth=1 origin backup-before-bsdata-sync-2026-10-25
           git show 'FETCH_HEAD:Chaos - Chaos Space Marines.json' > /tmp/old.json
           python3 - <<'PY'
-          import json, re
-          p='Chaos - Chaos Space Marines.json'
-          a=json.load(open(p))['catalogue']; b=json.load(open('/tmp/old.json'))['catalogue']
+          import json
+          a=json.load(open('Chaos - Chaos Space Marines.json'))['catalogue']; b=json.load(open('/tmp/old.json'))['catalogue']
+          names={'Chaos Terminator Squad','Obliterators','Mutilators','Abaddon the Despoiler','Chaos Lord in Terminator Armour','Sorcerer in Terminator Armour','Kravek Morne','Warsmith','Siegebreaker','Tyrant Siege Terminators'}
           def walk(x):
               if isinstance(x,dict):
                   yield x
                   for v in x.values(): yield from walk(v)
               elif isinstance(x,list):
                   for v in x: yield from walk(v)
-          def target(e):
-              n=e.get('name','').lower()
-              return ('terminator' in n and 'tyrant' not in n) or 'obliterator' in n or 'mutilator' in n or 'abaddon' in n or ('character' in str(e.get('categoryLinks',[])).lower() and 'terminator' in str(e.get('categoryLinks',[])).lower())
-          def brief(o):
-              return [(p.get('name'),p.get('typeName'),[(c['name'],c.get('$text')) for c in p.get('characteristics',[])]) for p in walk(o) if 'characteristics' in p]
-          def costs(o):
-              return [(x.get('name'),x.get('value')) for x in o.get('costs',[])]
-          aa={x['name']:x for x in a['sharedSelectionEntries'] if target(x)}
-          bb={x['name']:x for x in b['sharedSelectionEntries'] if target(x)}
-          print('TARGETS',list(aa),list(bb))
-          for n in sorted(aa.keys()|bb.keys()):
-              print('UNIT',n)
-              for label,d in [('MAIN',aa),('OLD',bb)]:
-                  if n not in d: continue
-                  e=d[n]
-                  print(label,e['id'],costs(e),'keys',list(e))
-                  print('CATEGORIES',[(x.get('name'),x.get('targetId')) for x in e.get('categoryLinks',[])])
-                  print('CHILDREN',[(k,[(x.get('name'),x.get('id'),costs(x),x.get('targetId')) for x in e.get(k,[])]) for k in ['selectionEntries','selectionEntryGroups','entryLinks','infoLinks','associationEntries','associations','modifiers','constraints']])
-                  print('PROFILES',json.dumps(brief(e),ensure_ascii=False))
           for label,d in [('MAIN',a),('OLD',b)]:
-              for k in ['entryLinks','categoryEntries','sharedProfiles','sharedSelectionEntryGroups']:
-                  print(label,k,[(x.get('name'),x.get('id'),x.get('targetId')) for x in d.get(k,[]) if target(x)])
+              print('CATALOGUE',label)
+              for e in d['sharedSelectionEntries']:
+                  if e['name'] not in names: continue
+                  print('UNIT',e['name'])
+                  if 'associations' in e: print('ASSOC',json.dumps(e['associations']))
+                  if 'Sorcerer' in e['name']: print('LINKS',json.dumps(e.get('infoLinks')),json.dumps([x for x in e.get('profiles',[]) if x['name'] in ['Leader','Support']]))
+                  if e['name'] in ['Obliterators','Mutilators','Chaos Terminator Squad']:
+                      for o in walk(e):
+                          if not ('name' in o and ('constraints' in o or 'modifiers' in o or 'modifierGroups' in o)): continue
+                          if o.get('type') in ['upgrade'] and not o.get('constraints') and not o.get('modifiers'): continue
+                          print('NODE',o['name'],o.get('id'),json.dumps({k:o[k] for k in ['costs','constraints','modifiers','modifierGroups'] if k in o and (o[k])},ensure_ascii=False))
+                      print('STRUCT',json.dumps([(o.get('name'),o.get('id'),o.get('targetId'),o.get('type')) for o in walk(e) if o.get('type') in ['model','selectionEntry','selectionEntryGroup','upgrade']],ensure_ascii=False))
+              print('SUPPORT EXAMPLE',[(e['name'],e.get('associations'),[x for x in e.get('categoryLinks',[]) if x['name']=='Support'],[x for x in e.get('infoLinks',[]) if x['name']=='Support']) for e in d['sharedSelectionEntries'] if any(x.get('name')=='Support' for x in e.get('categoryLinks',[]))][:1])
           PY
