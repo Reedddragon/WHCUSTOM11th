@@ -32602,23 +32602,48 @@
         "import": true,
         "type": "upgrade",
         "constraints": [
-          {"id": "8f9c-6570-5d85-5ee4", "field": "selections", "includeChildSelections": true, "scope": "4e85-615b-5d49-dfa4", "shared": true, "type": "max", "value": 1},
-          {"id": "3e7c-bbc0-3dc2-8ef4", "field": "selections", "includeChildSelections": true, "scope": "203d-c50f-a438-4982", "shared": true, "type": "max", "value": 1}
+          {
+            "id": "8f9c-6570-5d85-5ee4",
+            "field": "selections",
+            "includeChildSelections": true,
+            "scope": "4e85-615b-5d49-dfa4",
+            "shared": true,
+            "type": "max",
+            "value": 1
+          }
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 0}],
-        "infoLinks": [{"name": "Twin-linked", "id": "edfd-2824-723f-3318", "hidden": false, "targetId": "cf93-ad4d-2f08-a79d", "type": "rule"}],
+        "costs": [
+          {
+            "name": "pts",
+            "typeId": "51b2-306e-1021-d207",
+            "value": 0
+          }
+        ],
+        "infoLinks": [
+          {
+            "name": "Twin-linked",
+            "id": "edfd-2824-723f-3318",
+            "hidden": false,
+            "targetId": "cf93-ad4d-2f08-a79d",
+            "type": "rule"
+          }
+        ],
         "modifiers": [
           {
             "field": "8f9c-6570-5d85-5ee4",
             "type": "set",
             "value": 2,
-            "conditions": [{"childId": "model", "field": "selections", "includeChildSelections": true, "scope": "4e85-615b-5d49-dfa4", "shared": true, "type": "atLeast", "value": 10}]
-          },
-          {
-            "field": "3e7c-bbc0-3dc2-8ef4",
-            "type": "set",
-            "value": 2,
-            "conditions": [{"childId": "model", "field": "selections", "includeChildSelections": true, "scope": "203d-c50f-a438-4982", "shared": true, "type": "atLeast", "value": 10}]
+            "conditions": [
+              {
+                "childId": "model",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "4e85-615b-5d49-dfa4",
+                "shared": true,
+                "type": "atLeast",
+                "value": 10
+              }
+            ]
           }
         ],
         "profiles": [
@@ -32629,13 +32654,41 @@
             "typeId": "8a40-4aaa-c780-9046",
             "typeName": "Melee Weapons",
             "characteristics": [
-              {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
-              {"name": "A", "$text": "5", "typeId": "2337-daa1-6682-b110"},
-              {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
-              {"name": "S", "$text": "5", "typeId": "ab33-d393-96ce-ccba"},
-              {"name": "AP", "$text": "-2", "typeId": "41a0-1301-112a-e2f2"},
-              {"name": "D", "$text": "1", "typeId": "3254-9fe6-d824-513e"},
-              {"name": "Keywords", "$text": "Twin-linked", "typeId": "893f-9000-ccf7-648e"}
+              {
+                "name": "Range",
+                "$text": "Melee",
+                "typeId": "914c-b413-91e3-a132"
+              },
+              {
+                "name": "A",
+                "$text": "5",
+                "typeId": "2337-daa1-6682-b110"
+              },
+              {
+                "name": "WS",
+                "$text": "3+",
+                "typeId": "95d1-95f-45b4-11d6"
+              },
+              {
+                "name": "S",
+                "$text": "5",
+                "typeId": "ab33-d393-96ce-ccba"
+              },
+              {
+                "name": "AP",
+                "$text": "-2",
+                "typeId": "41a0-1301-112a-e2f2"
+              },
+              {
+                "name": "D",
+                "$text": "1",
+                "typeId": "3254-9fe6-d824-513e"
+              },
+              {
+                "name": "Keywords",
+                "$text": "Twin-linked",
+                "typeId": "893f-9000-ccf7-648e"
+              }
             ],
             "modifiers": [
               {
