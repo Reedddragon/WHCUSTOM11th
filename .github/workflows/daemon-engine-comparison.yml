@@ -1,4 +1,4 @@
-name: Restore pre-sync daemon engine points
+name: Restore pre-sync Havocs points
 on:
   push:
     branches: [review/daemon-engine-comparison]
@@ -19,16 +19,7 @@ jobs:
           git fetch --depth=1 origin backup-before-bsdata-sync-2026-10-25
           python3 - <<'PY'
           import json,copy,re,pathlib,subprocess
-          targets={
-              'Chaos - Chaos Space Marines.json':{
-                  '3e98-7689-8bf0-96e0':(120,80),
-                  '45b-19f6-38d2-703f':(155,90),
-                  'd37d-7e8f-341b-c67c':(125,100),
-                  '29f9-fc47-787e-d9d3':(300,230),
-                  '79e5-a673-cca5-91a4':(175,100),
-                  'b27f-1c85-5e7f-4e7d':(450,350)},
-              'Library - Astartes Heresy Legends.json':{
-                  '412c-3499-8275-2637':(150,80)}}
+          targets={'Chaos - Chaos Space Marines.json':{'946c-d784-c8be-f21':(135,100)}}
           decoder=json.JSONDecoder()
           for filename,changes in targets.items():
               p=pathlib.Path(filename)
@@ -82,11 +73,11 @@ jobs:
               p.write_bytes(raw.encode('utf-8'))
           PY
           git diff --check
-          git add -- 'Chaos - Chaos Space Marines.json' 'Library - Astartes Heresy Legends.json'
+          git add -- 'Chaos - Chaos Space Marines.json'
           if git diff --cached --quiet; then echo 'Already restored'; exit 0; fi
           git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Restore pre-sync daemon engine points'
+          git commit -m 'Restore pre-sync Havocs points'
           git push origin HEAD:refs/heads/main
           git ls-remote origin refs/heads/main
