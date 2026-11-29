@@ -1,0 +1,52 @@
+name: Inspect Chaos Terminator restoration
+on:
+  push:
+    branches: [repair/chaos-terminator-restore]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin backup-before-bsdata-sync-2026-10-25
+          git show 'FETCH_HEAD:Chaos - Chaos Space Marines.json' > /tmp/old.json
+          python3 - <<'PY'
+          import json, re
+          p='Chaos - Chaos Space Marines.json'
+          a=json.load(open(p))['catalogue']; b=json.load(open('/tmp/old.json'))['catalogue']
+          def walk(x):
+              if isinstance(x,dict):
+                  yield x
+                  for v in x.values(): yield from walk(v)
+              elif isinstance(x,list):
+                  for v in x: yield from walk(v)
+          def target(e):
+              n=e.get('name','').lower()
+              return ('terminator' in n and 'tyrant' not in n) or 'obliterator' in n or 'mutilator' in n or 'abaddon' in n or ('character' in str(e.get('categoryLinks',[])).lower() and 'terminator' in str(e.get('categoryLinks',[])).lower())
+          def brief(o):
+              return [(p.get('name'),p.get('typeName'),[(c['name'],c.get('$text')) for c in p.get('characteristics',[])]) for p in walk(o) if 'characteristics' in p]
+          def costs(o):
+              return [(x.get('name'),x.get('value')) for x in o.get('costs',[])]
+          aa={x['name']:x for x in a['sharedSelectionEntries'] if target(x)}
+          bb={x['name']:x for x in b['sharedSelectionEntries'] if target(x)}
+          print('TARGETS',list(aa),list(bb))
+          for n in sorted(aa.keys()|bb.keys()):
+              print('UNIT',n)
+              for label,d in [('MAIN',aa),('OLD',bb)]:
+                  if n not in d: continue
+                  e=d[n]
+                  print(label,e['id'],costs(e),'keys',list(e))
+                  print('CATEGORIES',[(x.get('name'),x.get('targetId')) for x in e.get('categoryLinks',[])])
+                  print('CHILDREN',[(k,[(x.get('name'),x.get('id'),costs(x),x.get('targetId')) for x in e.get(k,[])]) for k in ['selectionEntries','selectionEntryGroups','entryLinks','infoLinks','associationEntries','associations','modifiers','constraints']])
+                  print('PROFILES',json.dumps(brief(e),ensure_ascii=False))
+          for label,d in [('MAIN',a),('OLD',b)]:
+              for k in ['entryLinks','categoryEntries','sharedProfiles','sharedSelectionEntryGroups']:
+                  print(label,k,[(x.get('name'),x.get('id'),x.get('targetId')) for x in d.get(k,[]) if target(x)])
+          PY
