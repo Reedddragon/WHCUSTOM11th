@@ -1,11 +1,11 @@
-name: Restrict and modernize Chaos Terminator wargear
+name: Fix paired accursed weapon limit
 on:
   push:
     branches: [repair/chaos-terminator-restore]
 permissions:
   contents: write
 jobs:
-  restore:
+  fix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json,copy,re,pathlib,collections,hashlib
+          import json,copy,re,pathlib
           p=pathlib.Path('Chaos - Chaos Space Marines.json')
           raw=p.read_bytes().decode('utf-8')
           original=json.loads(raw); revised=copy.deepcopy(original)
@@ -32,77 +32,42 @@ jobs:
               assert len(hits)==1,(i,len(hits))
               return hits[0]
           unit=byid(a,'203d-c50f-a438-4982')
-          originalunit=byid(original,'203d-c50f-a438-4982')
-          ordinary=byid(unit,'a1c6-1bc4-e5be-eecb')
-          keep={'d30b-b831-35ff-d173','2b20-3666-aa6a-4659'}
-          ordinary['selectionEntries']=[x for x in ordinary['selectionEntries'] if x['id'] in keep]
-          assert {x['id'] for x in ordinary['selectionEntries']}==keep
-          elite=byid(unit,'fb50-52da-26d0-b692')
-          melee=next(g for g in elite['selectionEntryGroups'] if g['name']=='Melee weapon')
-          assert {x['name'] for x in melee.get('selectionEntries',[])+melee.get('entryLinks',[])}=={'Accursed weapon','Power fist','Chainfist'}
-          assert sorted(x['value'] for x in melee['constraints'])==[1,1]
-          changes={unit['id']:unit}
-          # Eliminate aggregate squad caps on shared melee upgrades, retaining per-model limits.
-          chain=byid(a,'8a3b-f35b-1b6a-6196')
-          power=byid(a,'8154-2146-1197-90be')
-          for w in (chain,power):
-              caps=[c for c in w.get('constraints',[]) if c.get('scope')==unit['id'] and c.get('type')=='max']
-              ids={c['id'] for c in caps}
-              w['constraints']=[c for c in w.get('constraints',[]) if c['id'] not in ids]
-              if 'modifiers' in w: w['modifiers']=[m for m in w['modifiers'] if m.get('field') not in ids]
-              if 'modifierGroups' in w:
-                  for g in walk(w['modifierGroups']):
-                      if 'modifiers' in g: g['modifiers']=[m for m in g['modifiers'] if m.get('field') not in ids]
-              changes[w['id']]=w
-              print('REMOVED',w['name'],len(caps),'squad-wide caps')
-          # Modernize the chainfist using the anti-Monster/Vehicle infantry baseline.
-          sm=json.load(open('Imperium - Space Marines.json'))['catalogue']
-          candidates=[o for o in walk(sm) if o.get('name')=='Chainfist' and o.get('typeName')=='Melee Weapons' and any('Anti-Monster 3+' in str(c.get('$text')) for c in o.get('characteristics',[]))]
-          assert candidates
-          baseline={c['name']:c.get('$text') for c in candidates[0]['characteristics']}
-          assert all({c['name']:c.get('$text') for c in q['characteristics']}==baseline for q in candidates)
-          link=next(x for x in chain['infoLinks'] if x.get('type')=='profile' and x['name']=='Chainfist')
-          profile=byid(a,link['targetId'])
-          print('CHAINFIST BEFORE',[(c['name'],c.get('$text')) for c in profile['characteristics']])
-          print('CHAINFIST BASELINE',baseline)
-          otherusers=[o for o in walk(a) if o.get('targetId')==chain['id'] and o.get('id') not in {x.get('id') for x in walk(unit)}]
-          assert not otherusers,[(x.get('name'),x.get('id')) for x in otherusers]
-          profileusers=[o for o in walk(a) if o.get('targetId')==profile['id']]
-          assert len(profileusers)==1,[(x.get('name'),x.get('id')) for x in profileusers]
-          for c in profile['characteristics']:
-              c['$text']=baseline[c['name']]
-          changes[profile['id']]=profile
-          # Keep the default selection anchored to the mandatory elite model, not a nested optional model.
-          group=byid(unit,'9977-c11-280e-fb88')
-          group['defaultSelectionEntryId']=elite['id']
-          # Ensure no remaining squad-wide caps on chainfist or power fist.
-          for w in (chain,power):
-              assert not any(c.get('scope')==unit['id'] and c.get('type')=='max' for c in w['constraints'])
-          assert unit['costs']==originalunit['costs'] and unit['modifiers']==originalunit['modifiers']
-          assert byid(unit,'bbc7-c418-7e46-61b0')==byid(originalunit,'bbc7-c418-7e46-61b0')
-          assert collections.Counter(o['id'] for o in walk(revised) if 'id' in o)<=collections.Counter(o['id'] for o in walk(original) if 'id' in o)
-          # Replace only changed top-level objects, preserving everything else byte-for-byte.
+          model=byid(unit,'2b20-3666-aa6a-4659')
+          link=byid(model,'2f1f-6801-489-b56a')
+          weapon=byid(a,link['targetId'])
+          print('WEAPON',weapon['name'],weapon.get('constraints'),weapon.get('modifiers'))
+          caps=[c for c in weapon.get('constraints',[]) if c.get('scope')==unit['id'] and c.get('type')=='max' and c.get('field')=='selections']
+          assert caps, 'No matching squad cap; inspect before modifying'
+          ids={c['id'] for c in caps}
+          weapon['constraints']=[c for c in weapon['constraints'] if c['id'] not in ids]
+          for o in walk(weapon):
+              if 'modifiers' in o: o['modifiers']=[m for m in o['modifiers'] if m.get('field') not in ids]
+          assert not any(c.get('scope')==unit['id'] and c.get('type')=='max' for c in weapon['constraints'])
+          assert any(c.get('value')==5 and c.get('type')=='max' for c in model['constraints'])
+          assert sorted(c['value'] for c in link['constraints'])==[1,1]
+          assert unit==byid(original,unit['id'])
           decoder=json.JSONDecoder()
-          replacements=[]
+          matches=[]
           newline='\r\n' if '\r\n' in raw else '\n'
           for m in re.finditer(r'^      \{\r?\n',raw,re.M):
               obj,end=decoder.raw_decode(raw,m.start()+6)
-              if obj.get('id') in changes:
-                  assert obj==byid(original,obj['id'])
-                  block=json.dumps(changes[obj['id']],ensure_ascii=False,indent=2)
+              if obj.get('id')==weapon['id']:
+                  assert obj==byid(original,weapon['id'])
+                  block=json.dumps(weapon,ensure_ascii=False,indent=2)
                   block=newline.join(('      '+line if i else line) for i,line in enumerate(block.splitlines()))
-                  replacements.append((m.start()+6,end,block,obj['id']))
-          assert {x[3] for x in replacements}==set(changes)
-          for start,end,block,_ in reversed(replacements): raw=raw[:start]+block+raw[end:]
+                  matches.append((m.start()+6,end,block))
+          assert len(matches)==1
+          start,end,block=matches[0]
+          raw=raw[:start]+block+raw[end:]
           assert json.loads(raw)==revised
           p.write_bytes(raw.encode('utf-8'))
-          print('Verified two regular loadouts; unrestricted elite melee choices; champion and points preserved')
+          print('Verified paired accursed weapons: five models permitted, one weapon per model; removed squad cap',ids)
           PY
           git diff --check
           git add -- 'Chaos - Chaos Space Marines.json'
           git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refine Chaos Terminator wargear and modernize chainfist'
+          git commit -m 'Remove conflicting paired accursed weapons squad limit'
           git push origin HEAD:refs/heads/main
           git ls-remote origin refs/heads/main
