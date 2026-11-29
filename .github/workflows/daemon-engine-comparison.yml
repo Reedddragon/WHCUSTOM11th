@@ -64,8 +64,9 @@ jobs:
                   block=raw[start:end]
                   # Locate the direct cost object by matching the parsed points entry.
                   matches=[]
-                  for m in re.finditer(r'\{\s*\r?\n',block):
-                      obj,stop=decoder.raw_decode(block,m.start())
+                  for m in re.finditer(r'\{\s*"',block):
+                      try: obj,stop=decoder.raw_decode(block,m.start())
+                      except json.JSONDecodeError: continue
                       if obj==pts(u):
                           matches.append((m.start(),stop))
                   assert len(matches)==1,(u['name'],len(matches))
