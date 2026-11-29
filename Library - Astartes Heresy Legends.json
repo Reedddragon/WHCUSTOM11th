@@ -14047,7 +14047,7 @@
           {"name": "Daemon", "id": "6bc2-307c-ff6a-ed55", "primary": false, "targetId": "9c0e-7e25-4580-e439"},
           {"name": "Greater Blight Drone", "id": "1bd8-ad12-692a-5716", "primary": false, "targetId": "310e-cc22-5fc5-54fe"}
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 150}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80}],
         "infoLinks": [
           {"name": "Deep Strike", "id": "3856-f816-cda5-3d76", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
           {
