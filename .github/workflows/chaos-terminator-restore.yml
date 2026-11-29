@@ -1,39 +1,108 @@
-name: Inspect Terminator wargear modernization
+name: Restrict and modernize Chaos Terminator wargear
 on:
   push:
     branches: [repair/chaos-terminator-restore]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  inspect:
+  restore:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 1
       - shell: bash
         run: |
+          set -euo pipefail
           python3 - <<'PY'
-          import json,glob
+          import json,copy,re,pathlib,collections,hashlib
+          p=pathlib.Path('Chaos - Chaos Space Marines.json')
+          raw=p.read_bytes().decode('utf-8')
+          original=json.loads(raw); revised=copy.deepcopy(original)
+          a=revised['catalogue']
           def walk(x):
               if isinstance(x,dict):
                   yield x
                   for v in x.values(): yield from walk(v)
               elif isinstance(x,list):
                   for v in x: yield from walk(v)
-          a=json.load(open('Chaos - Chaos Space Marines.json'))['catalogue']
-          e=next(x for x in a['sharedSelectionEntries'] if x['name']=='Chaos Terminator Squad')
-          for o in walk(e):
-              if o.get('name') in ['4-9 Chaos Terminators','Elite Terminators','Terminators','Terminator Champion','Melee weapon','Ranged weapon'] or o.get('type')=='model':
-                  print('NODE',o.get('name'),o.get('id'),json.dumps({k:o[k] for k in ['constraints','modifiers','defaultSelectionEntryId','defaultSelectionEntryId2'] if k in o}),[(k,[(x.get('name'),x.get('id'),x.get('targetId')) for x in o.get(k,[])]) for k in ['selectionEntries','selectionEntryGroups','entryLinks']])
-          for o in walk(a):
-              if o.get('id')=='8a3b-f35b-1b6a-6196':
-                  print('CHAOSCHAIN',json.dumps(o,ensure_ascii=False))
-          for file in glob.glob('*Space Marines*.json'):
-              if file.startswith('Chaos'): continue
-              print('FILE',file)
-              cat=json.load(open(file))['catalogue']
-              for o in walk(cat):
-                  if 'chainfist' in o.get('name','').lower() and o.get('typeName')=='Melee Weapons':
-                      print('CHAIN',o['name'],[(c['name'],c.get('$text')) for c in o['characteristics']])
+          def byid(x,i):
+              hits=[o for o in walk(x) if o.get('id')==i]
+              assert len(hits)==1,(i,len(hits))
+              return hits[0]
+          unit=byid(a,'203d-c50f-a438-4982')
+          originalunit=byid(original,'203d-c50f-a438-4982')
+          ordinary=byid(unit,'a1c6-1bc4-e5be-eecb')
+          keep={'d30b-b831-35ff-d173','2b20-3666-aa6a-4659'}
+          ordinary['selectionEntries']=[x for x in ordinary['selectionEntries'] if x['id'] in keep]
+          assert {x['id'] for x in ordinary['selectionEntries']}==keep
+          elite=byid(unit,'fb50-52da-26d0-b692')
+          melee=next(g for g in elite['selectionEntryGroups'] if g['name']=='Melee weapon')
+          assert {x['name'] for x in melee.get('selectionEntries',[])+melee.get('entryLinks',[])}=={'Accursed weapon','Power fist','Chainfist'}
+          assert sorted(x['value'] for x in melee['constraints'])==[1,1]
+          changes={unit['id']:unit}
+          # Eliminate aggregate squad caps on shared melee upgrades, retaining per-model limits.
+          chain=byid(a,'8a3b-f35b-1b6a-6196')
+          power=byid(a,'8154-2146-1197-90be')
+          for w in (chain,power):
+              caps=[c for c in w.get('constraints',[]) if c.get('scope')==unit['id'] and c.get('type')=='max']
+              ids={c['id'] for c in caps}
+              w['constraints']=[c for c in w.get('constraints',[]) if c['id'] not in ids]
+              if 'modifiers' in w: w['modifiers']=[m for m in w['modifiers'] if m.get('field') not in ids]
+              if 'modifierGroups' in w:
+                  for g in walk(w['modifierGroups']):
+                      if 'modifiers' in g: g['modifiers']=[m for m in g['modifiers'] if m.get('field') not in ids]
+              changes[w['id']]=w
+              print('REMOVED',w['name'],len(caps),'squad-wide caps')
+          # Modernize the chainfist using the anti-Monster/Vehicle infantry baseline.
+          sm=json.load(open('Imperium - Space Marines.json'))['catalogue']
+          candidates=[o for o in walk(sm) if o.get('name')=='Chainfist' and o.get('typeName')=='Melee Weapons' and any('Anti-Monster 3+' in str(c.get('$text')) for c in o.get('characteristics',[]))]
+          assert candidates
+          baseline={c['name']:c.get('$text') for c in candidates[0]['characteristics']}
+          assert all({c['name']:c.get('$text') for c in q['characteristics']}==baseline for q in candidates)
+          link=next(x for x in chain['infoLinks'] if x.get('type')=='profile' and x['name']=='Chainfist')
+          profile=byid(a,link['targetId'])
+          print('CHAINFIST BEFORE',[(c['name'],c.get('$text')) for c in profile['characteristics']])
+          print('CHAINFIST BASELINE',baseline)
+          otherusers=[o for o in walk(a) if o.get('targetId')==chain['id'] and o.get('id') not in {x.get('id') for x in walk(unit)}]
+          assert not otherusers,[(x.get('name'),x.get('id')) for x in otherusers]
+          profileusers=[o for o in walk(a) if o.get('targetId')==profile['id']]
+          assert len(profileusers)==1,[(x.get('name'),x.get('id')) for x in profileusers]
+          for c in profile['characteristics']:
+              c['$text']=baseline[c['name']]
+          changes[profile['id']]=profile
+          # Keep the default selection anchored to the mandatory elite model, not a nested optional model.
+          group=byid(unit,'9977-c11-280e-fb88')
+          group['defaultSelectionEntryId']=elite['id']
+          # Ensure no remaining squad-wide caps on chainfist or power fist.
+          for w in (chain,power):
+              assert not any(c.get('scope')==unit['id'] and c.get('type')=='max' for c in w['constraints'])
+          assert unit['costs']==originalunit['costs'] and unit['modifiers']==originalunit['modifiers']
+          assert byid(unit,'bbc7-c418-7e46-61b0')==byid(originalunit,'bbc7-c418-7e46-61b0')
+          assert collections.Counter(o['id'] for o in walk(revised) if 'id' in o)<=collections.Counter(o['id'] for o in walk(original) if 'id' in o)
+          # Replace only changed top-level objects, preserving everything else byte-for-byte.
+          decoder=json.JSONDecoder()
+          replacements=[]
+          newline='\r\n' if '\r\n' in raw else '\n'
+          for m in re.finditer(r'^      \{\r?\n',raw,re.M):
+              obj,end=decoder.raw_decode(raw,m.start()+6)
+              if obj.get('id') in changes:
+                  assert obj==byid(original,obj['id'])
+                  block=json.dumps(changes[obj['id']],ensure_ascii=False,indent=2)
+                  block=newline.join(('      '+line if i else line) for i,line in enumerate(block.splitlines()))
+                  replacements.append((m.start()+6,end,block,obj['id']))
+          assert {x[3] for x in replacements}==set(changes)
+          for start,end,block,_ in reversed(replacements): raw=raw[:start]+block+raw[end:]
+          assert json.loads(raw)==revised
+          p.write_bytes(raw.encode('utf-8'))
+          print('Verified two regular loadouts; unrestricted elite melee choices; champion and points preserved')
           PY
+          git diff --check
+          git add -- 'Chaos - Chaos Space Marines.json'
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refine Chaos Terminator wargear and modernize chainfist'
+          git push origin HEAD:refs/heads/main
+          git ls-remote origin refs/heads/main
