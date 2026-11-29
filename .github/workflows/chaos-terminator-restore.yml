@@ -108,6 +108,27 @@ jobs:
               if x.get('type')=='selectionEntry' and x.get('targetId') in modernlinks:
                   x['entryLinks']=copy.deepcopy(modernlinks[x['targetId']]['entryLinks'])
           champ['selectionEntryGroups']=oldgroups
+          # The upstream elite model reused the old champion's IDs; re-key only
+          # the overlapping elite nodes, retaining their modern profiles.
+          import hashlib
+          overlap={x['id'] for x in walk(elite) if 'id' in x}&{x['id'] for x in walk(oldgroups) if 'id' in x}
+          existing={x['id'] for x in walk(revised) if 'id' in x}
+          mapping={}
+          for ident in sorted(overlap):
+              h=hashlib.sha256(('chaos-elite-restore:'+ident).encode()).hexdigest()[:16]
+              new='-'.join(h[i:i+4] for i in range(0,16,4))
+              assert new not in existing
+              mapping[ident]=new
+              existing.add(new)
+          def rekey(x):
+              if isinstance(x,dict):
+                  for key,value in x.items():
+                      if isinstance(value,str) and value in mapping: x[key]=mapping[value]
+                      else: rekey(value)
+              elif isinstance(x,list):
+                  for value in x: rekey(value)
+          rekey(elite)
+          print('Re-keyed overlapping elite IDs:',len(mapping))
           print('Chaos Terminator Squad: 170/300; Despoilers wound re-roll; four elite models and optional ordinary models; restored champion wargear')
           # Restore former Support role using the existing native association implementation.
           s=aa['Sorcerer in Terminator Armour']
