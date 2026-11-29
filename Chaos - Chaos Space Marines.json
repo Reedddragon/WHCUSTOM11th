@@ -6296,7 +6296,7 @@
                             "id": "33a6-e052-bf9d-bed7",
                             "profiles": [
                               {
-                                "name": "Tyrant Chainfist",
+                                "name": "Tyrant Chainfist - Standard",
                                 "typeId": "8a40-4aaa-c780-9046",
                                 "typeName": "Melee Weapons",
                                 "hidden": false,
@@ -6333,9 +6333,67 @@
                                     "typeId": "3254-9fe6-d824-513e"
                                   },
                                   {
-                                    "$text": "Anti-Monster 3+, Anti-Vehicle 3+",
+                                    "$text": "-",
                                     "name": "Keywords",
                                     "typeId": "893f-9000-ccf7-648e"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "Tyrant Chainfist - Hunter",
+                                "typeId": "8a40-4aaa-c780-9046",
+                                "typeName": "Melee Weapons",
+                                "hidden": false,
+                                "id": "c51e-a7f1-5201-0001",
+                                "characteristics": [
+                                  {
+                                    "$text": "Melee",
+                                    "name": "Range",
+                                    "typeId": "914c-b413-91e3-a132"
+                                  },
+                                  {
+                                    "$text": "3",
+                                    "name": "A",
+                                    "typeId": "2337-daa1-6682-b110"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "WS",
+                                    "typeId": "95d1-95f-45b4-11d6"
+                                  },
+                                  {
+                                    "$text": "12",
+                                    "name": "S",
+                                    "typeId": "ab33-d393-96ce-ccba"
+                                  },
+                                  {
+                                    "$text": "-3",
+                                    "name": "AP",
+                                    "typeId": "41a0-1301-112a-e2f2"
+                                  },
+                                  {
+                                    "$text": "3",
+                                    "name": "D",
+                                    "typeId": "3254-9fe6-d824-513e"
+                                  },
+                                  {
+                                    "$text": "Hunter: Monster/Vehicle",
+                                    "name": "Keywords",
+                                    "typeId": "893f-9000-ccf7-648e"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "Tyrant Chainfist Profiles",
+                                "typeId": "9cc3-6d83-4dd3-9b64",
+                                "typeName": "Abilities",
+                                "hidden": false,
+                                "id": "c51e-a7f1-5201-0002",
+                                "characteristics": [
+                                  {
+                                    "name": "Description",
+                                    "typeId": "9b8f-694b-e5e-b573",
+                                    "$text": "Before selecting targets for this weapon, select one of its eligible profiles to make attacks with. The Hunter profile can only target MONSTER or VEHICLE units."
                                   }
                                 ]
                               }
@@ -6485,7 +6543,7 @@
                                   {
                                     "name": "S",
                                     "typeId": "2229-f494-25db-c5d3",
-                                    "$text": "10"
+                                    "$text": "12"
                                   },
                                   {
                                     "name": "AP",
@@ -6495,7 +6553,7 @@
                                   {
                                     "name": "D",
                                     "typeId": "a354-c1c8-a745-f9e3",
-                                    "$text": "D6"
+                                    "$text": "D3+3"
                                   },
                                   {
                                     "name": "Keywords",
@@ -6627,7 +6685,7 @@
                                   {
                                     "name": "D",
                                     "typeId": "a354-c1c8-a745-f9e3",
-                                    "$text": "D6"
+                                    "$text": "D3+2"
                                   },
                                   {
                                     "name": "Keywords",
@@ -6972,7 +7030,7 @@
                                     "typeId": "94d-8a98-cf90-183e"
                                   },
                                   {
-                                    "$text": "10",
+                                    "$text": "12",
                                     "name": "S",
                                     "typeId": "2229-f494-25db-c5d3"
                                   },
@@ -6982,12 +7040,12 @@
                                     "typeId": "9ead-8a10-520-de15"
                                   },
                                   {
-                                    "$text": "D6",
+                                    "$text": "D3+3",
                                     "name": "D",
                                     "typeId": "a354-c1c8-a745-f9e3"
                                   },
                                   {
-                                    "$text": "Lethal Hits, Blast, Heavy",
+                                    "$text": "Lethal Hits, Blast 1, Heavy",
                                     "name": "Keywords",
                                     "typeId": "7f1b-8591-2fcf-d01c"
                                   }
@@ -7053,7 +7111,7 @@
                                     "typeId": "a354-c1c8-a745-f9e3"
                                   },
                                   {
-                                    "$text": "Sustained Hits 1, Blast, Heavy",
+                                    "$text": "Sustained Hits 1, Blast 2, Heavy",
                                     "name": "Keywords",
                                     "typeId": "7f1b-8591-2fcf-d01c"
                                   }
@@ -7114,12 +7172,12 @@
                                     "typeId": "9ead-8a10-520-de15"
                                   },
                                   {
-                                    "$text": "D6",
+                                    "$text": "D3+2",
                                     "name": "D",
                                     "typeId": "a354-c1c8-a745-f9e3"
                                   },
                                   {
-                                    "$text": "Blast, Heavy",
+                                    "$text": "Blast 1, Heavy",
                                     "name": "Keywords",
                                     "typeId": "7f1b-8591-2fcf-d01c"
                                   }
@@ -7163,7 +7221,7 @@
                                     "typeId": "a354-c1c8-a745-f9e3"
                                   },
                                   {
-                                    "$text": "Blast, Indirect Fire, Heavy",
+                                    "$text": "Blast 1, Indirect Fire, Heavy",
                                     "name": "Keywords",
                                     "typeId": "7f1b-8591-2fcf-d01c"
                                   }
@@ -7207,7 +7265,7 @@
                                     "typeId": "a354-c1c8-a745-f9e3"
                                   },
                                   {
-                                    "$text": "Blast, Heavy",
+                                    "$text": "Blast 1, Heavy",
                                     "name": "Keywords",
                                     "typeId": "7f1b-8591-2fcf-d01c"
                                   }
@@ -7273,7 +7331,7 @@
                                     "typeId": "a354-c1c8-a745-f9e3"
                                   },
                                   {
-                                    "$text": "Blast, Indirect Fire, Heavy",
+                                    "$text": "Blast 2, Indirect Fire, Heavy",
                                     "name": "Keywords",
                                     "typeId": "7f1b-8591-2fcf-d01c"
                                   }
@@ -7355,7 +7413,7 @@
                             "id": "1734-faa4-d81c-fa1b",
                             "profiles": [
                               {
-                                "name": "Tyrant Chainfist",
+                                "name": "Tyrant Chainfist - Standard",
                                 "typeId": "8a40-4aaa-c780-9046",
                                 "typeName": "Melee Weapons",
                                 "hidden": false,
@@ -7392,9 +7450,67 @@
                                     "typeId": "3254-9fe6-d824-513e"
                                   },
                                   {
-                                    "$text": "Anti-Monster 3+, Anti-Vehicle 3+",
+                                    "$text": "-",
                                     "name": "Keywords",
                                     "typeId": "893f-9000-ccf7-648e"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "Tyrant Chainfist - Hunter",
+                                "typeId": "8a40-4aaa-c780-9046",
+                                "typeName": "Melee Weapons",
+                                "hidden": false,
+                                "id": "c51e-a7f1-5202-0001",
+                                "characteristics": [
+                                  {
+                                    "$text": "Melee",
+                                    "name": "Range",
+                                    "typeId": "914c-b413-91e3-a132"
+                                  },
+                                  {
+                                    "$text": "3",
+                                    "name": "A",
+                                    "typeId": "2337-daa1-6682-b110"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "WS",
+                                    "typeId": "95d1-95f-45b4-11d6"
+                                  },
+                                  {
+                                    "$text": "12",
+                                    "name": "S",
+                                    "typeId": "ab33-d393-96ce-ccba"
+                                  },
+                                  {
+                                    "$text": "-3",
+                                    "name": "AP",
+                                    "typeId": "41a0-1301-112a-e2f2"
+                                  },
+                                  {
+                                    "$text": "3",
+                                    "name": "D",
+                                    "typeId": "3254-9fe6-d824-513e"
+                                  },
+                                  {
+                                    "$text": "Hunter: Monster/Vehicle",
+                                    "name": "Keywords",
+                                    "typeId": "893f-9000-ccf7-648e"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "Tyrant Chainfist Profiles",
+                                "typeId": "9cc3-6d83-4dd3-9b64",
+                                "typeName": "Abilities",
+                                "hidden": false,
+                                "id": "c51e-a7f1-5202-0002",
+                                "characteristics": [
+                                  {
+                                    "name": "Description",
+                                    "typeId": "9b8f-694b-e5e-b573",
+                                    "$text": "Before selecting targets for this weapon, select one of its eligible profiles to make attacks with. The Hunter profile can only target MONSTER or VEHICLE units."
                                   }
                                 ]
                               }
