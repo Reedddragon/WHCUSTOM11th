@@ -1,0 +1,73 @@
+name: Restore approved Perturabo and Tormentor entries
+on:
+  push:
+    branches: [repair/perturabo-tormentor-restore]
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Restore only approved entries
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin backup-before-bsdata-sync-2026-10-25
+          git show 'FETCH_HEAD:Chaos - Chaos Space Marines.json' > /tmp/presync.json
+          python3 - <<'PY'
+          import json, pathlib, re, copy
+          p = pathlib.Path('Chaos - Chaos Space Marines.json')
+          raw = p.read_bytes().decode('utf-8')
+          original = json.loads(raw)
+          expected = copy.deepcopy(original)
+          c = expected['catalogue']
+          b = json.loads(pathlib.Path('/tmp/presync.json').read_text())['catalogue']
+          names = {'Peterturbo', 'Tormentor'}
+          def walk(o):
+              if isinstance(o, dict):
+                  yield o
+                  for v in o.values():
+                      yield from walk(v)
+              elif isinstance(o, list):
+                  for v in o:
+                      yield from walk(v)
+          ids = {o['id'] for o in walk(original) if 'id' in o}
+          changes = {
+              '➤ Logos Combi-weapon array - Bulletstorm Bolters': 'Twin-Linked, Rapid Fire 2',
+              '➤ Logos Missile array - Warpstorm Grenades': 'Indirect Fire, Blast 2',
+              '➤ Forgebreaker - Sweep': 'Cleave 2',
+          }
+          seen = {k:0 for k in changes}
+          for key in ['categoryEntries','entryLinks','sharedSelectionEntries','profileTypes']:
+              ns = {'Lord of Iron'} if key == 'profileTypes' else names
+              entries = [copy.deepcopy(x) for x in b[key] if x.get('name') in ns]
+              assert len(entries) == len(ns) and not any(x.get('name') in ns for x in c[key]), key
+              assert not any(o.get('id') in ids for o in walk(entries)), key
+              if key == 'sharedSelectionEntries':
+                  assert {x['name']: next(y['value'] for y in x['costs'] if y['name']=='pts') for x in entries} == {'Peterturbo':350, 'Tormentor':450}
+                  for o in walk(entries):
+                      if o.get('name') in changes and 'characteristics' in o:
+                          kw = next(x for x in o['characteristics'] if x['name']=='Keywords')
+                          kw['$text'] = changes[o['name']]
+                          seen[o['name']] += 1
+              pattern = re.compile(r'^(    "' + key + r'": \[)(\r?\n)', re.M)
+              assert len(list(pattern.finditer(raw))) == 1, key
+              block = ',\n'.join('\n'.join('      '+line for line in json.dumps(x, ensure_ascii=False, indent=2).splitlines()) for x in entries)
+              raw = pattern.sub(lambda m: m[1]+m[2]+block.replace('\n',m[2])+','+m[2],raw,count=1)
+              c[key][0:0] = entries
+          assert all(n == 1 for n in seen.values())
+          assert json.loads(raw) == expected
+          p.write_bytes(raw.encode('utf-8'))
+          PY
+          git diff --check
+          git add -- 'Chaos - Chaos Space Marines.json'
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore Perturabo and Tormentor with approved weapon keywords'
+          git push origin HEAD:refs/heads/main
+          git ls-remote origin refs/heads/main
