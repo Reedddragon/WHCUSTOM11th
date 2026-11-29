@@ -1,4 +1,4 @@
-name: Isolated daemon engine comparison
+name: Restore pre-sync daemon engine points
 on:
   push:
     branches: [review/daemon-engine-comparison]
@@ -6,41 +6,86 @@ on:
 permissions:
   contents: write
 jobs:
-  compare:
+  restore:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: review/daemon-engine-comparison
+          ref: main
           fetch-depth: 1
       - shell: bash
         run: |
           set -euo pipefail
-          git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main +refs/heads/backup-before-bsdata-sync-2026-10-25:refs/remotes/origin/backup-before-bsdata-sync-2026-10-25
+          git fetch --depth=1 origin backup-before-bsdata-sync-2026-10-25
           python3 - <<'PY'
-          import json, subprocess, pathlib
-          refs=['origin/backup-before-bsdata-sync-2026-10-25','origin/main']
-          paths=['Chaos - Chaos Space Marines.json','Library - Astartes Heresy Legends.json']
-          ids=['3e98-7689-8bf0-96e0','29f9-fc47-787e-d9d3','45b-19f6-38d2-703f','d37d-7e8f-341b-c67c','b27f-1c85-5e7f-4e7d','79e5-a673-cca5-91a4','4893-c42f-4ca8-2b3d','8373-f06d-7680-9de','7e7a-96f6-cad0-50ec','412c-3499-8275-2637','9401-616b-6e9e-10e5','fdad-1104-a934-3812','6c76-b4e-4437-27e2','f564-7bc-21a6-7796','5bb7-ac8-4448-a4d8']
-          def git(*args):
-              return subprocess.check_output(['git',*args],text=True)
-          def extract(ref):
-              out={}
-              for path in paths:
-                  c=json.loads(git('show',ref+':'+path))['catalogue']
-                  for u in c.get('sharedSelectionEntries',[]):
-                      if u.get('id') in ids:
-                          out[u['id']]={'name':u['name'],'pts':next((x['value'] for x in u.get('costs',[]) if x['name']=='pts'),None),'profiles':{p['name']:{x['name']:x.get('$text','') for x in p.get('characteristics',[]) if x['name']!='Base'} for p in u.get('profiles',[])}}
-              assert set(out)==set(ids),set(ids)-set(out)
-              return out
-          a,b=map(extract,refs)
-          report={'refs':{r:git('rev-parse',r).strip() for r in refs},'units':[{'pre_sync':a[i],'current':b[i]} for i in ids]}
-          pathlib.Path('daemon-engine-comparison.json').write_text(json.dumps(report,indent=2)+'\n')
-          print('Verified',len(ids),'units in both refs')
+          import json,copy,re,pathlib,subprocess
+          targets={
+              'Chaos - Chaos Space Marines.json':{
+                  '3e98-7689-8bf0-96e0':(120,80),
+                  '45b-19f6-38d2-703f':(155,90),
+                  'd37d-7e8f-341b-c67c':(125,100),
+                  '29f9-fc47-787e-d9d3':(300,230),
+                  '79e5-a673-cca5-91a4':(175,100),
+                  'b27f-1c85-5e7f-4e7d':(450,350)},
+              'Library - Astartes Heresy Legends.json':{
+                  '412c-3499-8275-2637':(150,80)}}
+          decoder=json.JSONDecoder()
+          for filename,changes in targets.items():
+              p=pathlib.Path(filename)
+              raw=p.read_bytes().decode('utf-8')
+              orig=json.loads(raw)
+              expected=copy.deepcopy(orig)
+              backup=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+filename]))
+              def unit(d,i):
+                  hits=[x for x in d['catalogue']['sharedSelectionEntries'] if x['id']==i]
+                  assert len(hits)==1,(i,len(hits))
+                  return hits[0]
+              def pts(u):
+                  hits=[x for x in u['costs'] if x['name']=='pts']
+                  assert len(hits)==1,u['name']
+                  return hits[0]
+              replacements=[]
+              for i,(old,new) in changes.items():
+                  u=unit(orig,i)
+                  assert pts(unit(backup,i))['value']==new,(u['name'],'backup mismatch')
+                  assert pts(u)['value'] in (old,new),(u['name'],'unexpected current points',pts(u)['value'])
+                  if pts(u)['value']==new:continue
+                  pts(unit(expected,i))['value']=new
+                  hits=[]
+                  for m in re.finditer(r'(?m)^([ \t]*)\{\s*\r?\n',raw):
+                      if len(m.group(1))!=6:continue
+                      start=m.start()+len(m.group(1))
+                      obj,end=decoder.raw_decode(raw,start)
+                      if obj.get('id')==i:
+                          assert obj==u
+                          hits.append((start,end))
+                  assert len(hits)==1,(i,len(hits))
+                  start,end=hits[0]
+                  block=raw[start:end]
+                  # Locate the direct cost object by matching the parsed points entry.
+                  matches=[]
+                  for m in re.finditer(r'\{\s*\r?\n',block):
+                      obj,stop=decoder.raw_decode(block,m.start())
+                      if obj==pts(u):
+                          matches.append((m.start(),stop))
+                  assert len(matches)==1,(u['name'],len(matches))
+                  a,b=matches[0]
+                  cost=block[a:b]
+                  cost2,n=re.subn(r'("value"\s*:\s*)'+str(old)+r'(?=\s*[,}])',lambda m:m.group(1)+str(new),cost)
+                  assert n==1
+                  replacements.append((start+a,start+b,cost2))
+                  print(u['name'],old,'->',new)
+              for a,b,v in sorted(replacements,reverse=True):
+                  raw=raw[:a]+v+raw[b:]
+              assert json.loads(raw)==expected,filename
+              p.write_bytes(raw.encode('utf-8'))
           PY
+          git diff --check
+          git add -- 'Chaos - Chaos Space Marines.json' 'Library - Astartes Heresy Legends.json'
+          if git diff --cached --quiet; then echo 'Already restored'; exit 0; fi
+          git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f -- daemon-engine-comparison.json
-          git diff --cached --quiet && exit 0
-          git commit -m 'Verify isolated daemon engine comparison [skip ci]'
-          git push origin HEAD:refs/heads/review/daemon-engine-comparison
+          git commit -m 'Restore pre-sync daemon engine points'
+          git push origin HEAD:refs/heads/main
+          git ls-remote origin refs/heads/main
