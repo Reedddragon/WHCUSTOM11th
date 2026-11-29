@@ -16,6 +16,16 @@
       {"name": "Library - Titans", "id": "e38d-6f72-2f93-b830", "importRootEntries": true, "targetId": "7481-280e-b55e-7867", "type": "catalogue"}
     ],
     "categoryEntries": [
+      {
+        "name": "Iron Warrior",
+        "id": "6390-b37b-28b5-eb73",
+        "hidden": false
+      },
+      {
+        "name": "Tyrant Siege Terminators",
+        "id": "4c81-6302-449d-2a3f",
+        "hidden": false
+      },
       {"name": "Lucius the Eternal", "id": "4-7448-3997-8618", "hidden": false},
       {"name": "Chaos Undivided", "id": "2c5c-6ca6-777-c633", "hidden": false},
       {"name": "Abaddon the Despoiler", "id": "a86c-a6a7-50db-d628", "hidden": false},
@@ -195,6 +205,14 @@
       }
     ],
     "entryLinks": [
+      {
+        "import": true,
+        "name": "Tyrant Siege Terminators",
+        "hidden": false,
+        "id": "2a12-6004-3f17-1b7d",
+        "targetId": "0a4a-5236-3735-44c3",
+        "type": "selectionEntry"
+      },
       {
         "name": "Detachment",
         "id": "bb73-b206-9ef3-6644",
@@ -6096,6 +6114,1750 @@
       }
     ],
     "sharedSelectionEntries": [
+      {
+        "type": "unit",
+        "import": true,
+        "name": "Tyrant Siege Terminators",
+        "hidden": false,
+        "id": "0a4a-5236-3735-44c3",
+        "profiles": [
+          {
+            "name": "Siege Breakers",
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
+            "hidden": false,
+            "id": "6f9b-b6c5-3a4f-5d76",
+            "characteristics": [
+              {
+                "$text": "Each time this unit makes a Dark Pact, until the end of the phase, each time a model in this unit makes an attack, you can re-roll the Wound roll.",
+                "name": "Description",
+                "typeId": "9b8f-694b-e5e-b573"
+              }
+            ]
+          },
+          {
+            "name": "Omni Scope",
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
+            "hidden": false,
+            "id": "2326-449e-9360-831f",
+            "characteristics": [
+              {
+                "$text": "Each time a model in this unit makes an attack with a ranged weapon, you can ignore any or all modifiers to the Hit roll and any or all modifiers to the Ballistic Skill characteristic of that weapon.",
+                "name": "Description",
+                "typeId": "9b8f-694b-e5e-b573"
+              }
+            ]
+          }
+        ],
+        "infoLinks": [
+          {
+            "name": "Dark Pacts",
+            "id": "13cc-3904-76e1-3418",
+            "hidden": false,
+            "targetId": "fd69-68cc-5d63-c84d",
+            "type": "rule"
+          },
+          {
+            "name": "Deep Strike",
+            "id": "e4f7-d681-293d-40a9",
+            "hidden": false,
+            "targetId": "7cb5-dd6b-dd87-ad3b",
+            "type": "rule"
+          }
+        ],
+        "categoryLinks": [
+          {
+            "name": "Faction: Heretic Astartes",
+            "hidden": false,
+            "id": "9b87-e69d-4c86-6ee0",
+            "targetId": "1e42-dfae-cbdd-207d",
+            "primary": false
+          },
+          {
+            "name": "Infantry",
+            "hidden": false,
+            "id": "8f28-207a-a15b-c40b",
+            "targetId": "cf47-a0d7-7207-29dc",
+            "primary": true
+          },
+          {
+            "name": "Chaos",
+            "hidden": false,
+            "id": "b064-a668-bb66-c51d",
+            "targetId": "4c00-2578-faf5-6918",
+            "primary": false
+          },
+          {
+            "name": "Terminator",
+            "hidden": false,
+            "id": "f102-c45d-431d-6c83",
+            "targetId": "740a-892c-8958-defa",
+            "primary": false
+          },
+          {
+            "name": "Chaos Undivided",
+            "hidden": false,
+            "id": "a2ca-1b2f-89f9-e2df",
+            "targetId": "2c5c-6ca6-777-c633",
+            "primary": false
+          },
+          {
+            "name": "Tyrant Siege Terminators",
+            "hidden": false,
+            "id": "5fdf-856e-86bc-d712",
+            "targetId": "4c81-6302-449d-2a3f",
+            "primary": false
+          },
+          {
+            "name": "Iron Warrior",
+            "hidden": false,
+            "id": "0c5a-cc49-c5a3-7c1d",
+            "targetId": "6390-b37b-28b5-eb73",
+            "primary": false
+          }
+        ],
+        "selectionEntryGroups": [
+          {
+            "name": "Tyrant Siege Terminators",
+            "id": "b277-8761-3d67-d84f",
+            "hidden": false,
+            "constraints": [
+              {
+                "type": "min",
+                "value": 4,
+                "field": "selections",
+                "scope": "parent",
+                "shared": true,
+                "id": "a9f5-a3a4-7f5b-9b55",
+                "percentValue": false,
+                "includeChildSelections": false,
+                "includeChildForces": false
+              },
+              {
+                "type": "max",
+                "value": 4,
+                "field": "selections",
+                "scope": "parent",
+                "shared": true,
+                "id": "58c8-e858-a893-d2eb",
+                "percentValue": false,
+                "includeChildSelections": false,
+                "includeChildForces": false
+              }
+            ],
+            "selectionEntries": [
+              {
+                "type": "model",
+                "import": true,
+                "name": "Tyrants",
+                "hidden": false,
+                "id": "d38e-9037-a99e-146b",
+                "selectionEntryGroups": [
+                  {
+                    "name": "Wargear",
+                    "id": "e16b-9948-af76-d96c",
+                    "hidden": false,
+                    "selectionEntryGroups": [
+                      {
+                        "name": "Melee weapon",
+                        "id": "7c3c-38d8-f5f0-8f30",
+                        "hidden": false,
+                        "constraints": [
+                          {
+                            "type": "max",
+                            "value": 1,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "2fb0-71b4-6301-8960",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          },
+                          {
+                            "type": "min",
+                            "value": 1,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "e529-d9d9-7a59-e51c",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          }
+                        ],
+                        "selectionEntries": [
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Tyrant Chainfist",
+                            "hidden": false,
+                            "id": "33a6-e052-bf9d-bed7",
+                            "profiles": [
+                              {
+                                "name": "Tyrant Chainfist",
+                                "typeId": "8a40-4aaa-c780-9046",
+                                "typeName": "Melee Weapons",
+                                "hidden": false,
+                                "id": "032d-a0cf-eb2d-d064",
+                                "characteristics": [
+                                  {
+                                    "$text": "Melee",
+                                    "name": "Range",
+                                    "typeId": "914c-b413-91e3-a132"
+                                  },
+                                  {
+                                    "$text": "3",
+                                    "name": "A",
+                                    "typeId": "2337-daa1-6682-b110"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "WS",
+                                    "typeId": "95d1-95f-45b4-11d6"
+                                  },
+                                  {
+                                    "$text": "8",
+                                    "name": "S",
+                                    "typeId": "ab33-d393-96ce-ccba"
+                                  },
+                                  {
+                                    "$text": "-2",
+                                    "name": "AP",
+                                    "typeId": "41a0-1301-112a-e2f2"
+                                  },
+                                  {
+                                    "$text": "2",
+                                    "name": "D",
+                                    "typeId": "3254-9fe6-d824-513e"
+                                  },
+                                  {
+                                    "$text": "Anti-Monster 3+, Anti-Vehicle 3+",
+                                    "name": "Keywords",
+                                    "typeId": "893f-9000-ccf7-648e"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "0c1f-292b-7203-3c5d",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          },
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Tyrant Powerfist",
+                            "hidden": false,
+                            "id": "e986-41e7-1783-2738",
+                            "profiles": [
+                              {
+                                "name": "Tyrant Powerfist",
+                                "typeId": "8a40-4aaa-c780-9046",
+                                "typeName": "Melee Weapons",
+                                "hidden": false,
+                                "id": "8321-a652-adcb-c34f",
+                                "characteristics": [
+                                  {
+                                    "$text": "Melee",
+                                    "name": "Range",
+                                    "typeId": "914c-b413-91e3-a132"
+                                  },
+                                  {
+                                    "$text": "4",
+                                    "name": "A",
+                                    "typeId": "2337-daa1-6682-b110"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "WS",
+                                    "typeId": "95d1-95f-45b4-11d6"
+                                  },
+                                  {
+                                    "$text": "8",
+                                    "name": "S",
+                                    "typeId": "ab33-d393-96ce-ccba"
+                                  },
+                                  {
+                                    "$text": "-2",
+                                    "name": "AP",
+                                    "typeId": "41a0-1301-112a-e2f2"
+                                  },
+                                  {
+                                    "$text": "2",
+                                    "name": "D",
+                                    "typeId": "3254-9fe6-d824-513e"
+                                  },
+                                  {
+                                    "name": "Keywords",
+                                    "typeId": "893f-9000-ccf7-648e"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "58ae-707b-811d-e0e6",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          }
+                        ],
+                        "collective": false,
+                        "import": true,
+                        "defaultSelectionEntryId": "1923-7bd-4a79-35be"
+                      },
+                      {
+                        "name": "Ranged weapon",
+                        "id": "f536-35b7-c292-caf6",
+                        "hidden": false,
+                        "constraints": [
+                          {
+                            "type": "min",
+                            "value": 2,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "3a86-fe50-c174-0c66",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          },
+                          {
+                            "type": "max",
+                            "value": 2,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "6f90-61f0-5e6e-c67f",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          }
+                        ],
+                        "selectionEntries": [
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Super-krak Missile Launcher",
+                            "hidden": false,
+                            "id": "4967-7067-e91d-1448",
+                            "profiles": [
+                              {
+                                "name": "Superkrak Missile Launcher",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "848e-544d-5816-2ac8",
+                                "characteristics": [
+                                  {
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc",
+                                    "$text": "48\""
+                                  },
+                                  {
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08",
+                                    "$text": "2"
+                                  },
+                                  {
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e",
+                                    "$text": "3+"
+                                  },
+                                  {
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3",
+                                    "$text": "10"
+                                  },
+                                  {
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15",
+                                    "$text": "-3"
+                                  },
+                                  {
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3",
+                                    "$text": "D6"
+                                  },
+                                  {
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c",
+                                    "$text": "Lethal Hits, Blast 1, Heavy"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "4197-574c-6656-e124",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          },
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Giga-frag Missile Launcher",
+                            "hidden": false,
+                            "id": "3627-ed6f-8ad6-60d3",
+                            "profiles": [
+                              {
+                                "name": "Giga-frag Missile Launcher",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "00f6-b552-c1a3-8719",
+                                "characteristics": [
+                                  {
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc",
+                                    "$text": "48\""
+                                  },
+                                  {
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08",
+                                    "$text": "4"
+                                  },
+                                  {
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e",
+                                    "$text": "3+"
+                                  },
+                                  {
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3",
+                                    "$text": "6"
+                                  },
+                                  {
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15",
+                                    "$text": "-1"
+                                  },
+                                  {
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3",
+                                    "$text": "2"
+                                  },
+                                  {
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c",
+                                    "$text": "Sustained Hits 1, Blast 2, Heavy"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "244d-fa91-a1b5-38aa",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          },
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Tyrant Missile Launcher",
+                            "hidden": false,
+                            "id": "64c9-7a92-6b5d-fc82",
+                            "profiles": [
+                              {
+                                "name": "➤ Tyrant Missile Launcher - Krak",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "0540-7f33-1207-f2ac",
+                                "characteristics": [
+                                  {
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc",
+                                    "$text": "48\""
+                                  },
+                                  {
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08",
+                                    "$text": "1"
+                                  },
+                                  {
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e",
+                                    "$text": "3+"
+                                  },
+                                  {
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3",
+                                    "$text": "10"
+                                  },
+                                  {
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15",
+                                    "$text": "-3"
+                                  },
+                                  {
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3",
+                                    "$text": "D6"
+                                  },
+                                  {
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c",
+                                    "$text": "Blast 1, Heavy"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "➤ Tyrant Missile Launcher - Flak",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "6241-13e6-666d-e1df",
+                                "characteristics": [
+                                  {
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc",
+                                    "$text": "48\""
+                                  },
+                                  {
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08",
+                                    "$text": "3"
+                                  },
+                                  {
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e",
+                                    "$text": "3+"
+                                  },
+                                  {
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3",
+                                    "$text": "5"
+                                  },
+                                  {
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15",
+                                    "$text": "-1"
+                                  },
+                                  {
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3",
+                                    "$text": "1"
+                                  },
+                                  {
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c",
+                                    "$text": "Blast 1, Indirect Fire, Heavy"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "➤ Tyrant Missile Launcher - Frag",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "c791-b611-6e3e-c97c",
+                                "characteristics": [
+                                  {
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc",
+                                    "$text": "48\""
+                                  },
+                                  {
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08",
+                                    "$text": "3"
+                                  },
+                                  {
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e",
+                                    "$text": "3+"
+                                  },
+                                  {
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3",
+                                    "$text": "6"
+                                  },
+                                  {
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15",
+                                    "$text": "-1"
+                                  },
+                                  {
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3",
+                                    "$text": "2"
+                                  },
+                                  {
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c",
+                                    "$text": "Blast 1, Heavy"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "8881-17bb-2cb9-d95c",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          },
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Ultra-Flak Missile Launcher",
+                            "hidden": false,
+                            "id": "140b-f4cf-c0e0-f86a",
+                            "profiles": [
+                              {
+                                "name": "Ultra-Flak Missile Launcher",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "58b8-77dc-6327-9371",
+                                "characteristics": [
+                                  {
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc",
+                                    "$text": "48\""
+                                  },
+                                  {
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08",
+                                    "$text": "4"
+                                  },
+                                  {
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e",
+                                    "$text": "3+"
+                                  },
+                                  {
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3",
+                                    "$text": "5"
+                                  },
+                                  {
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15",
+                                    "$text": "-1"
+                                  },
+                                  {
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3",
+                                    "$text": "1"
+                                  },
+                                  {
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c",
+                                    "$text": "Blast 2, Indirect Fire, Heavy"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "613b-1d49-9cd4-4da5",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          }
+                        ],
+                        "entryLinks": [
+                          {
+                            "import": true,
+                            "name": "Combi-bolter",
+                            "hidden": false,
+                            "id": "5d66-a94f-76d1-0983",
+                            "constraints": [
+                              {
+                                "type": "min",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "aa59-abff-8b9c-37e5"
+                              }
+                            ],
+                            "type": "selectionEntry",
+                            "targetId": "86e9-72cc-9b3d-e7b6"
+                          }
+                        ],
+                        "collective": false,
+                        "import": true
+                      }
+                    ],
+                    "defaultSelectionEntryId": "0b7e-69b7-c058-ff4f"
+                  }
+                ],
+                "entryLinks": [
+                  {
+                    "import": true,
+                    "name": "Unholy Patronage upgrade",
+                    "hidden": false,
+                    "id": "cd72-d615-2d46-6212",
+                    "type": "selectionEntry",
+                    "targetId": "070c-664e-3e05-b8e9"
+                  }
+                ],
+                "profiles": [
+                  {
+                    "name": "Tyrants",
+                    "typeId": "c547-1836-d8a-ff4f",
+                    "typeName": "Unit",
+                    "hidden": false,
+                    "id": "fe91-7f4b-ec14-e1e6",
+                    "characteristics": [
+                      {
+                        "name": "M",
+                        "typeId": "e703-ecb6-5ce7-aec1",
+                        "$text": "4\""
+                      },
+                      {
+                        "name": "T",
+                        "typeId": "d29d-cf75-fc2d-34a4",
+                        "$text": "7"
+                      },
+                      {
+                        "name": "Sv",
+                        "typeId": "450-a17e-9d5e-29da",
+                        "$text": "2+"
+                      },
+                      {
+                        "name": "W",
+                        "typeId": "750a-a2ec-90d3-21fe",
+                        "$text": "4"
+                      },
+                      {
+                        "name": "LD",
+                        "typeId": "58d2-b879-49c7-43bc",
+                        "$text": "6+"
+                      },
+                      {
+                        "name": "OC",
+                        "typeId": "bef7-942a-1a23-59f8",
+                        "$text": "1"
+                      },
+                      {
+                        "name": "InSv",
+                        "typeId": "55a7-5b54-c60d-11dc",
+                        "$text": "4+"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "collective": false,
+            "import": true,
+            "defaultSelectionEntryId": "d30b-b831-35ff-d173",
+            "sortIndex": 3
+          },
+          {
+            "name": "Tyrant Siege Terminators",
+            "id": "1fbe-498c-e008-fb65",
+            "hidden": false,
+            "selectionEntries": [
+              {
+                "type": "model",
+                "import": true,
+                "name": "Siege Master",
+                "hidden": false,
+                "id": "8ed7-2c05-ea45-728f",
+                "selectionEntryGroups": [
+                  {
+                    "name": "Wargear",
+                    "id": "1823-91b9-2c7a-66bf",
+                    "hidden": false,
+                    "selectionEntryGroups": [
+                      {
+                        "name": "Ranged weapon",
+                        "id": "1f6a-e19f-d041-90b0",
+                        "hidden": false,
+                        "constraints": [
+                          {
+                            "type": "min",
+                            "value": 2,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "f2e5-5a6e-7f17-b4c0",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          },
+                          {
+                            "type": "max",
+                            "value": 2,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "f6bc-6db5-5c3b-08f5",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          }
+                        ],
+                        "selectionEntries": [
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Super-krak Missile Launcher",
+                            "hidden": false,
+                            "id": "a90b-e9ed-3074-7c6c",
+                            "profiles": [
+                              {
+                                "name": "Superkrak Missile Launcher",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "7adb-48d4-1a01-b59a",
+                                "characteristics": [
+                                  {
+                                    "$text": "48\"",
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc"
+                                  },
+                                  {
+                                    "$text": "2",
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e"
+                                  },
+                                  {
+                                    "$text": "10",
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3"
+                                  },
+                                  {
+                                    "$text": "-3",
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15"
+                                  },
+                                  {
+                                    "$text": "D6",
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3"
+                                  },
+                                  {
+                                    "$text": "Lethal Hits, Blast, Heavy",
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "b873-cd12-9d88-0529",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          },
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Giga-frag Missile Launcher",
+                            "hidden": false,
+                            "id": "7682-15a2-cacf-188b",
+                            "profiles": [
+                              {
+                                "name": "Giga-frag Missile Launcher",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "d9e9-037a-e756-9357",
+                                "characteristics": [
+                                  {
+                                    "$text": "48\"",
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc"
+                                  },
+                                  {
+                                    "$text": "4",
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e"
+                                  },
+                                  {
+                                    "$text": "6",
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3"
+                                  },
+                                  {
+                                    "$text": "-1",
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15"
+                                  },
+                                  {
+                                    "$text": "2",
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3"
+                                  },
+                                  {
+                                    "$text": "Sustained Hits 1, Blast, Heavy",
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "5574-cb08-fad8-3f56",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          },
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Tyrant Missile Launcher",
+                            "hidden": false,
+                            "id": "d47b-3b47-d528-2310",
+                            "profiles": [
+                              {
+                                "name": "➤ Tyrant Missile Launcher - Krak",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "4156-7794-68b5-02c2",
+                                "characteristics": [
+                                  {
+                                    "$text": "48\"",
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc"
+                                  },
+                                  {
+                                    "$text": "1",
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e"
+                                  },
+                                  {
+                                    "$text": "10",
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3"
+                                  },
+                                  {
+                                    "$text": "-3",
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15"
+                                  },
+                                  {
+                                    "$text": "D6",
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3"
+                                  },
+                                  {
+                                    "$text": "Blast, Heavy",
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "➤ Tyrant Missile Launcher - Flak",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "046f-69e1-d583-19e0",
+                                "characteristics": [
+                                  {
+                                    "$text": "48\"",
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc"
+                                  },
+                                  {
+                                    "$text": "3",
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e"
+                                  },
+                                  {
+                                    "$text": "5",
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3"
+                                  },
+                                  {
+                                    "$text": "-1",
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15"
+                                  },
+                                  {
+                                    "$text": "1",
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3"
+                                  },
+                                  {
+                                    "$text": "Blast, Indirect Fire, Heavy",
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "➤ Tyrant Missile Launcher - Frag",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "1141-3493-39ef-a518",
+                                "characteristics": [
+                                  {
+                                    "$text": "48\"",
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc"
+                                  },
+                                  {
+                                    "$text": "3",
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e"
+                                  },
+                                  {
+                                    "$text": "6",
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3"
+                                  },
+                                  {
+                                    "$text": "-1",
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15"
+                                  },
+                                  {
+                                    "$text": "2",
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3"
+                                  },
+                                  {
+                                    "$text": "Blast, Heavy",
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "d9ce-8b62-3508-cfbb",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          },
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Ultra-Flak Missile Launcher",
+                            "hidden": false,
+                            "id": "3bf8-1539-53ab-ebbb",
+                            "profiles": [
+                              {
+                                "name": "Ultra-Flak Missile Launcher",
+                                "typeId": "f77d-b953-8fa4-b762",
+                                "typeName": "Ranged Weapons",
+                                "hidden": false,
+                                "id": "46b9-4fcc-aea3-695b",
+                                "characteristics": [
+                                  {
+                                    "$text": "48\"",
+                                    "name": "Range",
+                                    "typeId": "9896-9419-16a1-92fc"
+                                  },
+                                  {
+                                    "$text": "4",
+                                    "name": "A",
+                                    "typeId": "3bb-c35f-f54-fb08"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "BS",
+                                    "typeId": "94d-8a98-cf90-183e"
+                                  },
+                                  {
+                                    "$text": "5",
+                                    "name": "S",
+                                    "typeId": "2229-f494-25db-c5d3"
+                                  },
+                                  {
+                                    "$text": "-1",
+                                    "name": "AP",
+                                    "typeId": "9ead-8a10-520-de15"
+                                  },
+                                  {
+                                    "$text": "1",
+                                    "name": "D",
+                                    "typeId": "a354-c1c8-a745-f9e3"
+                                  },
+                                  {
+                                    "$text": "Blast, Indirect Fire, Heavy",
+                                    "name": "Keywords",
+                                    "typeId": "7f1b-8591-2fcf-d01c"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "9448-c58a-07b2-9d6c",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          }
+                        ],
+                        "entryLinks": [
+                          {
+                            "import": true,
+                            "name": "Combi-bolter",
+                            "hidden": false,
+                            "id": "2e24-6bdc-9736-46fb",
+                            "constraints": [
+                              {
+                                "type": "min",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "bdfb-8fdc-f33a-fa44"
+                              }
+                            ],
+                            "type": "selectionEntry",
+                            "targetId": "86e9-72cc-9b3d-e7b6"
+                          }
+                        ],
+                        "collective": false,
+                        "import": true
+                      },
+                      {
+                        "name": "Melee weapon",
+                        "id": "f304-7b7a-d090-8bfe",
+                        "hidden": false,
+                        "constraints": [
+                          {
+                            "type": "max",
+                            "value": 1,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "d73e-1c16-b67f-81b5",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          },
+                          {
+                            "type": "min",
+                            "value": 1,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "d22b-4dbe-dde9-23fb",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          }
+                        ],
+                        "selectionEntries": [
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Tyrant Chainfist",
+                            "hidden": false,
+                            "id": "1734-faa4-d81c-fa1b",
+                            "profiles": [
+                              {
+                                "name": "Tyrant Chainfist",
+                                "typeId": "8a40-4aaa-c780-9046",
+                                "typeName": "Melee Weapons",
+                                "hidden": false,
+                                "id": "38b3-5714-8b3d-4917",
+                                "characteristics": [
+                                  {
+                                    "$text": "Melee",
+                                    "name": "Range",
+                                    "typeId": "914c-b413-91e3-a132"
+                                  },
+                                  {
+                                    "$text": "3",
+                                    "name": "A",
+                                    "typeId": "2337-daa1-6682-b110"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "WS",
+                                    "typeId": "95d1-95f-45b4-11d6"
+                                  },
+                                  {
+                                    "$text": "8",
+                                    "name": "S",
+                                    "typeId": "ab33-d393-96ce-ccba"
+                                  },
+                                  {
+                                    "$text": "-2",
+                                    "name": "AP",
+                                    "typeId": "41a0-1301-112a-e2f2"
+                                  },
+                                  {
+                                    "$text": "2",
+                                    "name": "D",
+                                    "typeId": "3254-9fe6-d824-513e"
+                                  },
+                                  {
+                                    "$text": "Anti-Monster 3+, Anti-Vehicle 3+",
+                                    "name": "Keywords",
+                                    "typeId": "893f-9000-ccf7-648e"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "7346-30f3-d17b-7d47",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          },
+                          {
+                            "type": "upgrade",
+                            "import": true,
+                            "name": "Tyrant Powerfist",
+                            "hidden": false,
+                            "id": "38bd-7aba-37f3-7455",
+                            "profiles": [
+                              {
+                                "name": "Tyrant Powerfist",
+                                "typeId": "8a40-4aaa-c780-9046",
+                                "typeName": "Melee Weapons",
+                                "hidden": false,
+                                "id": "70ef-26b0-7353-3153",
+                                "characteristics": [
+                                  {
+                                    "$text": "Melee",
+                                    "name": "Range",
+                                    "typeId": "914c-b413-91e3-a132"
+                                  },
+                                  {
+                                    "$text": "4",
+                                    "name": "A",
+                                    "typeId": "2337-daa1-6682-b110"
+                                  },
+                                  {
+                                    "$text": "3+",
+                                    "name": "WS",
+                                    "typeId": "95d1-95f-45b4-11d6"
+                                  },
+                                  {
+                                    "$text": "8",
+                                    "name": "S",
+                                    "typeId": "ab33-d393-96ce-ccba"
+                                  },
+                                  {
+                                    "$text": "-2",
+                                    "name": "AP",
+                                    "typeId": "41a0-1301-112a-e2f2"
+                                  },
+                                  {
+                                    "$text": "2",
+                                    "name": "D",
+                                    "typeId": "3254-9fe6-d824-513e"
+                                  },
+                                  {
+                                    "name": "Keywords",
+                                    "typeId": "893f-9000-ccf7-648e"
+                                  }
+                                ]
+                              }
+                            ],
+                            "constraints": [
+                              {
+                                "type": "max",
+                                "value": 1,
+                                "field": "selections",
+                                "scope": "parent",
+                                "shared": true,
+                                "id": "8911-8aeb-1cc2-d7e2",
+                                "percentValue": false,
+                                "includeChildSelections": false,
+                                "includeChildForces": false
+                              }
+                            ]
+                          }
+                        ],
+                        "collective": false,
+                        "import": true,
+                        "defaultSelectionEntryId": "1923-7bd-4a79-35be"
+                      }
+                    ],
+                    "defaultSelectionEntryId": "0b7e-69b7-c058-ff4f"
+                  }
+                ],
+                "constraints": [
+                  {
+                    "type": "min",
+                    "value": 1,
+                    "field": "selections",
+                    "scope": "parent",
+                    "shared": true,
+                    "id": "8b1f-8fe5-1940-6187",
+                    "includeChildSelections": false
+                  },
+                  {
+                    "type": "max",
+                    "value": 1,
+                    "field": "selections",
+                    "scope": "parent",
+                    "shared": true,
+                    "id": "4ebf-3a1e-5e4d-ee71",
+                    "includeChildSelections": false
+                  }
+                ],
+                "entryLinks": [
+                  {
+                    "import": true,
+                    "name": "Unholy Patronage upgrade",
+                    "hidden": false,
+                    "id": "e7d4-461d-3cfb-9e80",
+                    "type": "selectionEntry",
+                    "targetId": "070c-664e-3e05-b8e9"
+                  }
+                ],
+                "profiles": [
+                  {
+                    "name": "Siege Master",
+                    "typeId": "c547-1836-d8a-ff4f",
+                    "typeName": "Unit",
+                    "hidden": false,
+                    "id": "bf84-5504-d04d-792f",
+                    "characteristics": [
+                      {
+                        "name": "M",
+                        "typeId": "e703-ecb6-5ce7-aec1",
+                        "$text": "4\""
+                      },
+                      {
+                        "name": "T",
+                        "typeId": "d29d-cf75-fc2d-34a4",
+                        "$text": "7"
+                      },
+                      {
+                        "name": "Sv",
+                        "typeId": "450-a17e-9d5e-29da",
+                        "$text": "2+"
+                      },
+                      {
+                        "name": "W",
+                        "typeId": "750a-a2ec-90d3-21fe",
+                        "$text": "4"
+                      },
+                      {
+                        "name": "LD",
+                        "typeId": "58d2-b879-49c7-43bc",
+                        "$text": "6+"
+                      },
+                      {
+                        "name": "OC",
+                        "typeId": "bef7-942a-1a23-59f8",
+                        "$text": "1"
+                      },
+                      {
+                        "name": "InSv",
+                        "typeId": "55a7-5b54-c60d-11dc",
+                        "$text": "4+"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "sortIndex": 2
+          }
+        ],
+        "entryLinks": [
+          {
+            "import": true,
+            "name": "Crusade",
+            "hidden": false,
+            "id": "00b4-cd6b-1a31-c4b9",
+            "type": "selectionEntryGroup",
+            "targetId": "16e2-c30d-b136-1a67",
+            "sortIndex": 1
+          }
+        ],
+        "costs": [
+          {
+            "name": "pts",
+            "typeId": "51b2-306e-1021-d207",
+            "value": 250
+          },
+          {
+            "name": "Crusade Points",
+            "typeId": "b03b-c239-15a5-da55",
+            "value": 0
+          },
+          {
+            "name": "Crusade: Battle Honours",
+            "typeId": "75bb-ded1-c86d-bdf0",
+            "value": 0
+          },
+          {
+            "name": "Crusade: Experience",
+            "typeId": "a623-fe74-1d33-cddf",
+            "value": 0
+          },
+          {
+            "name": "Crusade: Weapon Modifications",
+            "typeId": "716d-91b7-d55a-1022",
+            "value": 0
+          },
+          {
+            "name": "Blackstone Fragments",
+            "typeId": "ac6b-ced3-9b5e-9a6e",
+            "value": 0
+          },
+          {
+            "name": "Detachment Points",
+            "typeId": "82ae-1066-5107-6ae0",
+            "value": 0
+          },
+          {
+            "name": "Enhancements",
+            "typeId": "f759-1bc4-cb3a-f0d2",
+            "value": 0
+          }
+        ],
+        "constraints": [
+          {
+            "type": "max",
+            "value": 3,
+            "field": "selections",
+            "scope": "force",
+            "shared": true,
+            "id": "46cd-e55a-8fef-5414",
+            "percentValue": false,
+            "includeChildSelections": true,
+            "includeChildForces": false
+          },
+          {
+            "type": "max",
+            "value": 3,
+            "field": "75bb-ded1-c86d-bdf0",
+            "scope": "self",
+            "shared": true,
+            "id": "9b29-9ab1-a132-330d",
+            "includeChildSelections": false
+          },
+          {
+            "type": "max",
+            "value": 0,
+            "field": "716d-91b7-d55a-1022",
+            "scope": "self",
+            "shared": true,
+            "id": "20c0-5ea3-ac07-8c71",
+            "includeChildSelections": true
+          },
+          {
+            "type": "min",
+            "value": 0,
+            "field": "716d-91b7-d55a-1022",
+            "scope": "self",
+            "shared": true,
+            "id": "1c32-9abf-628f-a189",
+            "includeChildSelections": true
+          }
+        ],
+        "modifierGroups": [
+          {
+            "type": "and",
+            "modifiers": [
+              {
+                "type": "set",
+                "value": 6,
+                "field": "9b29-9ab1-a132-330d",
+                "conditions": [
+                  {
+                    "type": "atLeast",
+                    "value": 1,
+                    "field": "selections",
+                    "scope": "self",
+                    "childId": "1511-18fe-f51e-7b9d",
+                    "shared": true,
+                    "includeChildSelections": true
+                  }
+                ]
+              },
+              {
+                "type": "increment",
+                "value": 2,
+                "field": "20c0-5ea3-ac07-8c71",
+                "repeats": [
+                  {
+                    "value": 1,
+                    "repeats": 1,
+                    "field": "selections",
+                    "scope": "self",
+                    "childId": "d1a5-4297-168b-11cd",
+                    "shared": true,
+                    "roundUp": false,
+                    "includeChildSelections": true
+                  }
+                ]
+              },
+              {
+                "type": "increment",
+                "value": 2,
+                "field": "1c32-9abf-628f-a189",
+                "repeats": [
+                  {
+                    "value": 1,
+                    "repeats": 1,
+                    "field": "selections",
+                    "scope": "self",
+                    "childId": "d1a5-4297-168b-11cd",
+                    "shared": true,
+                    "roundUp": false,
+                    "includeChildSelections": true
+                  }
+                ]
+              },
+              {
+                "type": "append",
+                "value": "(Battle-ready)",
+                "field": "name",
+                "conditionGroups": [
+                  {
+                    "type": "and",
+                    "conditions": [
+                      {
+                        "type": "atMost",
+                        "value": 5,
+                        "field": "selections",
+                        "scope": "self",
+                        "childId": "2dbf-4d49-5d74-85c9",
+                        "shared": true,
+                        "includeChildSelections": true
+                      },
+                      {
+                        "type": "atLeast",
+                        "value": 1,
+                        "field": "forces",
+                        "scope": "roster",
+                        "childId": "cac3-71d1-ea4b-795d",
+                        "shared": true,
+                        "includeChildSelections": true,
+                        "includeChildForces": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "append",
+                "value": "(Blooded)",
+                "field": "name",
+                "conditionGroups": [
+                  {
+                    "type": "and",
+                    "conditions": [
+                      {
+                        "type": "greaterThan",
+                        "value": 5,
+                        "field": "selections",
+                        "scope": "self",
+                        "childId": "2dbf-4d49-5d74-85c9",
+                        "shared": true,
+                        "includeChildSelections": true
+                      },
+                      {
+                        "type": "atMost",
+                        "value": 15,
+                        "field": "selections",
+                        "scope": "self",
+                        "childId": "2dbf-4d49-5d74-85c9",
+                        "shared": true,
+                        "includeChildSelections": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "append",
+                "value": "(Battle-hardened)",
+                "field": "name",
+                "conditionGroups": [
+                  {
+                    "type": "and",
+                    "conditions": [
+                      {
+                        "type": "greaterThan",
+                        "value": 15,
+                        "field": "selections",
+                        "scope": "self",
+                        "childId": "2dbf-4d49-5d74-85c9",
+                        "shared": true,
+                        "includeChildSelections": true
+                      },
+                      {
+                        "type": "atMost",
+                        "value": 30,
+                        "field": "selections",
+                        "scope": "self",
+                        "childId": "2dbf-4d49-5d74-85c9",
+                        "shared": true,
+                        "includeChildSelections": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "append",
+                "value": "(Heroic)",
+                "field": "name",
+                "conditionGroups": [
+                  {
+                    "type": "and",
+                    "conditions": [
+                      {
+                        "type": "greaterThan",
+                        "value": 30,
+                        "field": "selections",
+                        "scope": "self",
+                        "childId": "2dbf-4d49-5d74-85c9",
+                        "shared": true,
+                        "includeChildSelections": true
+                      },
+                      {
+                        "type": "atMost",
+                        "value": 50,
+                        "field": "selections",
+                        "scope": "self",
+                        "childId": "2dbf-4d49-5d74-85c9",
+                        "shared": true,
+                        "includeChildSelections": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "append",
+                "value": "(Legendary)",
+                "field": "name",
+                "conditions": [
+                  {
+                    "type": "greaterThan",
+                    "value": 50,
+                    "field": "selections",
+                    "scope": "self",
+                    "childId": "2dbf-4d49-5d74-85c9",
+                    "shared": true,
+                    "includeChildSelections": true
+                  }
+                ]
+              }
+            ],
+            "comment": "Crusade modifiers"
+          }
+        ],
+        "collective": false
+      },
       {
         "name": "Detachment",
         "id": "e296-4a38-d9a5-289c",
