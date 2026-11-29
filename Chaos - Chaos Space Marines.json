@@ -36942,7 +36942,7 @@
                     "name": "Ranged weapon",
                     "id": "347f-861e-edda-76c6",
                     "collective": false,
-                    "defaultSelectionEntryId": "841-f169-aff1-fd43",
+                    "defaultSelectionEntryId": "7bc8-a771-5c20-c02a",
                     "hidden": false,
                     "import": true,
                     "constraints": [
@@ -36969,104 +36969,450 @@
                         "value": 1
                       }
                     ],
-                    "entryLinks": [
-                      {
-                        "name": "Plasma pistol",
-                        "id": "450a-87e4-98ff-485f",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "14a5-4b2-415a-c1d",
-                        "type": "selectionEntry",
-                        "entryLinks": [
-                          {"name": "Weapon Modifications", "id": "ab7b-243d-1359-69fb", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                        ]
-                      },
-                      {
-                        "name": "Accursed weapon",
-                        "id": "9175-7a45-64dc-e398",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "4f12-4c0a-d156-4cf0",
-                        "type": "selectionEntry",
-                        "entryLinks": [
-                          {"name": "Weapon Modifications", "id": "70d6-0720-0b80-6817", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                        ],
-                        "modifiers": [{"field": "68ef-111e-4c5b-a3ce", "type": "set", "value": -1}]
-                      },
-                      {
-                        "name": "Power fist",
-                        "id": "4e8-a554-ac97-f86c",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "cb16-d239-4f7a-91be",
-                        "type": "selectionEntry",
-                        "entryLinks": [
-                          {"name": "Weapon Modifications", "id": "6f46-c3a2-4389-5401", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                        ],
-                        "modifiers": [{"field": "b51d-11cf-234a-514d", "type": "set", "value": -1}]
-                      },
-                      {
-                        "name": "Boltgun",
-                        "id": "1d7c-ccf1-52f6-a080",
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "96f5-8be7-2cd8-f84f",
-                        "type": "selectionEntry",
-                        "entryLinks": [
-                          {"name": "Weapon Modifications", "id": "316b-8c95-91c1-d3f8", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                        ]
-                      },
-                      {
-                        "name": "Meltagun",
-                        "id": "450e-5a07-2894-a0e5",
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "f0ee-44c4-e1b1-42d",
-                        "type": "selectionEntry",
-                        "entryLinks": [
-                          {"name": "Weapon Modifications", "id": "042a-7b47-43f6-964d", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                        ]
-                      }
-                    ],
                     "selectionEntries": [
                       {
-                        "name": "Flamer",
-                        "id": "841-f169-aff1-fd43",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
                         "type": "upgrade",
-                        "categoryLinks": [{"name": "Attacks Dx Weapon", "id": "4cfc-2414-94d7-17a9", "hidden": false, "primary": false, "targetId": "e993-e086-6de1-12af"}],
-                        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 0}],
-                        "entryLinks": [
-                          {"name": "Weapon Modifications", "id": "b1bf-884b-aea9-786e", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
+                        "import": true,
+                        "name": "Havoc autocannon",
+                        "hidden": false,
+                        "id": "7bc8-a771-5c20-c02a",
+                        "constraints": [
+                          {
+                            "type": "max",
+                            "value": 1,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "4174-4b0c-d0e7-2c1e",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          }
                         ],
-                        "infoLinks": [
-                          {"name": "Ignores Cover", "id": "a13f-912a-fd2f-4b8d", "hidden": false, "targetId": "4640-43e7-30b-215a", "type": "rule"},
-                          {"name": "Torrent", "id": "556e-1397-364e-be52", "hidden": false, "targetId": "5edf-d619-23e0-9b56", "type": "rule"},
-                          {"name": "Flamer", "id": "1d13-a8cb-fae4-8d55", "hidden": false, "targetId": "24af-e727-aa06-d6cc", "type": "profile"}
-                        ]
+                        "profiles": [
+                          {
+                            "name": "Havoc autocannon",
+                            "id": "8bb8-731f-df2b-c8f0",
+                            "hidden": false,
+                            "typeId": "f77d-b953-8fa4-b762",
+                            "typeName": "Ranged Weapons",
+                            "characteristics": [
+                              {
+                                "name": "Range",
+                                "$text": "48\"",
+                                "typeId": "9896-9419-16a1-92fc"
+                              },
+                              {
+                                "name": "A",
+                                "$text": "2",
+                                "typeId": "3bb-c35f-f54-fb08"
+                              },
+                              {
+                                "name": "BS",
+                                "$text": "3+",
+                                "typeId": "94d-8a98-cf90-183e"
+                              },
+                              {
+                                "name": "S",
+                                "$text": "9",
+                                "typeId": "2229-f494-25db-c5d3"
+                              },
+                              {
+                                "name": "AP",
+                                "$text": "-1",
+                                "typeId": "9ead-8a10-520-de15"
+                              },
+                              {
+                                "name": "D",
+                                "$text": "3",
+                                "typeId": "a354-c1c8-a745-f9e3"
+                              },
+                              {
+                                "name": "Keywords",
+                                "typeId": "7f1b-8591-2fcf-d01c"
+                              }
+                            ]
+                          }
+                        ],
+                        "costs": [
+                          {
+                            "name": "pts",
+                            "typeId": "51b2-306e-1021-d207",
+                            "value": 0
+                          }
+                        ],
+                        "collective": true
                       },
                       {
-                        "name": "Plasma gun",
-                        "id": "dc0b-cdb9-4123-782",
-                        "collective": false,
-                        "hidden": false,
-                        "import": true,
                         "type": "upgrade",
-                        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 0}],
-                        "entryLinks": [
-                          {"name": "Weapon Modifications", "id": "5122-69d9-66f3-1d13", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
+                        "import": true,
+                        "name": "Havoc heavy bolter",
+                        "hidden": false,
+                        "id": "b363-c5e0-f013-8fc0",
+                        "constraints": [
+                          {
+                            "type": "max",
+                            "value": 1,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "9b86-0829-cfa6-d9de",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          }
+                        ],
+                        "profiles": [
+                          {
+                            "name": "Havoc heavy bolter",
+                            "id": "777d-b24e-0375-0fd5",
+                            "hidden": false,
+                            "typeId": "f77d-b953-8fa4-b762",
+                            "typeName": "Ranged Weapons",
+                            "characteristics": [
+                              {
+                                "name": "Range",
+                                "$text": "36\"",
+                                "typeId": "9896-9419-16a1-92fc"
+                              },
+                              {
+                                "name": "A",
+                                "$text": "3",
+                                "typeId": "3bb-c35f-f54-fb08"
+                              },
+                              {
+                                "name": "BS",
+                                "$text": "3+",
+                                "typeId": "94d-8a98-cf90-183e"
+                              },
+                              {
+                                "name": "S",
+                                "$text": "5",
+                                "typeId": "2229-f494-25db-c5d3"
+                              },
+                              {
+                                "name": "AP",
+                                "$text": "-1",
+                                "typeId": "9ead-8a10-520-de15"
+                              },
+                              {
+                                "name": "D",
+                                "$text": "2",
+                                "typeId": "a354-c1c8-a745-f9e3"
+                              },
+                              {
+                                "name": "Keywords",
+                                "$text": "Sustained Hits 1",
+                                "typeId": "7f1b-8591-2fcf-d01c"
+                              }
+                            ]
+                          }
                         ],
                         "infoLinks": [
-                          {"name": "Hazardous", "id": "7085-834f-651a-b8d6", "hidden": false, "targetId": "8367-374c-f87-c627", "type": "rule"},
-                          {"name": "Rapid Fire", "id": "6566-0f6d-75e5-b366", "hidden": false, "targetId": "c5c8-8b58-b8b6-7786", "type": "rule"},
-                          {"name": "➤ Plasma gun - standard", "id": "47c2-a1fb-433f-a3bb", "hidden": false, "targetId": "38ff-30e0-10e1-fb2a", "type": "profile"},
-                          {"name": "➤ Plasma gun - supercharge", "id": "4603-d2ef-4fd1-d95b", "hidden": false, "targetId": "8416-1e2b-edc1-7acf", "type": "profile"}
-                        ]
+                          {
+                            "name": "Sustained Hits",
+                            "id": "b863-bece-16bd-53f6",
+                            "hidden": false,
+                            "targetId": "1897-c22c-9597-12b1",
+                            "type": "rule"
+                          }
+                        ],
+                        "costs": [
+                          {
+                            "name": "pts",
+                            "typeId": "51b2-306e-1021-d207",
+                            "value": 0
+                          }
+                        ],
+                        "collective": true
+                      },
+                      {
+                        "type": "upgrade",
+                        "import": true,
+                        "name": "Havoc lascannon",
+                        "hidden": false,
+                        "id": "987d-ae0d-e8e5-3fc7",
+                        "constraints": [
+                          {
+                            "type": "max",
+                            "value": 1,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "70a4-e4f7-2d19-31c0",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          }
+                        ],
+                        "profiles": [
+                          {
+                            "name": "Havoc lascannon",
+                            "id": "29ed-dcec-dcd6-dbf6",
+                            "hidden": false,
+                            "typeId": "f77d-b953-8fa4-b762",
+                            "typeName": "Ranged Weapons",
+                            "characteristics": [
+                              {
+                                "name": "Range",
+                                "$text": "48\"",
+                                "typeId": "9896-9419-16a1-92fc"
+                              },
+                              {
+                                "name": "A",
+                                "$text": "1",
+                                "typeId": "3bb-c35f-f54-fb08"
+                              },
+                              {
+                                "name": "BS",
+                                "$text": "3+",
+                                "typeId": "94d-8a98-cf90-183e"
+                              },
+                              {
+                                "name": "S",
+                                "$text": "12",
+                                "typeId": "2229-f494-25db-c5d3"
+                              },
+                              {
+                                "name": "AP",
+                                "$text": "-3",
+                                "typeId": "9ead-8a10-520-de15"
+                              },
+                              {
+                                "name": "D",
+                                "$text": "D6+1",
+                                "typeId": "a354-c1c8-a745-f9e3"
+                              },
+                              {
+                                "name": "Keywords",
+                                "typeId": "7f1b-8591-2fcf-d01c"
+                              }
+                            ]
+                          }
+                        ],
+                        "costs": [
+                          {
+                            "name": "pts",
+                            "typeId": "51b2-306e-1021-d207",
+                            "value": 0
+                          }
+                        ],
+                        "collective": true
+                      },
+                      {
+                        "type": "upgrade",
+                        "import": true,
+                        "name": "Havoc missile launcher",
+                        "hidden": false,
+                        "id": "d798-baf6-5227-448d",
+                        "constraints": [
+                          {
+                            "type": "max",
+                            "value": 1,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "964d-299f-5b3c-0aff",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          }
+                        ],
+                        "profiles": [
+                          {
+                            "name": "➤ Havoc missile launcher - frag",
+                            "id": "7542-84b9-d671-02e4",
+                            "hidden": false,
+                            "typeId": "f77d-b953-8fa4-b762",
+                            "typeName": "Ranged Weapons",
+                            "characteristics": [
+                              {
+                                "name": "Range",
+                                "$text": "48\"",
+                                "typeId": "9896-9419-16a1-92fc"
+                              },
+                              {
+                                "name": "A",
+                                "$text": "D6",
+                                "typeId": "3bb-c35f-f54-fb08"
+                              },
+                              {
+                                "name": "BS",
+                                "$text": "3+",
+                                "typeId": "94d-8a98-cf90-183e"
+                              },
+                              {
+                                "name": "S",
+                                "$text": "4",
+                                "typeId": "2229-f494-25db-c5d3"
+                              },
+                              {
+                                "name": "AP",
+                                "$text": "0",
+                                "typeId": "9ead-8a10-520-de15"
+                              },
+                              {
+                                "name": "D",
+                                "$text": "1",
+                                "typeId": "a354-c1c8-a745-f9e3"
+                              },
+                              {
+                                "name": "Keywords",
+                                "$text": "Blast",
+                                "typeId": "7f1b-8591-2fcf-d01c"
+                              }
+                            ]
+                          },
+                          {
+                            "name": "➤ Havoc missile launcher - krak",
+                            "id": "08e6-abbd-91d8-5b9d",
+                            "hidden": false,
+                            "typeId": "f77d-b953-8fa4-b762",
+                            "typeName": "Ranged Weapons",
+                            "characteristics": [
+                              {
+                                "name": "Range",
+                                "$text": "48\"",
+                                "typeId": "9896-9419-16a1-92fc"
+                              },
+                              {
+                                "name": "A",
+                                "$text": "1",
+                                "typeId": "3bb-c35f-f54-fb08"
+                              },
+                              {
+                                "name": "BS",
+                                "$text": "3+",
+                                "typeId": "94d-8a98-cf90-183e"
+                              },
+                              {
+                                "name": "S",
+                                "$text": "9",
+                                "typeId": "2229-f494-25db-c5d3"
+                              },
+                              {
+                                "name": "AP",
+                                "$text": "-2",
+                                "typeId": "9ead-8a10-520-de15"
+                              },
+                              {
+                                "name": "D",
+                                "$text": "D6",
+                                "typeId": "a354-c1c8-a745-f9e3"
+                              },
+                              {
+                                "name": "Keywords",
+                                "typeId": "7f1b-8591-2fcf-d01c"
+                              }
+                            ]
+                          }
+                        ],
+                        "infoLinks": [
+                          {
+                            "name": "Blast",
+                            "id": "111b-8882-9099-e055",
+                            "hidden": false,
+                            "targetId": "6c1f-1cf7-ff25-c99e",
+                            "type": "rule"
+                          }
+                        ],
+                        "costs": [
+                          {
+                            "name": "pts",
+                            "typeId": "51b2-306e-1021-d207",
+                            "value": 0
+                          }
+                        ],
+                        "categoryLinks": [
+                          {
+                            "name": "Attacks Dx Weapon",
+                            "hidden": false,
+                            "id": "8c15-1796-f1ff-73d3",
+                            "targetId": "e993-e086-6de1-12af",
+                            "primary": false
+                          },
+                          {
+                            "name": "Damage Dx Weapon",
+                            "hidden": false,
+                            "id": "0ceb-d6a8-1f99-84c3",
+                            "targetId": "4986-bf86-beb4-13ac",
+                            "primary": false
+                          }
+                        ],
+                        "collective": true
+                      },
+                      {
+                        "type": "upgrade",
+                        "import": true,
+                        "name": "Havoc reaper chaincannon",
+                        "hidden": false,
+                        "id": "79b5-1b3e-8f08-467b",
+                        "constraints": [
+                          {
+                            "type": "max",
+                            "value": 1,
+                            "field": "selections",
+                            "scope": "parent",
+                            "shared": true,
+                            "id": "9b6a-0a18-c1f4-7e08",
+                            "percentValue": false,
+                            "includeChildSelections": false,
+                            "includeChildForces": false
+                          }
+                        ],
+                        "profiles": [
+                          {
+                            "name": "Havoc reaper chaincannon",
+                            "id": "f6e3-52c4-f98e-defd",
+                            "hidden": false,
+                            "typeId": "f77d-b953-8fa4-b762",
+                            "typeName": "Ranged Weapons",
+                            "characteristics": [
+                              {
+                                "name": "Range",
+                                "$text": "24\"",
+                                "typeId": "9896-9419-16a1-92fc"
+                              },
+                              {
+                                "name": "A",
+                                "$text": "8",
+                                "typeId": "3bb-c35f-f54-fb08"
+                              },
+                              {
+                                "name": "BS",
+                                "$text": "3+",
+                                "typeId": "94d-8a98-cf90-183e"
+                              },
+                              {
+                                "name": "S",
+                                "$text": "5",
+                                "typeId": "2229-f494-25db-c5d3"
+                              },
+                              {
+                                "name": "AP",
+                                "$text": "0",
+                                "typeId": "9ead-8a10-520-de15"
+                              },
+                              {
+                                "name": "D",
+                                "$text": "1",
+                                "typeId": "a354-c1c8-a745-f9e3"
+                              },
+                              {
+                                "name": "Keywords",
+                                "typeId": "7f1b-8591-2fcf-d01c"
+                              }
+                            ]
+                          }
+                        ],
+                        "costs": [
+                          {
+                            "name": "pts",
+                            "typeId": "51b2-306e-1021-d207",
+                            "value": 0
+                          }
+                        ],
+                        "collective": true
                       }
                     ]
                   }
