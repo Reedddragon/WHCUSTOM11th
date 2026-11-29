@@ -1,4 +1,4 @@
-name: Restore pre-sync Vashtorr points
+name: Restore Havocs champion heavy weapons
 on:
   push:
     branches: [review/daemon-engine-comparison]
@@ -18,66 +18,83 @@ jobs:
           set -euo pipefail
           git fetch --depth=1 origin backup-before-bsdata-sync-2026-10-25
           python3 - <<'PY'
-          import json,copy,re,pathlib,subprocess
-          targets={'Chaos - Chaos Space Marines.json':{'dcc0-b70c-9779-e6c9':(220,170)}}
+          import json,copy,re,pathlib,subprocess,collections
+          p=pathlib.Path('Chaos - Chaos Space Marines.json')
+          raw=p.read_bytes().decode('utf-8')
+          orig=json.loads(raw)
+          old=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+str(p)]))
+          expected=copy.deepcopy(orig)
+          def walk(x):
+              if isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from walk(v)
+              elif isinstance(x,list):
+                  for v in x:yield from walk(v)
+          def byid(x,i):
+              hits=[o for o in walk(x) if o.get('id')==i]
+              assert len(hits)==1,(i,len(hits))
+              return hits[0]
+          uid='946c-d784-c8be-f21'
+          gid='347f-861e-edda-76c6'
+          unit=byid(orig,uid)
+          before=byid(unit,gid)
+          backup=byid(byid(old,uid),gid)
+          group=byid(byid(expected,uid),gid)
+          regular=byid(unit,'2307-a84c-24ff-b47')
+          weapons={w['name']:w for m in regular['selectionEntries'] for w in m.get('selectionEntries',[]) if w.get('name','').startswith('Havoc ')}
+          restored=copy.deepcopy(backup['selectionEntries'])
+          assert len(restored)==5 and set(w['name'] for w in restored)==set(weapons)
+          for w in restored:
+              current=weapons[w['name']]
+              # Preserve current profiles and keywords, retaining unique champion profile IDs.
+              profiles={q['name']:q for q in current['profiles']}
+              for q in w['profiles']:
+                  modern=copy.deepcopy(profiles[q['name']])
+                  modern['id']=q['id']
+                  q.clear();q.update(modern)
+              assert {q['targetId'] for q in w.get('infoLinks',[])}=={q['targetId'] for q in current.get('infoLinks',[])}
+              assert all(c['value']==0 for c in w.get('costs',[]) if c['name']=='pts')
+          group['selectionEntries']=restored
+          group.pop('entryLinks',None)
+          group['defaultSelectionEntryId']=next(w['id'] for w in restored if w['name']=='Havoc autocannon')
+          assert next(c['value'] for c in byid(expected,uid)['costs'] if c['name']=='pts')==100
+          assert group['constraints']==before['constraints']
+          # No ID collisions introduced anywhere in the catalogue.
+          ids=lambda x:collections.Counter(o['id'] for o in walk(x) if 'id' in o)
+          a,b=ids(orig),ids(expected)
+          assert all(v<=max(1,a[k]) for k,v in b.items()),[(k,v) for k,v in b.items() if v>max(1,a[k])]
           decoder=json.JSONDecoder()
-          for filename,changes in targets.items():
-              p=pathlib.Path(filename)
-              raw=p.read_bytes().decode('utf-8')
-              orig=json.loads(raw)
-              expected=copy.deepcopy(orig)
-              backup=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+filename]))
-              def unit(d,i):
-                  hits=[x for x in d['catalogue']['sharedSelectionEntries'] if x['id']==i]
-                  assert len(hits)==1,(i,len(hits))
-                  return hits[0]
-              def pts(u):
-                  hits=[x for x in u['costs'] if x['name']=='pts']
-                  assert len(hits)==1,u['name']
-                  return hits[0]
-              replacements=[]
-              for i,(old,new) in changes.items():
-                  u=unit(orig,i)
-                  assert pts(unit(backup,i))['value']==new,(u['name'],'backup mismatch')
-                  assert pts(u)['value'] in (old,new),(u['name'],'unexpected current points',pts(u)['value'])
-                  if pts(u)['value']==new:continue
-                  pts(unit(expected,i))['value']=new
-                  hits=[]
-                  for m in re.finditer(r'(?m)^([ \t]*)\{\s*\r?\n',raw):
-                      if len(m.group(1))!=6:continue
-                      start=m.start()+len(m.group(1))
-                      obj,end=decoder.raw_decode(raw,start)
-                      if obj.get('id')==i:
-                          assert obj==u
-                          hits.append((start,end))
-                  assert len(hits)==1,(i,len(hits))
-                  start,end=hits[0]
-                  block=raw[start:end]
-                  # Locate the direct cost object by matching the parsed points entry.
-                  matches=[]
-                  for m in re.finditer(r'\{\s*"',block):
-                      try: obj,stop=decoder.raw_decode(block,m.start())
-                      except json.JSONDecodeError: continue
-                      if obj==pts(u):
-                          matches.append((m.start(),stop))
-                  assert len(matches)==1,(u['name'],len(matches))
-                  a,b=matches[0]
-                  cost=block[a:b]
-                  cost2,n=re.subn(r'("value"\s*:\s*)'+str(old)+r'(?=\s*[,}])',lambda m:m.group(1)+str(new),cost)
-                  assert n==1
-                  replacements.append((start+a,start+b,cost2))
-                  print(u['name'],old,'->',new)
-              for a,b,v in sorted(replacements,reverse=True):
-                  raw=raw[:a]+v+raw[b:]
-              assert json.loads(raw)==expected,filename
-              p.write_bytes(raw.encode('utf-8'))
+          matches=[]
+          for m in re.finditer(r'(?m)^([ \t]*)\{\s*\r?\n',raw):
+              if len(m.group(1))!=6:continue
+              start=m.start()+6
+              obj,end=decoder.raw_decode(raw,start)
+              if obj.get('id')==uid:
+                  assert obj==unit
+                  matches.append((start,end))
+          assert len(matches)==1
+          start,end=matches[0]
+          block=raw[start:end]
+          hits=[]
+          for m in re.finditer(r'(?m)^([ \t]*)\{\s*\r?\n',block):
+              pos=m.start()+len(m.group(1))
+              obj,stop=decoder.raw_decode(block,pos)
+              if obj.get('id')==gid:
+                  assert obj==before
+                  hits.append((pos,stop,len(m.group(1)) if m.start()!=0 else 6))
+          assert len(hits)==1
+          a,b,indent=hits[0]
+          newline='\r\n' if '\r\n' in raw else '\n'
+          replacement=newline.join((' '*indent+line if i else line) for i,line in enumerate(json.dumps(group,ensure_ascii=False,indent=2).splitlines()))
+          result=raw[:start+a]+replacement+raw[start+b:]
+          assert json.loads(result)==expected
+          p.write_bytes(result.encode('utf-8'))
+          print('Restored champion options:',[w['name'] for w in restored],'; default autocannon')
           PY
           git diff --check
           git add -- 'Chaos - Chaos Space Marines.json'
-          if git diff --cached --quiet; then echo 'Already restored'; exit 0; fi
-          git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Restore pre-sync Vashtorr points'
+          git commit -m 'Restore pre-sync Havocs champion heavy weapon options'
           git push origin HEAD:refs/heads/main
           git ls-remote origin refs/heads/main
