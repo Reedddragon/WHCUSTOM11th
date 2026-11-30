@@ -1,4 +1,4 @@
-name: Restore Havocs champion heavy weapons
+name: Restore pre-sync Curze and Horus
 on:
   push:
     branches: [review/daemon-engine-comparison]
@@ -18,83 +18,75 @@ jobs:
           set -euo pipefail
           git fetch --depth=1 origin backup-before-bsdata-sync-2026-10-25
           python3 - <<'PY'
-          import json,copy,re,pathlib,subprocess,collections
+          import json,copy,pathlib,subprocess,collections,re
           p=pathlib.Path('Chaos - Chaos Space Marines.json')
           raw=p.read_bytes().decode('utf-8')
           orig=json.loads(raw)
           old=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+str(p)]))
+          game=json.loads(pathlib.Path('Warhammer 40,000.json').read_bytes())
           expected=copy.deepcopy(orig)
+          a=expected['catalogue']; b=old['catalogue']
+          names={'Konrad Curze':350,'Horus Heresy':450}
           def walk(x):
               if isinstance(x,dict):
                   yield x
                   for v in x.values():yield from walk(v)
               elif isinstance(x,list):
                   for v in x:yield from walk(v)
-          def byid(x,i):
-              hits=[o for o in walk(x) if o.get('id')==i]
-              assert len(hits)==1,(i,len(hits))
-              return hits[0]
-          uid='946c-d784-c8be-f21'
-          gid='347f-861e-edda-76c6'
-          unit=byid(orig,uid)
-          before=byid(unit,gid)
-          backup=byid(byid(old,uid),gid)
-          group=byid(byid(expected,uid),gid)
-          regular=byid(unit,'2307-a84c-24ff-b47')
-          weapons={w['name']:w for m in regular['selectionEntries'] for w in m.get('selectionEntries',[]) if w.get('name','').startswith('Havoc ')}
-          restored=copy.deepcopy(backup['selectionEntries'])
-          assert len(restored)==5 and set(w['name'] for w in restored)==set(weapons)
-          for w in restored:
-              current=weapons[w['name']]
-              # Preserve current profiles and keywords, retaining unique champion profile IDs.
-              profiles={q['name']:q for q in current['profiles']}
-              for q in w['profiles']:
-                  modern=copy.deepcopy(profiles[q['name']])
-                  modern['id']=q['id']
-                  q.clear();q.update(modern)
-              assert {q['targetId'] for q in w.get('infoLinks',[])}=={q['targetId'] for q in current.get('infoLinks',[])}
-              assert all(c['value']==0 for c in w.get('costs',[]) if c['name']=='pts')
-          group['selectionEntries']=restored
-          group.pop('entryLinks',None)
-          group['defaultSelectionEntryId']=next(w['id'] for w in restored if w['name']=='Havoc autocannon')
-          assert next(c['value'] for c in byid(expected,uid)['costs'] if c['name']=='pts')==100
-          assert group['constraints']==before['constraints']
-          # No ID collisions introduced anywhere in the catalogue.
-          ids=lambda x:collections.Counter(o['id'] for o in walk(x) if 'id' in o)
-          a,b=ids(orig),ids(expected)
-          assert all(v<=max(1,a[k]) for k,v in b.items()),[(k,v) for k,v in b.items() if v>max(1,a[k])]
+          def ids(x):return collections.Counter(o['id'] for o in walk(x) if 'id' in o)
+          def get(seq,i):
+              matches=[x for x in seq if x['id']==i]
+              assert len(matches)==1,(i,len(matches))
+              return matches[0]
+          additions={}
+          for key, wanted in [('categoryEntries',{'a95e-9187-46ab-73dd','0f68-78b7-8a2e-4b62'}),('profileTypes',{'2253-f21f-76a4-a81e','a60d-0607-dbc2-372a'})]:
+              additions[key]=[copy.deepcopy(get(b[key],i)) for i in sorted(wanted)]
+          additions['sharedSelectionEntries']=[copy.deepcopy(x) for x in b['sharedSelectionEntries'] if x['name'] in names]
+          additions['entryLinks']=[copy.deepcopy(x) for x in b['entryLinks'] if x['name'] in names]
+          assert len(additions['sharedSelectionEntries'])==len(additions['entryLinks'])==2
+          abaddon=next(x for x in a['sharedSelectionEntries'] if x['name']=='Abaddon the Despoiler')
+          for x in additions['sharedSelectionEntries']:
+              assert next(c['value'] for c in x['costs'] if c['name']=='pts')==names[x['name']]
+              unit=next(q for q in x['profiles'] if q['typeName']=='Unit')
+              next(c for c in unit['characteristics'] if c['name']=='InSv')['$text']='5+'
+              if x['name']=='Horus Heresy':
+                  association=copy.deepcopy(abaddon['associations'])
+                  assert len(association)==1
+                  association[0]['id']='b4f1-f83c-6d2b-2e90'
+                  x['associations']=association
+                  leader=copy.deepcopy(next(l for l in abaddon['categoryLinks'] if l['name']=='Leader'))
+                  leader['id']='de4f-a3b2-087f-7c11'
+                  x['categoryLinks'].append(leader)
+          for key,values in additions.items():
+              a[key].extend(values)
+          existing=ids(orig)
+          assert all(v<=max(1,existing[k]) for k,v in ids(expected).items()),'ID collision'
+          resolved=set(ids(expected))|set(ids(game))
+          for x in walk(additions):
+              for field in ('targetId','typeId'):
+                  if field in x:assert x[field] in resolved,(x.get('name'),field,x[field])
           decoder=json.JSONDecoder()
-          matches=[]
-          for m in re.finditer(r'(?m)^([ \t]*)\{\s*\r?\n',raw):
-              if len(m.group(1))!=6:continue
-              start=m.start()+6
-              obj,end=decoder.raw_decode(raw,start)
-              if obj.get('id')==uid:
-                  assert obj==unit
-                  matches.append((start,end))
-          assert len(matches)==1
-          start,end=matches[0]
-          block=raw[start:end]
-          hits=[]
-          for m in re.finditer(r'(?m)^([ \t]*)\{\s*\r?\n',block):
-              pos=m.start()+len(m.group(1))
-              obj,stop=decoder.raw_decode(block,pos)
-              if obj.get('id')==gid:
-                  assert obj==before
-                  hits.append((pos,stop,len(m.group(1)) if m.start()!=0 else 6))
-          assert len(hits)==1
-          a,b,indent=hits[0]
           newline='\r\n' if '\r\n' in raw else '\n'
-          replacement=newline.join((' '*indent+line if i else line) for i,line in enumerate(json.dumps(group,ensure_ascii=False,indent=2).splitlines()))
-          result=raw[:start+a]+replacement+raw[start+b:]
+          result=raw
+          for key,values in additions.items():
+              matches=list(re.finditer(r'(?m)^    "'+key+r'":\s*\[',result))
+              assert len(matches)==1,key
+              start=matches[0].end()-1
+              seq,end=decoder.raw_decode(result,start)
+              assert seq==orig['catalogue'][key] and seq
+              pos=end-1
+              while result[pos-1].isspace():pos-=1
+              insert=','+newline+newline.join('      '+line for line in (','+newline).join(json.dumps(x,ensure_ascii=False,indent=2).replace('\n',newline) for x in values).splitlines())
+              result=result[:pos]+insert+result[pos:]
           assert json.loads(result)==expected
+          for key,values in additions.items():assert expected['catalogue'][key][:-len(values)]==orig['catalogue'][key]
           p.write_bytes(result.encode('utf-8'))
-          print('Restored champion options:',[w['name'] for w in restored],'; default autocannon')
+          print('Restored Curze 350 and Horus 450; leader association and 5+ InSv; unrelated entries unchanged.')
           PY
           git diff --check
           git add -- 'Chaos - Chaos Space Marines.json'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Restore pre-sync Havocs champion heavy weapon options'
+          git commit -m 'Restore pre-sync Konrad Curze and Horus Heresy'
           git push origin HEAD:refs/heads/main
           git ls-remote origin refs/heads/main
