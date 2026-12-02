@@ -1,0 +1,60 @@
+name: Remove redundant Space Marines stratagem profiles
+on:
+  push:
+    branches: [repair/sm-native-only-stratagems]
+    paths: ['.github/workflows/sm-native-only-stratagems.yml']
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Validate and remove duplicate profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'Imperium - Space Marines.json')" = "3b1c35d898c36c67bc0933c0bfc85a7079461652"
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('Imperium - Space Marines.json')
+          raw = p.read_bytes()
+          j = json.loads(raw)
+          c = j['catalogue']
+          native = json.loads(pathlib.Path('WHCUSTOM11th Native Stratagems.json').read_bytes())['data']['stratagems']
+          keys = {(x['id'], x['detachment']) for x in native}
+          removed = []
+          def walk(o):
+              if isinstance(o, dict):
+                  if isinstance(o.get('profiles'), list):
+                      drop = [x for x in o['profiles'] if x.get('typeName') == 'Detachment Stratagems']
+                      if drop:
+                          assert all((x['id'], o['name']) in keys for x in drop)
+                          removed.extend((x['id'], o['name']) for x in drop)
+                          keep = [x for x in o['profiles'] if x.get('typeName') != 'Detachment Stratagems']
+                          if keep:
+                              o['profiles'] = keep
+                          else:
+                              del o['profiles']
+                  for v in o.values():
+                      walk(v)
+              elif isinstance(o, list):
+                  for v in o:
+                      walk(v)
+          walk(c)
+          assert len(removed) == 202 and len({d for _, d in removed}) == 42
+          assert c['revision'] == 29
+          c['revision'] += 1
+          p.write_bytes(json.dumps(j, ensure_ascii=False, separators=(',', ':')).encode('utf-8') + (b'\n' if raw.endswith(b'\n') else b''))
+          assert json.loads(p.read_bytes()) == j
+          print('Validated removal of 202 duplicate profiles across 42 detachments')
+          PY
+          test "$(git diff --name-only)" = "Imperium - Space Marines.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- 'Imperium - Space Marines.json'
+          git commit -m "Remove Space Marines detachment-sheet stratagem profiles; retain native viewer"
+          git push origin HEAD:main
