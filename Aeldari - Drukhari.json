@@ -47,7 +47,7 @@
       {"name": "Talos", "id": "eae1-89c6-5754-9ac4", "hidden": false, "import": true, "targetId": "5c5f-b70b-f6ee-a81e", "type": "selectionEntry"},
       {"name": "Urien Rakarth [Legends]", "id": "ea25-2609-22d8-7463", "hidden": false, "import": true, "targetId": "76c4-e2ba-e247-560e", "type": "selectionEntry"},
       {"name": "Venom", "id": "9ab-3dd9-480d-5435", "hidden": false, "import": true, "targetId": "ee2c-6ca0-5e29-37a6", "type": "selectionEntry", "costs": [{"name":"pts","typeId":"51b2-306e-1021-d207","value":60}]},
-      {"name": "Voidraven Bomber", "id": "673b-c008-9da7-4704", "hidden": false, "import": true, "targetId": "71e1-7d54-4856-4ce1", "type": "selectionEntry", "costs": [{"name":"pts","typeId":"51b2-306e-1021-d207","value":150}]},
+      {"name": "Voidraven Bomber", "id": "673b-c008-9da7-4704", "hidden": false, "import": true, "targetId": "71e1-7d54-4856-4ce1", "type": "selectionEntry", "costs": [{"name":"pts","typeId":"51b2-306e-1021-d207","value":130}]},
       {"name": "Wracks", "id": "20c5-c1e3-ebe4-8fcc", "hidden": false, "import": true, "targetId": "2659-7a1b-3ce6-8e4b", "type": "selectionEntry"},
       {"name": "Wyches", "id": "a387-bbe1-7b73-2dd9", "hidden": false, "import": true, "targetId": "edca-1a1b-902d-421a", "type": "selectionEntry", "costs": [{"name":"pts","typeId":"51b2-306e-1021-d207","value":80}]},
       {"name": "Tantalus [Legends]", "id": "c632-fc76-34bd-989f", "hidden": false, "import": true, "targetId": "dfe4-d4db-9d04-9e7a", "type": "selectionEntry"},
