@@ -4158,7 +4158,6 @@
                 "type": "upgrade",
                 "categoryLinks": [
                   {"name": "Take and Hold", "id": "9465-5a53-1c9b-3bc6", "hidden": false, "primary": false, "targetId": "1cc1-f11a-4e8f-1bcc"},
-                  {"name": "3DP Detachment", "id": "a827-7b4b-8a30-8fd8", "hidden": false, "primary": false, "targetId": "7d80-2de5-816e-9d2b"},
                   {"name": "Reconnaissance", "id": "e6bd-1823-19b9-3028", "hidden": false, "primary": false, "targetId": "b4a7-5083-fe94-4d24"}
                 ],
                 "constraints": [{"id": "32a5-4c01-3f60-7679", "field": "selections", "includeChildSelections": false, "scope": "parent", "shared": true, "type": "max", "value": 1}],
@@ -4169,7 +4168,7 @@
                   {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
                   {"name": "Crusade: Weapon Modifications", "typeId": "716d-91b7-d55a-1022", "value": 0},
                   {"name": "Blackstone Fragments", "typeId": "ac6b-ced3-9b5e-9a6e", "value": 0},
-                  {"name": "Detachment Points", "typeId": "82ae-1066-5107-6ae0", "value": 3},
+                  {"name": "Detachment Points", "typeId": "82ae-1066-5107-6ae0", "value": 2},
                   {"name": "Enhancements", "typeId": "f759-1bc4-cb3a-f0d2", "value": 0}
                 ],
                 "rules": [
@@ -4244,8 +4243,7 @@
                 "import": true,
                 "type": "upgrade",
                 "categoryLinks": [
-                  {"name": "Purge the Foe", "id": "30d3-7d7b-12a2-3cd1", "hidden": false, "primary": false, "targetId": "6fe0-3dbe-f7e0-10bb"},
-                  {"name": "Mutant", "id": "7565-7920-67c2-03a8", "hidden": false, "primary": false, "targetId": "3cd9-0f56-c0d3-d5bc"}
+                  {"name": "Purge the Foe", "id": "30d3-7d7b-12a2-3cd1", "hidden": false, "primary": false, "targetId": "6fe0-3dbe-f7e0-10bb"}
                 ],
                 "constraints": [{"id": "3686-60e6-7ca8-2418", "field": "selections", "includeChildSelections": false, "scope": "parent", "shared": true, "type": "max", "value": 1}],
                 "costs": [
@@ -4274,7 +4272,6 @@
                 "type": "upgrade",
                 "categoryLinks": [
                   {"name": "Take and Hold", "id": "a2fa-ad56-d283-2db7", "hidden": false, "primary": false, "targetId": "1cc1-f11a-4e8f-1bcc"},
-                  {"name": "3DP Detachment", "id": "f6de-cbbf-0f78-dacf", "hidden": false, "primary": false, "targetId": "7d80-2de5-816e-9d2b"},
                   {"name": "Priority Assets", "id": "f243-8da6-7303-46be", "hidden": false, "primary": false, "targetId": "0936-9767-1cc7-52ae"}
                 ],
                 "constraints": [{"id": "a82e-c9c3-1947-db60", "field": "selections", "includeChildSelections": false, "scope": "parent", "shared": true, "type": "max", "value": 1}],
@@ -4285,7 +4282,7 @@
                   {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
                   {"name": "Crusade: Weapon Modifications", "typeId": "716d-91b7-d55a-1022", "value": 0},
                   {"name": "Blackstone Fragments", "typeId": "ac6b-ced3-9b5e-9a6e", "value": 0},
-                  {"name": "Detachment Points", "typeId": "82ae-1066-5107-6ae0", "value": 3}
+                  {"name": "Detachment Points", "typeId": "82ae-1066-5107-6ae0", "value": 2}
                 ],
                 "rules": [
                   {
@@ -4381,7 +4378,6 @@
                 "import": true,
                 "type": "upgrade",
                 "categoryLinks": [
-                  {"name": "Mutant", "id": "7c79-8c00-34da-0a3d", "hidden": false, "primary": false, "targetId": "3cd9-0f56-c0d3-d5bc"},
                   {"name": "Reconnaissance", "id": "d416-d77f-3159-afdc", "hidden": false, "primary": false, "targetId": "b4a7-5083-fe94-4d24"}
                 ],
                 "constraints": [{"id": "291f-c381-7267-f9e0", "field": "selections", "includeChildSelections": false, "scope": "parent", "shared": true, "type": "max", "value": 1}],
@@ -12473,7 +12469,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -12617,7 +12613,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 180,
+            "value": 160,
             "conditions": [{"childId": "model", "field": "selections", "includeChildSelections": true, "scope": "5d3d-e13b-8b76-dad3", "shared": true, "type": "greaterThan", "value": 5}]
           },
           {
