@@ -424,7 +424,7 @@
         "characteristics": [
           {
             "name": "Description",
-            "$text": "While a friendly **^^Armiger^^** model is within 6\" of this model, each time a ranged attack targets that model, it has the Benefit of Cover against that attack.",
+            "$text": "While a friendly **^^Armiger^^** model is within 6\" of this model, each time a ranged attack targets that model, it has the Benefit of Cover against that attack. Friendly ARMIGER units within 6\" of this unit have Feel No Pain 6+.",
             "typeId": "9b8f-694b-e5e-b573"
           }
         ]
@@ -435,6 +435,12 @@
         "name": "Bondsman",
         "id": "f5a5-d4cf-3b72-ed02",
         "description": "Some **^^Imperial Knights^^** models have a Bondsman ability, tagged with the word ‘Bondsman’. In your Command phase, one or more models from your army with a Bondsman ability can use that ability. For each one that does, select one friendly **^^Armiger^^** model within 12\" of that model (you cannot select an **^^Armiger^^** model that is already being affected by a Bondsman ability). Until the start of your next Command phase, that **^^Armiger^^** model is affected by that Bondsman ability."
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "dec6-c0de-1400-c001",
+        "description": "At the start of the battle round, if a model with this ability is your **^^Warlord^^**, gain 1CP.",
+        "hidden": false
       }
     ],
     "sharedSelectionEntries": [
@@ -1353,6 +1359,15 @@
                 "type": "selectionEntryGroup"
               }
             ]
+          }
+        ],
+        "infoLinks": [
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0003",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ]
       },
@@ -3399,6 +3414,13 @@
             "hidden": false,
             "targetId": "cbd-943-bc7b-20ec",
             "type": "rule"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-000d",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -4189,6 +4211,13 @@
             "hidden": false,
             "targetId": "cbd-943-bc7b-20ec",
             "type": "rule"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-000b",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -4811,6 +4840,13 @@
             "id": "ac09-99c0-0e11-0c3d",
             "hidden": false,
             "targetId": "cbd-943-bc7b-20ec",
+            "type": "rule"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-000c",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
             "type": "rule"
           }
         ],
@@ -5742,6 +5778,13 @@
             "hidden": false,
             "targetId": "be1e-ac8e-1e2c-3528",
             "type": "rule"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0010",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -6433,6 +6476,13 @@
             "id": "367b-610-daae-ceef",
             "hidden": false,
             "targetId": "1897-c22c-9597-12b1",
+            "type": "rule"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0009",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
             "type": "rule"
           }
         ],
@@ -7367,6 +7417,13 @@
             "id": "0311-3aba-a244-3505",
             "hidden": false,
             "targetId": "cbd-943-bc7b-20ec",
+            "type": "rule"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-000e",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
             "type": "rule"
           }
         ],
@@ -8314,6 +8371,13 @@
             "hidden": false,
             "targetId": "0cc9-e726-c0fa-c4f3",
             "type": "profile"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0008",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -8837,7 +8901,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "8",
+                        "$text": "9",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -8881,7 +8945,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "9",
+                        "$text": "10",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -9268,6 +9332,13 @@
             "hidden": false,
             "targetId": "0cc9-e726-c0fa-c4f3",
             "type": "profile"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-000f",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -9771,7 +9842,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "3D6",
+                        "$text": "D6+6",
                         "typeId": "3bb-c35f-f54-fb08"
                       },
                       {
@@ -9781,12 +9852,12 @@
                       },
                       {
                         "name": "S",
-                        "$text": "8",
+                        "$text": "10",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
                         "name": "AP",
-                        "$text": "-1",
+                        "$text": "-2",
                         "typeId": "9ead-8a10-520-de15"
                       },
                       {
@@ -10928,6 +10999,12 @@
             "hidden": false,
             "primary": false,
             "targetId": "b927-8eeb-7cc3-8dec"
+          },
+          {
+            "name": "Character",
+            "id": "dec6-c0de-1401-0001",
+            "primary": false,
+            "targetId": "9cfd-1c32-585f-7d5c"
           }
         ],
         "constraints": [
@@ -11062,6 +11139,13 @@
             "id": "6ff1-83ac-2934-cce8",
             "hidden": false,
             "targetId": "cbd-943-bc7b-20ec",
+            "type": "rule"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0001",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
             "type": "rule"
           }
         ],
@@ -11399,6 +11483,20 @@
                 "name": "Description",
                 "typeId": "9b8f-694b-e5e-b573",
                 "$text": "When an attack is allocated to this model, Reduce wound roll by 1"
+              }
+            ]
+          },
+          {
+            "name": "A Class of Their Own",
+            "id": "dec6-c0de-1402-0001",
+            "hidden": false,
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
+            "characteristics": [
+              {
+                "name": "Description",
+                "typeId": "9b8f-694b-e5e-b573",
+                "$text": "This unit cannot be given an enhancement, unless otherwise stated."
               }
             ]
           }
@@ -11820,6 +11918,12 @@
             "hidden": false,
             "primary": false,
             "targetId": "b927-8eeb-7cc3-8dec"
+          },
+          {
+            "name": "Character",
+            "id": "dec6-c0de-1401-0002",
+            "primary": false,
+            "targetId": "9cfd-1c32-585f-7d5c"
           }
         ],
         "constraints": [
@@ -11986,6 +12090,13 @@
             "id": "7788-1df9-f8fd-55e",
             "hidden": false,
             "targetId": "cbd-943-bc7b-20ec",
+            "type": "rule"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0002",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
             "type": "rule"
           }
         ],
@@ -12309,6 +12420,20 @@
                 "name": "Description",
                 "typeId": "9b8f-694b-e5e-b573",
                 "$text": "When an attack is allocated to this model, Reduce wound roll by 1"
+              }
+            ]
+          },
+          {
+            "name": "A Class of Their Own",
+            "id": "dec6-c0de-1402-0002",
+            "hidden": false,
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
+            "characteristics": [
+              {
+                "name": "Description",
+                "typeId": "9b8f-694b-e5e-b573",
+                "$text": "This unit cannot be given an enhancement, unless otherwise stated."
               }
             ]
           }
@@ -13269,6 +13394,13 @@
             "hidden": false,
             "targetId": "1934-9c67-78e2-4fd9",
             "type": "profile"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0007",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -14066,6 +14198,13 @@
             "hidden": false,
             "targetId": "8552-862d-6a49-4879",
             "type": "profile"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0006",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -14546,7 +14685,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "4",
+                        "$text": "5",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -14590,7 +14729,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "12",
+                        "$text": "15",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -14897,6 +15036,13 @@
             "hidden": false,
             "targetId": "8552-862d-6a49-4879",
             "type": "profile"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0004",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -15407,7 +15553,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "2D6",
+                        "$text": "D6+6",
                         "typeId": "3bb-c35f-f54-fb08"
                       },
                       {
@@ -15417,12 +15563,12 @@
                       },
                       {
                         "name": "S",
-                        "$text": "8",
+                        "$text": "10",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
                         "name": "AP",
-                        "$text": "-1",
+                        "$text": "-2",
                         "typeId": "9ead-8a10-520-de15"
                       },
                       {
@@ -15513,7 +15659,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "4",
+                        "$text": "5",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -15557,7 +15703,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "12",
+                        "$text": "15",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -15648,7 +15794,7 @@
               },
               {
                 "name": "A",
-                "$text": "4",
+                "$text": "5",
                 "typeId": "2337-daa1-6682-b110"
               },
               {
@@ -15692,7 +15838,7 @@
               },
               {
                 "name": "A",
-                "$text": "12",
+                "$text": "15",
                 "typeId": "2337-daa1-6682-b110"
               },
               {
@@ -15753,7 +15899,7 @@
               },
               {
                 "name": "A",
-                "$text": "4",
+                "$text": "5",
                 "typeId": "2337-daa1-6682-b110"
               },
               {
@@ -15797,7 +15943,7 @@
               },
               {
                 "name": "A",
-                "$text": "8",
+                "$text": "10",
                 "typeId": "2337-daa1-6682-b110"
               },
               {
@@ -16066,6 +16212,13 @@
             "id": "1934-8a95-538b-41de",
             "hidden": false,
             "targetId": "5e13-1624-d280-418d",
+            "type": "rule"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0005",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
             "type": "rule"
           }
         ],
@@ -17085,6 +17238,13 @@
             "id": "9789-fe34-e915-2548",
             "targetId": "a274-b647-186a-54ee",
             "type": "profile"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0011",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -18053,6 +18213,13 @@
             "id": "4956-c695-a318-9c82",
             "targetId": "a274-b647-186a-54ee",
             "type": "profile"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-0012",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -20965,6 +21132,13 @@
             "hidden": false,
             "targetId": "cbd-943-bc7b-20ec",
             "type": "rule"
+          },
+          {
+            "name": "Strategic Commander",
+            "id": "dec6-c0de-1400-000a",
+            "hidden": false,
+            "targetId": "dec6-c0de-1400-c001",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -21645,7 +21819,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "8",
+                        "$text": "9",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -21689,7 +21863,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "9",
+                        "$text": "10",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -27246,7 +27420,7 @@
               {
                 "name": "Detachment Points",
                 "typeId": "82ae-1066-5107-6ae0",
-                "value": 3
+                "value": 2
               },
               {
                 "name": "Enhancements",
