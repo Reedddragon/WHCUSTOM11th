@@ -10948,7 +10948,7 @@
           {
             "name": "Vehicle",
             "id": "abbb-419c-deee-547f",
-            "primary": true,
+            "primary": false,
             "targetId": "dbd4-63-af05-998"
           },
           {
@@ -11003,7 +11003,7 @@
           {
             "name": "Character",
             "id": "dec6-c0de-1401-0001",
-            "primary": false,
+            "primary": true,
             "targetId": "9cfd-1c32-585f-7d5c"
           }
         ],
@@ -11096,6 +11096,14 @@
             "sortIndex": 1,
             "targetId": "4c8f-eb91-e2f2-42e5",
             "type": "selectionEntryGroup"
+          },
+          {
+            "name": "Warlord",
+            "id": "dec6-c0de-1403-0001",
+            "import": true,
+            "sortIndex": 2,
+            "targetId": "ad65-d3cb-c677-7cb3",
+            "type": "selectionEntry"
           }
         ],
         "infoLinks": [
@@ -11867,7 +11875,7 @@
           {
             "name": "Vehicle",
             "id": "1a2b-42b8-2132-5324",
-            "primary": true,
+            "primary": false,
             "targetId": "dbd4-63-af05-998"
           },
           {
@@ -11922,7 +11930,7 @@
           {
             "name": "Character",
             "id": "dec6-c0de-1401-0002",
-            "primary": false,
+            "primary": true,
             "targetId": "9cfd-1c32-585f-7d5c"
           }
         ],
@@ -12015,6 +12023,14 @@
             "sortIndex": 1,
             "targetId": "4c8f-eb91-e2f2-42e5",
             "type": "selectionEntryGroup"
+          },
+          {
+            "name": "Warlord",
+            "id": "dec6-c0de-1403-0002",
+            "import": true,
+            "sortIndex": 2,
+            "targetId": "ad65-d3cb-c677-7cb3",
+            "type": "selectionEntry"
           }
         ],
         "infoGroups": [
