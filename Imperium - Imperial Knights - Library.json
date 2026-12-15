@@ -11467,7 +11467,7 @@
             ]
           },
           {
-            "name": "Sunderer of Fortresses",
+            "name": "Sunderer of The Battlefield",
             "id": "8107-cbfe-4bc2-99e1",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
@@ -11475,7 +11475,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "Each time this model makes an attack that targets a VEHICLE, improve the Strength and Damage characteristics of that attack by 1. If that attack targets a FORTIFICATION, improve the Strength and Damage characteristics of that attack by 2 instead.",
+                "$text": "Each time this model makes an attack that targets a unit that is not a FORTIFICATION, VEHICLE or MONSTER, improve the Armour Penetration characteristic of that attack by 1, and you can re-roll the Hit roll. The target is considered to be within Conversion range.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -12035,21 +12035,12 @@
         ],
         "infoGroups": [
           {
-            "name": "Bastion of Firepower",
+            "name": "Sunderer of Fortresses",
             "id": "7fb8-ae75-1c6d-4834",
             "hidden": false,
-            "infoLinks": [
-              {
-                "name": "Lethal Hits",
-                "id": "1051-bb5d-bf4b-b320",
-                "hidden": false,
-                "targetId": "d1d1-611e-5191-1095",
-                "type": "rule"
-              }
-            ],
             "profiles": [
               {
-                "name": "Bastion of Firepower",
+                "name": "Sunderer of Fortresses",
                 "id": "565-616f-548a-b9ab",
                 "hidden": false,
                 "typeId": "9cc3-6d83-4dd3-9b64",
@@ -12057,7 +12048,7 @@
                 "characteristics": [
                   {
                     "name": "Description",
-                    "$text": "Each time this model Remains Stationary, until the end of the turn, ranged weapons equipped by this model have the [LETHAL HITS] ability.",
+                    "$text": "Each time this model makes an attack that targets a FORTIFICATION, VEHICLE or MONSTER, improve the Strength and Damage characteristics of that attack by 2 and you can re-roll the Hit roll.",
                     "typeId": "9b8f-694b-e5e-b573"
                   }
                 ]
