@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 48,
+    "revision": 49,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -30293,6 +30293,13 @@
         ],
         "infoLinks": [
           {
+            "name": "Assault",
+            "id": "7e2f-1217-c2b0-0001",
+            "hidden": false,
+            "targetId": "fc8a-8c24-bae9-cc1c",
+            "type": "rule"
+          },
+          {
             "name": "Blast",
             "id": "3bf8-0666-c01d-23cb",
             "hidden": false,
@@ -30315,7 +30322,7 @@
               },
               {
                 "name": "A",
-                "$text": "D6",
+                "$text": "3",
                 "typeId": "3bb-c35f-f54-fb08"
               },
               {
@@ -30325,7 +30332,7 @@
               },
               {
                 "name": "S",
-                "$text": "4",
+                "$text": "5",
                 "typeId": "2229-f494-25db-c5d3"
               },
               {
@@ -30340,7 +30347,7 @@
               },
               {
                 "name": "Keywords",
-                "$text": "Blast",
+                "$text": "Assault, Blast 1",
                 "typeId": "7f1b-8591-2fcf-d01c"
               }
             ]
@@ -43340,6 +43347,13 @@
                     "hidden": false,
                     "targetId": "fc8a-8c24-bae9-cc1c",
                     "type": "rule"
+                  },
+                  {
+                    "name": "Rapid Fire",
+                    "id": "7e2f-1217-c2b0-0002",
+                    "hidden": false,
+                    "targetId": "c5c8-8b58-b8b6-7786",
+                    "type": "rule"
                   }
                 ],
                 "modifiers": [
@@ -43385,7 +43399,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "4",
+                        "$text": "5",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -43400,7 +43414,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Assault",
+                        "$text": "Assault, Rapid Fire 2",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -43441,6 +43455,13 @@
                     "id": "6034-108e-779c-21ae",
                     "hidden": false,
                     "targetId": "fc8a-8c24-bae9-cc1c",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Rapid Fire",
+                    "id": "7e2f-1217-c2b0-0004",
+                    "hidden": false,
+                    "targetId": "c5c8-8b58-b8b6-7786",
                     "type": "rule"
                   }
                 ],
@@ -43487,7 +43508,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "4",
+                        "$text": "5",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -43502,7 +43523,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Assault",
+                        "$text": "Assault, Rapid Fire 2",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -43538,6 +43559,20 @@
                   }
                 ],
                 "infoLinks": [
+                  {
+                    "name": "Anti",
+                    "id": "7e2f-1217-c2b0-0006",
+                    "hidden": false,
+                    "targetId": "4111-82e3-9444-e942",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Assault",
+                    "id": "7e2f-1217-c2b0-0007",
+                    "hidden": false,
+                    "targetId": "fc8a-8c24-bae9-cc1c",
+                    "type": "rule"
+                  },
                   {
                     "name": "Rapid Fire",
                     "id": "ec56-51bf-8321-c38d",
@@ -43579,7 +43614,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "1",
+                        "$text": "2",
                         "typeId": "3bb-c35f-f54-fb08"
                       },
                       {
@@ -43589,12 +43624,12 @@
                       },
                       {
                         "name": "S",
-                        "$text": "4",
+                        "$text": "5",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
                         "name": "AP",
-                        "$text": "0",
+                        "$text": "-1",
                         "typeId": "9ead-8a10-520-de15"
                       },
                       {
@@ -43604,7 +43639,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Rapid Fire 1",
+                        "$text": "Anti-PSYKER 4+, Assault, Rapid Fire 1",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -43650,10 +43685,24 @@
                 ],
                 "infoLinks": [
                   {
-                    "name": "Ignores Cover",
-                    "id": "1d9e-0dbd-a7df-5060",
+                    "name": "Anti",
+                    "id": "7e2f-1217-c2b0-0008",
                     "hidden": false,
-                    "targetId": "4640-43e7-30b-215a",
+                    "targetId": "4111-82e3-9444-e942",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Assault",
+                    "id": "7e2f-1217-c2b0-0009",
+                    "hidden": false,
+                    "targetId": "fc8a-8c24-bae9-cc1c",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Blast",
+                    "id": "7e2f-1217-c2b0-000a",
+                    "hidden": false,
+                    "targetId": "6c1f-1cf7-ff25-c99e",
                     "type": "rule"
                   },
                   {
@@ -43697,12 +43746,12 @@
                       },
                       {
                         "name": "A",
-                        "$text": "D6",
+                        "$text": "3",
                         "typeId": "3bb-c35f-f54-fb08"
                       },
                       {
                         "name": "BS",
-                        "$text": "N/A",
+                        "$text": "-",
                         "typeId": "94d-8a98-cf90-183e"
                       },
                       {
@@ -43712,7 +43761,7 @@
                       },
                       {
                         "name": "AP",
-                        "$text": "0",
+                        "$text": "-1",
                         "typeId": "9ead-8a10-520-de15"
                       },
                       {
@@ -43722,7 +43771,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Ignores Cover, Torrent",
+                        "$text": "Anti-PSYKER 4+, Assault, Blast 1, Torrent",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -43767,6 +43816,13 @@
                   }
                 ],
                 "infoLinks": [
+                  {
+                    "name": "Assault",
+                    "id": "7e2f-1217-c2b0-000b",
+                    "hidden": false,
+                    "targetId": "fc8a-8c24-bae9-cc1c",
+                    "type": "rule"
+                  },
                   {
                     "name": "Melta",
                     "id": "c640-662a-9454-7905",
@@ -43818,22 +43874,22 @@
                       },
                       {
                         "name": "S",
-                        "$text": "9",
+                        "$text": "10",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
                         "name": "AP",
-                        "$text": "-4",
+                        "$text": "-3",
                         "typeId": "9ead-8a10-520-de15"
                       },
                       {
                         "name": "D",
-                        "$text": "D6",
+                        "$text": "D3+2",
                         "typeId": "a354-c1c8-a745-f9e3"
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Melta 2",
+                        "$text": "Assault, Melta 2",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -43895,10 +43951,10 @@
                     "type": "rule"
                   },
                   {
-                    "name": "Pistol",
-                    "id": "ba33-c0d4-1f04-70b8",
+                    "name": "Close-quarters",
+                    "id": "7e2f-1217-c2b0-000e",
                     "hidden": false,
-                    "targetId": "8bf7-8812-923d-29e4",
+                    "targetId": "5238-5ad4-52f7-6eb4",
                     "type": "rule"
                   }
                 ],
@@ -43935,7 +43991,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "2",
+                        "$text": "4",
                         "typeId": "3bb-c35f-f54-fb08"
                       },
                       {
@@ -43945,7 +44001,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "4",
+                        "$text": "5",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -43960,7 +44016,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Assault, Pistol",
+                        "$text": "Assault, Close-quarters",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -44123,6 +44179,13 @@
                     "type": "rule"
                   },
                   {
+                    "name": "Cleave",
+                    "id": "7e2f-1217-c2b0-000f",
+                    "hidden": false,
+                    "targetId": "bf16-5d16-4725-f912",
+                    "type": "rule"
+                  },
+                  {
                     "name": "Devastating Wounds",
                     "id": "2d9a-e1d8-a62e-8459",
                     "hidden": false,
@@ -44163,7 +44226,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "3",
+                        "$text": "4",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -44188,7 +44251,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Anti-Psyker 5+, Devastating Wounds",
+                        "$text": "Anti-Psyker 5+, Cleave 1, Devastating Wounds",
                         "typeId": "893f-9000-ccf7-648e"
                       }
                     ]
@@ -44356,7 +44419,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "7",
+                        "$text": "8",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -44366,7 +44429,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "7",
+                        "$text": "8",
                         "typeId": "ab33-d393-96ce-ccba"
                       },
                       {
@@ -44381,9 +44444,19 @@
                       },
                       {
                         "name": "Keywords",
-                        "typeId": "893f-9000-ccf7-648e"
+                        "typeId": "893f-9000-ccf7-648e",
+                        "$text": "Cleave 1"
                       }
                     ]
+                  }
+                ],
+                "infoLinks": [
+                  {
+                    "name": "Cleave",
+                    "id": "7e2f-1217-c2b0-000d",
+                    "hidden": false,
+                    "targetId": "bf16-5d16-4725-f912",
+                    "type": "rule"
                   }
                 ]
               },
@@ -44456,7 +44529,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "2",
+                        "$text": "4",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -44466,7 +44539,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "5",
+                        "$text": "6",
                         "typeId": "ab33-d393-96ce-ccba"
                       },
                       {
@@ -44548,7 +44621,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "7",
+                        "$text": "5",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -44568,12 +44641,13 @@
                       },
                       {
                         "name": "D",
-                        "$text": "1",
+                        "$text": "2",
                         "typeId": "3254-9fe6-d824-513e"
                       },
                       {
                         "name": "Keywords",
-                        "typeId": "893f-9000-ccf7-648e"
+                        "typeId": "893f-9000-ccf7-648e",
+                        "$text": ""
                       }
                     ]
                   }
@@ -44606,10 +44680,17 @@
                 ],
                 "infoLinks": [
                   {
-                    "name": "Precision",
-                    "id": "d3c8-5d59-1249-2d75",
+                    "name": "Devastating Wounds",
+                    "id": "7fba-2d1f-f33d-343d",
                     "hidden": false,
-                    "targetId": "9143-31ae-e0a6-6007",
+                    "targetId": "be1e-ac8e-1e2c-3528",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Cleave",
+                    "id": "7e2f-1217-c2b0-0010",
+                    "hidden": false,
+                    "targetId": "bf16-5d16-4725-f912",
                     "type": "rule"
                   },
                   {
@@ -44620,10 +44701,10 @@
                     "type": "rule"
                   },
                   {
-                    "name": "Devastating Wounds",
-                    "id": "7fba-2d1f-f33d-343d",
+                    "name": "Precision",
+                    "id": "d3c8-5d59-1249-2d75",
                     "hidden": false,
-                    "targetId": "be1e-ac8e-1e2c-3528",
+                    "targetId": "9143-31ae-e0a6-6007",
                     "type": "rule"
                   }
                 ],
@@ -44660,7 +44741,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "6",
+                        "$text": "5",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -44670,22 +44751,22 @@
                       },
                       {
                         "name": "S",
-                        "$text": "7",
+                        "$text": "10",
                         "typeId": "ab33-d393-96ce-ccba"
                       },
                       {
                         "name": "AP",
-                        "$text": "-2",
+                        "$text": "-3",
                         "typeId": "41a0-1301-112a-e2f2"
                       },
                       {
                         "name": "D",
-                        "$text": "2",
+                        "$text": "3",
                         "typeId": "3254-9fe6-d824-513e"
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Precision",
+                        "$text": "Devastating Wounds",
                         "typeId": "893f-9000-ccf7-648e"
                       }
                     ],
@@ -44737,7 +44818,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "9",
+                        "$text": "10",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -44747,7 +44828,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "5",
+                        "$text": "6",
                         "typeId": "ab33-d393-96ce-ccba"
                       },
                       {
@@ -44762,7 +44843,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Sustained Hits 1",
+                        "$text": "Cleave 1, Sustained Hits 1",
                         "typeId": "893f-9000-ccf7-648e"
                       }
                     ],
@@ -44814,7 +44895,7 @@
                       },
                       {
                         "name": "A",
-                        "$text": "5",
+                        "$text": "8",
                         "typeId": "2337-daa1-6682-b110"
                       },
                       {
@@ -44824,7 +44905,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "6",
+                        "$text": "8",
                         "typeId": "ab33-d393-96ce-ccba"
                       },
                       {
@@ -44834,12 +44915,12 @@
                       },
                       {
                         "name": "D",
-                        "$text": "3",
+                        "$text": "2",
                         "typeId": "3254-9fe6-d824-513e"
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Devastating Wounds",
+                        "$text": "Precision",
                         "typeId": "893f-9000-ccf7-648e"
                       }
                     ],
@@ -45433,6 +45514,13 @@
                     "hidden": false,
                     "targetId": "fc8a-8c24-bae9-cc1c",
                     "type": "rule"
+                  },
+                  {
+                    "name": "Rapid Fire",
+                    "id": "7e2f-1217-c2b0-0003",
+                    "hidden": false,
+                    "targetId": "c5c8-8b58-b8b6-7786",
+                    "type": "rule"
                   }
                 ],
                 "modifiers": [
@@ -45478,7 +45566,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "4",
+                        "$text": "5",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -45493,7 +45581,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Assault",
+                        "$text": "Assault, Rapid Fire 2",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -45534,6 +45622,13 @@
                     "id": "dfc8-f4cd-d20e-daca",
                     "hidden": false,
                     "targetId": "fc8a-8c24-bae9-cc1c",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Rapid Fire",
+                    "id": "7e2f-1217-c2b0-0005",
+                    "hidden": false,
+                    "targetId": "c5c8-8b58-b8b6-7786",
                     "type": "rule"
                   }
                 ],
@@ -45580,7 +45675,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "4",
+                        "$text": "5",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -45595,7 +45690,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Assault",
+                        "$text": "Assault, Rapid Fire 2",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -45640,6 +45735,13 @@
                   }
                 ],
                 "infoLinks": [
+                  {
+                    "name": "Assault",
+                    "id": "7e2f-1217-c2b0-000c",
+                    "hidden": false,
+                    "targetId": "fc8a-8c24-bae9-cc1c",
+                    "type": "rule"
+                  },
                   {
                     "name": "Melta",
                     "id": "b05c-8a17-0e08-5e38",
@@ -45691,22 +45793,22 @@
                       },
                       {
                         "name": "S",
-                        "$text": "9",
+                        "$text": "10",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
                         "name": "AP",
-                        "$text": "-4",
+                        "$text": "-3",
                         "typeId": "9ead-8a10-520-de15"
                       },
                       {
                         "name": "D",
-                        "$text": "D6",
+                        "$text": "D3+2",
                         "typeId": "a354-c1c8-a745-f9e3"
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Melta 2",
+                        "$text": "Assault, Melta 2",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -45818,7 +45920,7 @@
                           },
                           {
                             "name": "S",
-                            "$text": "4",
+                            "$text": "5",
                             "typeId": "2229-f494-25db-c5d3"
                           },
                           {
@@ -45876,15 +45978,7 @@
                         "type": "selectionEntryGroup"
                       }
                     ],
-                    "infoLinks": [
-                      {
-                        "name": "Twin-linked",
-                        "id": "a9dc-9fc1-6cd4-92b5",
-                        "hidden": false,
-                        "targetId": "cf93-ad4d-2f08-a79d",
-                        "type": "rule"
-                      }
-                    ],
+                    "infoLinks": [],
                     "modifiers": [
                       {
                         "field": "hidden",
@@ -45918,7 +46012,7 @@
                           },
                           {
                             "name": "A",
-                            "$text": "1",
+                            "$text": "2",
                             "typeId": "3bb-c35f-f54-fb08"
                           },
                           {
@@ -45933,17 +46027,17 @@
                           },
                           {
                             "name": "AP",
-                            "$text": "-3",
+                            "$text": "-2",
                             "typeId": "9ead-8a10-520-de15"
                           },
                           {
                             "name": "D",
-                            "$text": "D6+1",
+                            "$text": "D3+2",
                             "typeId": "a354-c1c8-a745-f9e3"
                           },
                           {
                             "name": "Keywords",
-                            "$text": "Twin-linked",
+                            "$text": "",
                             "typeId": "7f1b-8591-2fcf-d01c"
                           }
                         ]
