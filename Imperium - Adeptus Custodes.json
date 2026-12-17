@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 49,
+    "revision": 50,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -8987,10 +8987,17 @@
                     "type": "rule"
                   },
                   {
-                    "name": "Assault",
-                    "id": "e2c1-e86a-f078-cf3e",
+                    "name": "Blast",
+                    "id": "7e2f-1217-a217-0002",
                     "hidden": false,
-                    "targetId": "fc8a-8c24-bae9-cc1c",
+                    "targetId": "6c1f-1cf7-ff25-c99e",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Torrent",
+                    "id": "7e2f-1217-a217-0003",
+                    "hidden": false,
+                    "targetId": "5edf-d619-23e0-9b56",
                     "type": "rule"
                   }
                 ],
@@ -9096,7 +9103,7 @@
                     ]
                   },
                   {
-                    "name": "Pyrithite Spear",
+                    "name": "➤ Pyrithite spear - Meltus",
                     "id": "adbb-f824-93e6-4c81",
                     "hidden": false,
                     "typeId": "f77d-b953-8fa4-b762",
@@ -9104,12 +9111,12 @@
                     "characteristics": [
                       {
                         "name": "Range",
-                        "$text": "12\"",
+                        "$text": "18\"",
                         "typeId": "9896-9419-16a1-92fc"
                       },
                       {
                         "name": "A",
-                        "$text": "1",
+                        "$text": "2",
                         "typeId": "3bb-c35f-f54-fb08"
                       },
                       {
@@ -9119,7 +9126,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "10",
+                        "$text": "12",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -9134,7 +9141,51 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Assault, Melta 2",
+                        "$text": "Melta 4",
+                        "typeId": "7f1b-8591-2fcf-d01c"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "➤ Pyrithite spear - Infernus",
+                    "id": "7e2f-1217-a217-0001",
+                    "hidden": false,
+                    "typeId": "f77d-b953-8fa4-b762",
+                    "typeName": "Ranged Weapons",
+                    "characteristics": [
+                      {
+                        "name": "Range",
+                        "$text": "18\"",
+                        "typeId": "9896-9419-16a1-92fc"
+                      },
+                      {
+                        "name": "A",
+                        "$text": "3",
+                        "typeId": "3bb-c35f-f54-fb08"
+                      },
+                      {
+                        "name": "BS",
+                        "$text": "N/A",
+                        "typeId": "94d-8a98-cf90-183e"
+                      },
+                      {
+                        "name": "S",
+                        "$text": "6",
+                        "typeId": "2229-f494-25db-c5d3"
+                      },
+                      {
+                        "name": "AP",
+                        "$text": "-2",
+                        "typeId": "9ead-8a10-520-de15"
+                      },
+                      {
+                        "name": "D",
+                        "$text": "2",
+                        "typeId": "a354-c1c8-a745-f9e3"
+                      },
+                      {
+                        "name": "Keywords",
+                        "$text": "Blast 2, Torrent",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -34463,6 +34514,20 @@
                     "hidden": false,
                     "targetId": "7cdb-fb99-44a9-8849",
                     "type": "rule"
+                  },
+                  {
+                    "name": "Blast",
+                    "id": "7e2f-1217-a217-000a",
+                    "hidden": false,
+                    "targetId": "6c1f-1cf7-ff25-c99e",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Torrent",
+                    "id": "7e2f-1217-a217-000b",
+                    "hidden": false,
+                    "targetId": "5edf-d619-23e0-9b56",
+                    "type": "rule"
                   }
                 ],
                 "profiles": [
@@ -43817,17 +43882,24 @@
                 ],
                 "infoLinks": [
                   {
-                    "name": "Assault",
-                    "id": "7e2f-1217-c2b0-000b",
-                    "hidden": false,
-                    "targetId": "fc8a-8c24-bae9-cc1c",
-                    "type": "rule"
-                  },
-                  {
                     "name": "Melta",
                     "id": "c640-662a-9454-7905",
                     "hidden": false,
                     "targetId": "7cdb-fb99-44a9-8849",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Blast",
+                    "id": "7e2f-1217-a217-0005",
+                    "hidden": false,
+                    "targetId": "6c1f-1cf7-ff25-c99e",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Torrent",
+                    "id": "7e2f-1217-a217-0006",
+                    "hidden": false,
+                    "targetId": "5edf-d619-23e0-9b56",
                     "type": "rule"
                   }
                 ],
@@ -43851,7 +43923,7 @@
                 ],
                 "profiles": [
                   {
-                    "name": "Pyrithite spear",
+                    "name": "➤ Pyrithite spear - Meltus",
                     "id": "0945-0ab9-342a-37b5",
                     "hidden": false,
                     "typeId": "f77d-b953-8fa4-b762",
@@ -43859,12 +43931,12 @@
                     "characteristics": [
                       {
                         "name": "Range",
-                        "$text": "12\"",
+                        "$text": "18\"",
                         "typeId": "9896-9419-16a1-92fc"
                       },
                       {
                         "name": "A",
-                        "$text": "1",
+                        "$text": "2",
                         "typeId": "3bb-c35f-f54-fb08"
                       },
                       {
@@ -43874,7 +43946,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "10",
+                        "$text": "12",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -43889,7 +43961,51 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Assault, Melta 2",
+                        "$text": "Melta 4",
+                        "typeId": "7f1b-8591-2fcf-d01c"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "➤ Pyrithite spear - Infernus",
+                    "id": "7e2f-1217-a217-0004",
+                    "hidden": false,
+                    "typeId": "f77d-b953-8fa4-b762",
+                    "typeName": "Ranged Weapons",
+                    "characteristics": [
+                      {
+                        "name": "Range",
+                        "$text": "18\"",
+                        "typeId": "9896-9419-16a1-92fc"
+                      },
+                      {
+                        "name": "A",
+                        "$text": "3",
+                        "typeId": "3bb-c35f-f54-fb08"
+                      },
+                      {
+                        "name": "BS",
+                        "$text": "N/A",
+                        "typeId": "94d-8a98-cf90-183e"
+                      },
+                      {
+                        "name": "S",
+                        "$text": "6",
+                        "typeId": "2229-f494-25db-c5d3"
+                      },
+                      {
+                        "name": "AP",
+                        "$text": "-2",
+                        "typeId": "9ead-8a10-520-de15"
+                      },
+                      {
+                        "name": "D",
+                        "$text": "2",
+                        "typeId": "a354-c1c8-a745-f9e3"
+                      },
+                      {
+                        "name": "Keywords",
+                        "$text": "Blast 2, Torrent",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
@@ -45736,17 +45852,24 @@
                 ],
                 "infoLinks": [
                   {
-                    "name": "Assault",
-                    "id": "7e2f-1217-c2b0-000c",
-                    "hidden": false,
-                    "targetId": "fc8a-8c24-bae9-cc1c",
-                    "type": "rule"
-                  },
-                  {
                     "name": "Melta",
                     "id": "b05c-8a17-0e08-5e38",
                     "hidden": false,
                     "targetId": "7cdb-fb99-44a9-8849",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Blast",
+                    "id": "7e2f-1217-a217-0008",
+                    "hidden": false,
+                    "targetId": "6c1f-1cf7-ff25-c99e",
+                    "type": "rule"
+                  },
+                  {
+                    "name": "Torrent",
+                    "id": "7e2f-1217-a217-0009",
+                    "hidden": false,
+                    "targetId": "5edf-d619-23e0-9b56",
                     "type": "rule"
                   }
                 ],
@@ -45770,7 +45893,7 @@
                 ],
                 "profiles": [
                   {
-                    "name": "Pyrithite spear",
+                    "name": "➤ Pyrithite spear - Meltus",
                     "id": "d2e7-9201-3ed5-c23f",
                     "hidden": false,
                     "typeId": "f77d-b953-8fa4-b762",
@@ -45778,12 +45901,12 @@
                     "characteristics": [
                       {
                         "name": "Range",
-                        "$text": "12\"",
+                        "$text": "18\"",
                         "typeId": "9896-9419-16a1-92fc"
                       },
                       {
                         "name": "A",
-                        "$text": "1",
+                        "$text": "2",
                         "typeId": "3bb-c35f-f54-fb08"
                       },
                       {
@@ -45793,7 +45916,7 @@
                       },
                       {
                         "name": "S",
-                        "$text": "10",
+                        "$text": "12",
                         "typeId": "2229-f494-25db-c5d3"
                       },
                       {
@@ -45808,7 +45931,51 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Assault, Melta 2",
+                        "$text": "Melta 4",
+                        "typeId": "7f1b-8591-2fcf-d01c"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "➤ Pyrithite spear - Infernus",
+                    "id": "7e2f-1217-a217-0007",
+                    "hidden": false,
+                    "typeId": "f77d-b953-8fa4-b762",
+                    "typeName": "Ranged Weapons",
+                    "characteristics": [
+                      {
+                        "name": "Range",
+                        "$text": "18\"",
+                        "typeId": "9896-9419-16a1-92fc"
+                      },
+                      {
+                        "name": "A",
+                        "$text": "3",
+                        "typeId": "3bb-c35f-f54-fb08"
+                      },
+                      {
+                        "name": "BS",
+                        "$text": "N/A",
+                        "typeId": "94d-8a98-cf90-183e"
+                      },
+                      {
+                        "name": "S",
+                        "$text": "6",
+                        "typeId": "2229-f494-25db-c5d3"
+                      },
+                      {
+                        "name": "AP",
+                        "$text": "-2",
+                        "typeId": "9ead-8a10-520-de15"
+                      },
+                      {
+                        "name": "D",
+                        "$text": "2",
+                        "typeId": "a354-c1c8-a745-f9e3"
+                      },
+                      {
+                        "name": "Keywords",
+                        "$text": "Blast 2, Torrent",
                         "typeId": "7f1b-8591-2fcf-d01c"
                       }
                     ]
