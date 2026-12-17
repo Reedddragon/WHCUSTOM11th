@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 47,
+    "revision": 48,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -15101,7 +15101,7 @@
             "name": "2 Vertus Praetors",
             "id": "69df-7851-7194-4fc0",
             "collective": false,
-            "defaultSelectionEntryId": "6e14-a825-faf0-b220",
+            "defaultSelectionEntryId": "5bd5-bca3-6228-ef17",
             "hidden": false,
             "import": true,
             "sortIndex": 3,
@@ -21604,7 +21604,7 @@
               {
                 "name": "Hull weapon",
                 "id": "55fb-9edb-5beb-59c8",
-                "defaultSelectionEntryId": "2693-63bf-611f-37fe",
+                "defaultSelectionEntryId": "1f2a-a008-dc79-1d62",
                 "hidden": false,
                 "constraints": [
                   {
@@ -32388,7 +32388,7 @@
               {
                 "name": "Melee weapon",
                 "id": "4d7d-54c2-ca72-1c88",
-                "defaultSelectionEntryId": "9129-2fbf-5725-98a6",
+                "defaultSelectionEntryId": "f372-9d72-c77e-6c2d",
                 "hidden": false,
                 "constraints": [
                   {
@@ -33633,7 +33633,7 @@
               {
                 "name": "Hull weapon",
                 "id": "502b-0923-c920-83fb",
-                "defaultSelectionEntryId": "8a43-2930-9779-3fcd",
+                "defaultSelectionEntryId": "3044-b266-e26e-0e21",
                 "hidden": false,
                 "sortIndex": 3,
                 "constraints": [
