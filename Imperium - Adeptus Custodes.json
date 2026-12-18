@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 57,
+    "revision": 58,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -27359,14 +27359,44 @@
                             "shared": true,
                             "type": "instanceOf",
                             "value": 1
+                          },
+                          {
+                            "childId": "ef86-875c-d111-78f6",
+                            "childName": "Sentinel Guard Sodality",
+                            "field": "selections",
+                            "queryFromSelf": false,
+                            "scope": "self",
+                            "shared": true,
+                            "type": "instanceOf",
+                            "value": 1
+                          },
+                          {
+                            "childId": "5b8c-706a-2e20-78d2",
+                            "childName": "Custodian Guard Sodality with Pyrithite Spears",
+                            "field": "selections",
+                            "queryFromSelf": false,
+                            "scope": "self",
+                            "shared": true,
+                            "type": "instanceOf",
+                            "value": 1
+                          },
+                          {
+                            "childId": "48b1-935f-d394-5370",
+                            "childName": "Sagittarum Custodians",
+                            "field": "selections",
+                            "queryFromSelf": false,
+                            "scope": "self",
+                            "shared": true,
+                            "type": "instanceOf",
+                            "value": 1
                           }
                         ]
                       }
                     ],
                     "conditions": [
                       {
-                        "childId": "a393-2559-d897-578a",
-                        "childName": "Specialisms",
+                        "childId": "4d7f-9fc0-6ee6-4abc",
+                        "childName": "Allarus Terminator Armour",
                         "field": "selections",
                         "includeChildSelections": true,
                         "scope": "parent",
@@ -27395,6 +27425,16 @@
                           {
                             "childId": "ae2d-485c-9435-b04d",
                             "childName": "Aquilon Terminators with Solarite Power Talons",
+                            "field": "selections",
+                            "queryFromSelf": false,
+                            "scope": "self",
+                            "shared": true,
+                            "type": "instanceOf",
+                            "value": 1
+                          },
+                          {
+                            "childId": "0e7c-3823-acfc-651e",
+                            "childName": "Aquilon Terminators with Solarite Power Gauntlets",
                             "field": "selections",
                             "queryFromSelf": false,
                             "scope": "self",
@@ -27613,6 +27653,20 @@
             "id": "5b5a-0fb6-d7c7-4b95",
             "hidden": false,
             "targetId": "e348-7090-3aff-ee2c",
+            "type": "rule"
+          },
+          {
+            "name": "Aegis of the Emperor",
+            "id": "03dc-9948-4d72-e82a",
+            "hidden": false,
+            "targetId": "a398-0a1d-ef92-162b",
+            "type": "rule"
+          },
+          {
+            "name": "Feel No Pain 5+*",
+            "id": "f099-5d5e-a771-51bf",
+            "hidden": false,
+            "targetId": "faec-8b1b-5a21-0087",
             "type": "rule"
           }
         ],
@@ -43313,6 +43367,13 @@
                     "value": 1
                   }
                 ]
+              },
+              {
+                "affects": "profiles.Unit",
+                "field": "e703-ecb6-5ce7-aec1",
+                "scope": "parent",
+                "type": "set",
+                "value": "7\""
               },
               {
                 "affects": "profiles.Unit",
