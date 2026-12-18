@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 53,
+    "revision": 54,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -3021,6 +3021,11 @@
                 "name": "InSv",
                 "$text": "",
                 "typeId": "55a7-5b54-c60d-11dc"
+              },
+              {
+                "name": "Base",
+                "$text": "Hull",
+                "typeId": "nr-base-size"
               }
             ]
           },
@@ -6488,6 +6493,11 @@
                 "name": "InSv",
                 "$text": "5+",
                 "typeId": "55a7-5b54-c60d-11dc"
+              },
+              {
+                "name": "Base",
+                "$text": "32mm",
+                "typeId": "nr-base-size"
               }
             ]
           },
@@ -13304,7 +13314,7 @@
         ],
         "profiles": [
           {
-            "name": "Venerable Contemptor Dreadnought",
+            "name": "Contemptor-Furis Dreadnought",
             "id": "8d83-a6c4-a9ba-0582",
             "hidden": false,
             "typeId": "c547-1836-d8a-ff4f",
@@ -18145,7 +18155,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "If this unit made a **charge move** this turn, this unit's melee attacks have +1 AP and 2 to Strength.",
+                "$text": "If this unit made a **charge move** this turn, this unit's melee attacks have +1 AP and +2 Strength.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -20041,7 +20051,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "Each time a melee attack targets a unit with more than 5 Models, Warblade gains Cleave 2 and a Unmodified hit-roll of 5+ is considered a Critical Hit. ",
+                "$text": "When this model makes melee attacks with its Warblade against a unit containing more than 5 models, the Warblade has [CLEAVE 2] and an unmodified hit roll of 5+ is a critical hit.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -21664,7 +21674,7 @@
         ],
         "profiles": [
           {
-            "name": "Palas Grav-attack",
+            "name": "Pallas Grav-attack",
             "id": "102e-5ed1-6d31-0d93",
             "hidden": false,
             "typeId": "c547-1836-d8a-ff4f",
@@ -23714,7 +23724,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "(Once per phase, per unit)\nIn your opponent's Shooting phase, when an enemy unit has shot, if this unit lost a wound as a result of those attacks and is **unengaged**, this unit can make a **normal move* of up to D6\".",
+                "$text": "(Once per phase, per unit)\nIn your opponent's Shooting phase, when an enemy unit has shot, if this unit lost a wound as a result of those attacks and is **unengaged**, this unit can make a **normal move** of up to D6\".",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -28750,6 +28760,11 @@
                 "name": "InSv",
                 "$text": "5+",
                 "typeId": "55a7-5b54-c60d-11dc"
+              },
+              {
+                "name": "Base",
+                "$text": "32mm",
+                "typeId": "nr-base-size"
               }
             ]
           },
