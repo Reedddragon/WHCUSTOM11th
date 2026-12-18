@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 64,
+    "revision": 65,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -30622,6 +30622,27 @@
             "hidden": false,
             "targetId": "e348-7090-3aff-ee2c",
             "type": "rule"
+          },
+          {
+            "name": "Aegis of the Emperor",
+            "id": "ac20-5831-30d4-71e3",
+            "hidden": false,
+            "targetId": "a398-0a1d-ef92-162b",
+            "type": "rule"
+          },
+          {
+            "name": "Deep Strike",
+            "id": "fee1-7c6f-e1f9-ab96",
+            "hidden": false,
+            "targetId": "7cb5-dd6b-dd87-ad3b",
+            "type": "rule"
+          },
+          {
+            "name": "Feel No Pain 5+*",
+            "id": "b981-48bb-0da9-3c43",
+            "hidden": false,
+            "targetId": "faec-8b1b-5a21-0087",
+            "type": "rule"
           }
         ],
         "modifierGroups": [
@@ -47024,7 +47045,7 @@
             ]
           },
           {
-            "name": "Ranged weapons",
+            "name": "Jetbike ranged weapon",
             "id": "de4d-e73a-c207-8a11",
             "comment": "Jetbike",
             "hidden": false,
@@ -47037,71 +47058,7 @@
                 "scope": "parent",
                 "shared": true,
                 "type": "max",
-                "value": 2
-              }
-            ],
-            "entryLinks": [
-              {
-                "name": "Balistus grenade launcher",
-                "id": "c247-c092-2c89-8dab",
-                "hidden": false,
-                "import": true,
-                "sortIndex": 1,
-                "targetId": "24df-9486-2df9-83f8",
-                "type": "selectionEntry",
-                "constraints": [
-                  {
-                    "id": "df15-cb55-d63f-9fdd",
-                    "field": "selections",
-                    "includeChildSelections": false,
-                    "scope": "parent",
-                    "shared": true,
-                    "type": "max",
-                    "value": 2
-                  }
-                ],
-                "entryLinks": [
-                  {
-                    "name": "Weapon Modifications",
-                    "id": "2f7d-34c0-2a40-df98",
-                    "hidden": false,
-                    "import": true,
-                    "targetId": "f9da-852a-d7f0-92e9",
-                    "type": "selectionEntryGroup"
-                  }
-                ],
-                "modifiers": [
-                  {
-                    "field": "hidden",
-                    "type": "set",
-                    "value": true,
-                    "conditionGroups": [
-                      {
-                        "type": "or",
-                        "conditions": [
-                          {
-                            "childId": "740a-892c-8958-defa",
-                            "field": "selections",
-                            "includeChildSelections": false,
-                            "scope": "ancestor",
-                            "shared": true,
-                            "type": "notInstanceOf",
-                            "value": 1
-                          },
-                          {
-                            "childId": "5426-941b-f678-c1d6",
-                            "field": "selections",
-                            "includeChildSelections": false,
-                            "scope": "ancestor",
-                            "shared": true,
-                            "type": "instanceOf",
-                            "value": 1
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
+                "value": 1
               }
             ],
             "modifiers": [
@@ -47122,395 +47079,6 @@
                 ]
               }
             ],
-            "selectionEntries": [
-              {
-                "name": "Guardian spear",
-                "id": "20d4-fc33-be99-5088",
-                "hidden": false,
-                "import": true,
-                "sortIndex": 3,
-                "type": "upgrade",
-                "constraints": [
-                  {
-                    "id": "b7d2-5b09-614c-a23e",
-                    "field": "selections",
-                    "includeChildSelections": false,
-                    "scope": "parent",
-                    "shared": true,
-                    "type": "max",
-                    "value": 2
-                  }
-                ],
-                "entryLinks": [
-                  {
-                    "name": "Weapon Modifications",
-                    "id": "9d2c-4515-526b-459f",
-                    "hidden": false,
-                    "import": true,
-                    "targetId": "f9da-852a-d7f0-92e9",
-                    "type": "selectionEntryGroup"
-                  }
-                ],
-                "infoLinks": [
-                  {
-                    "name": "Assault",
-                    "id": "d8ed-e869-aa9d-8a02",
-                    "hidden": false,
-                    "targetId": "fc8a-8c24-bae9-cc1c",
-                    "type": "rule"
-                  },
-                  {
-                    "name": "Rapid Fire",
-                    "id": "7e2f-1217-c2b0-0003",
-                    "hidden": false,
-                    "targetId": "c5c8-8b58-b8b6-7786",
-                    "type": "rule"
-                  }
-                ],
-                "modifiers": [
-                  {
-                    "field": "hidden",
-                    "type": "set",
-                    "value": true,
-                    "conditions": [
-                      {
-                        "childId": "5426-941b-f678-c1d6",
-                        "field": "selections",
-                        "includeChildSelections": false,
-                        "scope": "ancestor",
-                        "shared": true,
-                        "type": "instanceOf",
-                        "value": 1
-                      }
-                    ]
-                  }
-                ],
-                "profiles": [
-                  {
-                    "name": "Guardian spear",
-                    "id": "beb8-73dc-aad4-23e9",
-                    "hidden": false,
-                    "typeId": "f77d-b953-8fa4-b762",
-                    "typeName": "Ranged Weapons",
-                    "characteristics": [
-                      {
-                        "name": "Range",
-                        "$text": "24\"",
-                        "typeId": "9896-9419-16a1-92fc"
-                      },
-                      {
-                        "name": "A",
-                        "$text": "2",
-                        "typeId": "3bb-c35f-f54-fb08"
-                      },
-                      {
-                        "name": "BS",
-                        "$text": "2+",
-                        "typeId": "94d-8a98-cf90-183e"
-                      },
-                      {
-                        "name": "S",
-                        "$text": "5",
-                        "typeId": "2229-f494-25db-c5d3"
-                      },
-                      {
-                        "name": "AP",
-                        "$text": "-1",
-                        "typeId": "9ead-8a10-520-de15"
-                      },
-                      {
-                        "name": "D",
-                        "$text": "2",
-                        "typeId": "a354-c1c8-a745-f9e3"
-                      },
-                      {
-                        "name": "Keywords",
-                        "$text": "Assault, Rapid Fire 2",
-                        "typeId": "7f1b-8591-2fcf-d01c"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "name": "Castellan axe",
-                "id": "624c-1b32-8add-3369",
-                "hidden": false,
-                "import": true,
-                "sortIndex": 2,
-                "type": "upgrade",
-                "constraints": [
-                  {
-                    "id": "5452-d815-5274-4e93",
-                    "field": "selections",
-                    "includeChildSelections": false,
-                    "scope": "parent",
-                    "shared": true,
-                    "type": "max",
-                    "value": 2
-                  }
-                ],
-                "entryLinks": [
-                  {
-                    "name": "Weapon Modifications",
-                    "id": "c2db-1e80-a379-32b3",
-                    "hidden": false,
-                    "import": true,
-                    "targetId": "f9da-852a-d7f0-92e9",
-                    "type": "selectionEntryGroup"
-                  }
-                ],
-                "infoLinks": [
-                  {
-                    "name": "Assault",
-                    "id": "dfc8-f4cd-d20e-daca",
-                    "hidden": false,
-                    "targetId": "fc8a-8c24-bae9-cc1c",
-                    "type": "rule"
-                  },
-                  {
-                    "name": "Rapid Fire",
-                    "id": "7e2f-1217-c2b0-0005",
-                    "hidden": false,
-                    "targetId": "c5c8-8b58-b8b6-7786",
-                    "type": "rule"
-                  }
-                ],
-                "modifiers": [
-                  {
-                    "field": "hidden",
-                    "type": "set",
-                    "value": true,
-                    "conditions": [
-                      {
-                        "childId": "5426-941b-f678-c1d6",
-                        "field": "selections",
-                        "includeChildSelections": false,
-                        "scope": "ancestor",
-                        "shared": true,
-                        "type": "instanceOf",
-                        "value": 1
-                      }
-                    ]
-                  }
-                ],
-                "profiles": [
-                  {
-                    "name": "Castellan axe",
-                    "id": "a9f8-504f-171d-f940",
-                    "hidden": false,
-                    "typeId": "f77d-b953-8fa4-b762",
-                    "typeName": "Ranged Weapons",
-                    "characteristics": [
-                      {
-                        "name": "Range",
-                        "$text": "24\"",
-                        "typeId": "9896-9419-16a1-92fc"
-                      },
-                      {
-                        "name": "A",
-                        "$text": "2",
-                        "typeId": "3bb-c35f-f54-fb08"
-                      },
-                      {
-                        "name": "BS",
-                        "$text": "2+",
-                        "typeId": "94d-8a98-cf90-183e"
-                      },
-                      {
-                        "name": "S",
-                        "$text": "5",
-                        "typeId": "2229-f494-25db-c5d3"
-                      },
-                      {
-                        "name": "AP",
-                        "$text": "-1",
-                        "typeId": "9ead-8a10-520-de15"
-                      },
-                      {
-                        "name": "D",
-                        "$text": "2",
-                        "typeId": "a354-c1c8-a745-f9e3"
-                      },
-                      {
-                        "name": "Keywords",
-                        "$text": "Assault, Rapid Fire 2",
-                        "typeId": "7f1b-8591-2fcf-d01c"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "name": "Pyrithite spear",
-                "id": "a4d1-d302-d225-ec44",
-                "hidden": false,
-                "import": true,
-                "sortIndex": 5,
-                "type": "upgrade",
-                "categoryLinks": [
-                  {
-                    "name": "Damage Dx Weapon",
-                    "id": "52a4-e4df-3dd2-5595",
-                    "hidden": false,
-                    "primary": false,
-                    "targetId": "4986-bf86-beb4-13ac"
-                  }
-                ],
-                "constraints": [
-                  {
-                    "id": "1239-066c-0fb2-6e28",
-                    "field": "selections",
-                    "includeChildSelections": false,
-                    "scope": "parent",
-                    "shared": true,
-                    "type": "max",
-                    "value": 2
-                  }
-                ],
-                "entryLinks": [
-                  {
-                    "name": "Weapon Modifications",
-                    "id": "af1f-a454-08bf-e77b",
-                    "hidden": false,
-                    "import": true,
-                    "targetId": "f9da-852a-d7f0-92e9",
-                    "type": "selectionEntryGroup"
-                  }
-                ],
-                "infoLinks": [
-                  {
-                    "name": "Melta",
-                    "id": "b05c-8a17-0e08-5e38",
-                    "hidden": false,
-                    "targetId": "7cdb-fb99-44a9-8849",
-                    "type": "rule"
-                  },
-                  {
-                    "name": "Blast",
-                    "id": "7e2f-1217-a217-0008",
-                    "hidden": false,
-                    "targetId": "6c1f-1cf7-ff25-c99e",
-                    "type": "rule"
-                  },
-                  {
-                    "name": "Torrent",
-                    "id": "7e2f-1217-a217-0009",
-                    "hidden": false,
-                    "targetId": "5edf-d619-23e0-9b56",
-                    "type": "rule"
-                  }
-                ],
-                "modifiers": [
-                  {
-                    "field": "hidden",
-                    "type": "set",
-                    "value": true,
-                    "conditions": [
-                      {
-                        "childId": "5426-941b-f678-c1d6",
-                        "field": "selections",
-                        "includeChildSelections": false,
-                        "scope": "ancestor",
-                        "shared": true,
-                        "type": "instanceOf",
-                        "value": 1
-                      }
-                    ]
-                  }
-                ],
-                "profiles": [
-                  {
-                    "name": "➤ Pyrithite spear - Meltus",
-                    "id": "d2e7-9201-3ed5-c23f",
-                    "hidden": false,
-                    "typeId": "f77d-b953-8fa4-b762",
-                    "typeName": "Ranged Weapons",
-                    "characteristics": [
-                      {
-                        "name": "Range",
-                        "$text": "18\"",
-                        "typeId": "9896-9419-16a1-92fc"
-                      },
-                      {
-                        "name": "A",
-                        "$text": "2",
-                        "typeId": "3bb-c35f-f54-fb08"
-                      },
-                      {
-                        "name": "BS",
-                        "$text": "2+",
-                        "typeId": "94d-8a98-cf90-183e"
-                      },
-                      {
-                        "name": "S",
-                        "$text": "12",
-                        "typeId": "2229-f494-25db-c5d3"
-                      },
-                      {
-                        "name": "AP",
-                        "$text": "-3",
-                        "typeId": "9ead-8a10-520-de15"
-                      },
-                      {
-                        "name": "D",
-                        "$text": "D3+2",
-                        "typeId": "a354-c1c8-a745-f9e3"
-                      },
-                      {
-                        "name": "Keywords",
-                        "$text": "Melta 4",
-                        "typeId": "7f1b-8591-2fcf-d01c"
-                      }
-                    ]
-                  },
-                  {
-                    "name": "➤ Pyrithite spear - Infernus",
-                    "id": "7e2f-1217-a217-0007",
-                    "hidden": false,
-                    "typeId": "f77d-b953-8fa4-b762",
-                    "typeName": "Ranged Weapons",
-                    "characteristics": [
-                      {
-                        "name": "Range",
-                        "$text": "18\"",
-                        "typeId": "9896-9419-16a1-92fc"
-                      },
-                      {
-                        "name": "A",
-                        "$text": "3",
-                        "typeId": "3bb-c35f-f54-fb08"
-                      },
-                      {
-                        "name": "BS",
-                        "$text": "N/A",
-                        "typeId": "94d-8a98-cf90-183e"
-                      },
-                      {
-                        "name": "S",
-                        "$text": "6",
-                        "typeId": "2229-f494-25db-c5d3"
-                      },
-                      {
-                        "name": "AP",
-                        "$text": "-2",
-                        "typeId": "9ead-8a10-520-de15"
-                      },
-                      {
-                        "name": "D",
-                        "$text": "2",
-                        "typeId": "a354-c1c8-a745-f9e3"
-                      },
-                      {
-                        "name": "Keywords",
-                        "$text": "Blast 2, Torrent",
-                        "typeId": "7f1b-8591-2fcf-d01c"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
             "selectionEntryGroups": [
               {
                 "name": "Jetbike weapon",
@@ -47518,6 +47086,15 @@
                 "hidden": false,
                 "sortIndex": 7,
                 "constraints": [
+                  {
+                    "id": "00fe-f0e6-62d8-73a3",
+                    "field": "selections",
+                    "includeChildSelections": false,
+                    "scope": "parent",
+                    "shared": true,
+                    "type": "min",
+                    "value": 0
+                  },
                   {
                     "id": "af3f-b680-3222-5b86",
                     "field": "selections",
@@ -47736,6 +47313,24 @@
                             "typeId": "7f1b-8591-2fcf-d01c"
                           }
                         ]
+                      }
+                    ]
+                  }
+                ],
+                "modifiers": [
+                  {
+                    "field": "00fe-f0e6-62d8-73a3",
+                    "type": "set",
+                    "value": 1,
+                    "conditions": [
+                      {
+                        "childId": "14a0-40c9-2748-ae6e",
+                        "field": "selections",
+                        "includeChildSelections": false,
+                        "scope": "ancestor",
+                        "shared": true,
+                        "type": "instanceOf",
+                        "value": 1
                       }
                     ]
                   }
