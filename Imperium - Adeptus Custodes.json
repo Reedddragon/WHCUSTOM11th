@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 50,
+    "revision": 51,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -5168,7 +5168,7 @@
                           },
                           {
                             "name": "Keywords",
-                            "$text": "\n",
+                            "$text": "Anti-Infantry 5+, Devastating Wounds",
                             "typeId": "7f1b-8591-2fcf-d01c"
                           }
                         ]
@@ -5216,6 +5216,22 @@
                             "typeId": "893f-9000-ccf7-648e"
                           }
                         ]
+                      }
+                    ],
+                    "infoLinks": [
+                      {
+                        "name": "Anti",
+                        "id": "a4da-1218-c200-0001",
+                        "hidden": false,
+                        "targetId": "4111-82e3-9444-e942",
+                        "type": "rule"
+                      },
+                      {
+                        "name": "Devastating Wounds",
+                        "id": "a4da-1218-c200-0002",
+                        "hidden": false,
+                        "targetId": "be1e-ac8e-1e2c-3528",
+                        "type": "rule"
                       }
                     ]
                   }
@@ -18386,10 +18402,26 @@
                           },
                           {
                             "name": "Keywords",
-                            "$text": "",
+                            "$text": "Anti-Infantry 5+, Devastating Wounds",
                             "typeId": "7f1b-8591-2fcf-d01c"
                           }
                         ]
+                      }
+                    ],
+                    "infoLinks": [
+                      {
+                        "name": "Anti",
+                        "id": "a4da-1218-c200-0003",
+                        "hidden": false,
+                        "targetId": "4111-82e3-9444-e942",
+                        "type": "rule"
+                      },
+                      {
+                        "name": "Devastating Wounds",
+                        "id": "a4da-1218-c200-0004",
+                        "hidden": false,
+                        "targetId": "be1e-ac8e-1e2c-3528",
+                        "type": "rule"
                       }
                     ]
                   },
@@ -21109,7 +21141,7 @@
                         "characteristics": [
                           {
                             "name": "Range",
-                            "$text": "12\"",
+                            "$text": "18\"",
                             "typeId": "9896-9419-16a1-92fc"
                           },
                           {
@@ -21139,10 +21171,26 @@
                           },
                           {
                             "name": "Keywords",
-                            "$text": "\n",
+                            "$text": "Anti-Infantry 5+, Devastating Wounds",
                             "typeId": "7f1b-8591-2fcf-d01c"
                           }
                         ]
+                      }
+                    ],
+                    "infoLinks": [
+                      {
+                        "name": "Anti",
+                        "id": "a4da-1218-c200-0005",
+                        "hidden": false,
+                        "targetId": "4111-82e3-9444-e942",
+                        "type": "rule"
+                      },
+                      {
+                        "name": "Devastating Wounds",
+                        "id": "a4da-1218-c200-0006",
+                        "hidden": false,
+                        "targetId": "be1e-ac8e-1e2c-3528",
+                        "type": "rule"
                       }
                     ]
                   }
@@ -22728,10 +22776,26 @@
                               },
                               {
                                 "name": "Keywords",
-                                "$text": "",
+                                "$text": "Anti-Infantry 5+, Devastating Wounds",
                                 "typeId": "7f1b-8591-2fcf-d01c"
                               }
                             ]
+                          }
+                        ],
+                        "infoLinks": [
+                          {
+                            "name": "Anti",
+                            "id": "a4da-1218-c200-0007",
+                            "hidden": false,
+                            "targetId": "4111-82e3-9444-e942",
+                            "type": "rule"
+                          },
+                          {
+                            "name": "Devastating Wounds",
+                            "id": "a4da-1218-c200-0008",
+                            "hidden": false,
+                            "targetId": "be1e-ac8e-1e2c-3528",
+                            "type": "rule"
                           }
                         ]
                       }
@@ -26829,6 +26893,20 @@
             "hidden": false,
             "targetId": "cf93-ad4d-2f08-a79d",
             "type": "rule"
+          },
+          {
+            "name": "Anti",
+            "id": "a4da-1218-c200-0009",
+            "hidden": false,
+            "targetId": "4111-82e3-9444-e942",
+            "type": "rule"
+          },
+          {
+            "name": "Devastating Wounds",
+            "id": "a4da-1218-c200-000a",
+            "hidden": false,
+            "targetId": "be1e-ac8e-1e2c-3528",
+            "type": "rule"
           }
         ],
         "profiles": [
@@ -26871,7 +26949,7 @@
               },
               {
                 "name": "Keywords",
-                "$text": "Twin-linked",
+                "$text": "Twin-linked, Anti-Infantry 5+, Devastating Wounds",
                 "typeId": "7f1b-8591-2fcf-d01c"
               }
             ]
@@ -32404,7 +32482,7 @@
                         "characteristics": [
                           {
                             "name": "Range",
-                            "$text": "12\"",
+                            "$text": "18\"",
                             "typeId": "9896-9419-16a1-92fc"
                           },
                           {
@@ -32434,10 +32512,26 @@
                           },
                           {
                             "name": "Keywords",
-                            "$text": "",
+                            "$text": "Anti-Infantry 5+, Devastating Wounds",
                             "typeId": "7f1b-8591-2fcf-d01c"
                           }
                         ]
+                      }
+                    ],
+                    "infoLinks": [
+                      {
+                        "name": "Anti",
+                        "id": "a4da-1218-c200-000b",
+                        "hidden": false,
+                        "targetId": "4111-82e3-9444-e942",
+                        "type": "rule"
+                      },
+                      {
+                        "name": "Devastating Wounds",
+                        "id": "a4da-1218-c200-000c",
+                        "hidden": false,
+                        "targetId": "be1e-ac8e-1e2c-3528",
+                        "type": "rule"
                       }
                     ]
                   }
