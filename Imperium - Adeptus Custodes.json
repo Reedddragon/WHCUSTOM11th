@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 56,
+    "revision": 57,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -3998,7 +3998,7 @@
                       },
                       {
                         "name": "AP",
-                        "$text": "-1",
+                        "$text": "-2",
                         "typeId": "41a0-1301-112a-e2f2"
                       },
                       {
@@ -4008,7 +4008,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Cleave 1, Sustained Hits 1",
+                        "$text": "Cleave 2, Sustained Hits 1",
                         "typeId": "893f-9000-ccf7-648e"
                       }
                     ],
@@ -4086,7 +4086,7 @@
                       },
                       {
                         "name": "AP",
-                        "$text": "-3",
+                        "$text": "-4",
                         "typeId": "41a0-1301-112a-e2f2"
                       },
                       {
@@ -45094,7 +45094,7 @@
                       },
                       {
                         "name": "AP",
-                        "$text": "-3",
+                        "$text": "-4",
                         "typeId": "41a0-1301-112a-e2f2"
                       },
                       {
@@ -45124,19 +45124,24 @@
                         ],
                         "modifiers": [
                           {
+                            "field": "2337-daa1-6682-b110",
+                            "type": "set",
+                            "value": "4"
+                          },
+                          {
                             "field": "ab33-d393-96ce-ccba",
                             "type": "set",
-                            "value": "9"
+                            "value": "12"
                           },
                           {
                             "field": "41a0-1301-112a-e2f2",
                             "type": "set",
-                            "value": -2
+                            "value": "-4"
                           },
                           {
                             "field": "3254-9fe6-d824-513e",
                             "type": "set",
-                            "value": 3
+                            "value": "4"
                           }
                         ]
                       }
@@ -45171,7 +45176,7 @@
                       },
                       {
                         "name": "AP",
-                        "$text": "-1",
+                        "$text": "-2",
                         "typeId": "41a0-1301-112a-e2f2"
                       },
                       {
@@ -45181,7 +45186,7 @@
                       },
                       {
                         "name": "Keywords",
-                        "$text": "Cleave 1, Sustained Hits 1",
+                        "$text": "Cleave 2, Sustained Hits 1",
                         "typeId": "893f-9000-ccf7-648e"
                       }
                     ],
@@ -45201,19 +45206,29 @@
                         ],
                         "modifiers": [
                           {
+                            "field": "2337-daa1-6682-b110",
+                            "type": "set",
+                            "value": "8"
+                          },
+                          {
                             "field": "ab33-d393-96ce-ccba",
                             "type": "set",
-                            "value": 6
+                            "value": "8"
                           },
                           {
                             "field": "41a0-1301-112a-e2f2",
                             "type": "set",
-                            "value": -2
+                            "value": "-2"
                           },
                           {
                             "field": "3254-9fe6-d824-513e",
                             "type": "set",
-                            "value": 2
+                            "value": "2"
+                          },
+                          {
+                            "field": "893f-9000-ccf7-648e",
+                            "type": "set",
+                            "value": "Cleave 1, Sustained Hits 1"
                           }
                         ]
                       }
@@ -45270,7 +45285,7 @@
                             "childId": "4d7f-9fc0-6ee6-4abc",
                             "field": "selections",
                             "includeChildSelections": true,
-                            "scope": "4610-a6b4-41ea-d2a9",
+                            "scope": "de0b-37e9-b9f5-d3a6",
                             "shared": true,
                             "type": "atLeast",
                             "value": 1
@@ -45278,19 +45293,24 @@
                         ],
                         "modifiers": [
                           {
+                            "field": "2337-daa1-6682-b110",
+                            "type": "set",
+                            "value": "6"
+                          },
+                          {
                             "field": "ab33-d393-96ce-ccba",
                             "type": "set",
-                            "value": 12
+                            "value": "10"
                           },
                           {
                             "field": "41a0-1301-112a-e2f2",
                             "type": "set",
-                            "value": -3
+                            "value": "-3"
                           },
                           {
                             "field": "3254-9fe6-d824-513e",
                             "type": "set",
-                            "value": 4
+                            "value": "3"
                           }
                         ]
                       }
