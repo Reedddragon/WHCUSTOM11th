@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 58,
+    "revision": 59,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -9989,7 +9989,7 @@
             ]
           },
           {
-            "name": "Archeotech Teleport-shunter",
+            "name": "Golden Defence",
             "id": "4bed-b481-d02e-072c",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
@@ -9997,7 +9997,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "(Once per battle, per army)\nIn your Movement phase, if this unit is **unengaged** and has not been **selected to move** this phase, you can use this ability. If you do, place this unit in **strategic reserves** and this unit must make an **ingress move** this phase.",
+                "$text": "Once per battle, at the start of any phase, until the end of that phase:\n- Subtract 1 from Hit and Wound rolls made for attacks that target this model.\n- This model has a 3+ invulnerable save.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -10190,7 +10190,7 @@
             ],
             "selectionEntries": [
               {
-                "name": "Golden Defence",
+                "name": "Archeotech Teleport-shunter",
                 "id": "7e2f-1026-b200-0005",
                 "hidden": false,
                 "import": true,
@@ -10272,7 +10272,7 @@
                 ],
                 "profiles": [
                   {
-                    "name": "Golden Defence",
+                    "name": "Archeotech Teleport-shunter",
                     "id": "7e2f-1026-a200-0004",
                     "hidden": false,
                     "typeId": "9cc3-6d83-4dd3-9b64",
@@ -10280,7 +10280,7 @@
                     "characteristics": [
                       {
                         "name": "Description",
-                        "$text": "Once per battle, at the start of any phase, select one of the following effects to apply to this model until the end of that phase: subtract 1 from Hit and Wound rolls made for attacks that target it; or it has a 3+ invulnerable save.",
+                        "$text": "(Once per battle, per army)\nIn your Movement phase, if this unit is **unengaged** and has not been **selected to move** this phase, you can use this ability. If you do, place this unit in **strategic reserves** and this unit must make an **ingress move** this phase.",
                         "typeId": "9b8f-694b-e5e-b573"
                       }
                     ]
@@ -27984,6 +27984,24 @@
                 "$text": "Once per phase, you can re-roll one Hit roll or one Wound roll for an attack made by this model.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
+            ],
+            "modifiers": [
+              {
+                "field": "hidden",
+                "type": "set",
+                "value": true,
+                "conditions": [
+                  {
+                    "childId": "4d7f-9fc0-6ee6-4abc",
+                    "field": "selections",
+                    "includeChildSelections": true,
+                    "scope": "parent",
+                    "shared": true,
+                    "type": "atLeast",
+                    "value": 1
+                  }
+                ]
+              }
             ]
           },
           {
@@ -43407,6 +43425,20 @@
                   {
                     "name": "Description",
                     "$text": "This model can be attached to the following units: ^^**Allarus Custodians, Aquilon Custodians**^^",
+                    "typeId": "9b8f-694b-e5e-b573"
+                  }
+                ]
+              },
+              {
+                "name": "Golden Defence",
+                "id": "bdae-0e4d-7a39-56c2",
+                "hidden": false,
+                "typeId": "9cc3-6d83-4dd3-9b64",
+                "typeName": "Abilities",
+                "characteristics": [
+                  {
+                    "name": "Description",
+                    "$text": "Once per battle, at the start of any phase, until the end of that phase:\n- Subtract 1 from Hit and Wound rolls made for attacks that target this model.\n- This model has a 3+ invulnerable save.",
                     "typeId": "9b8f-694b-e5e-b573"
                   }
                 ]
