@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 73,
+    "revision": 74,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -11061,17 +11061,6 @@
                     "type": "selectionEntry",
                     "constraints": [
                       {
-                        "id": "1501-c871-9747-7101",
-                        "field": "selections",
-                        "includeChildForces": false,
-                        "includeChildSelections": false,
-                        "percentValue": false,
-                        "scope": "parent",
-                        "shared": true,
-                        "type": "min",
-                        "value": 1
-                      },
-                      {
                         "id": "3381-56f6-0ffe-f90f",
                         "field": "selections",
                         "includeChildForces": false,
@@ -11103,16 +11092,85 @@
                         "shared": true,
                         "type": "max",
                         "value": 1
-                      },
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Adrathic Devastator",
+                    "id": "a99e-382c-f691-0007",
+                    "hidden": false,
+                    "import": true,
+                    "sortIndex": 3,
+                    "targetId": "a99e-382c-f691-0001",
+                    "type": "selectionEntry",
+                    "constraints": [
                       {
-                        "id": "a90a-dfa5-033f-5d5e",
+                        "id": "a99e-382c-f691-0008",
                         "field": "selections",
-                        "includeChildForces": false,
                         "includeChildSelections": false,
-                        "percentValue": false,
                         "scope": "parent",
                         "shared": true,
-                        "type": "min",
+                        "type": "max",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Lastrum Bolt Cannon",
+                    "id": "a99e-382c-f691-0010",
+                    "hidden": false,
+                    "import": true,
+                    "sortIndex": 4,
+                    "targetId": "a99e-382c-f691-000b",
+                    "type": "selectionEntry",
+                    "constraints": [
+                      {
+                        "id": "a99e-382c-f691-0011",
+                        "field": "selections",
+                        "includeChildSelections": false,
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Twin Corvae Las-pulser",
+                    "id": "a99e-382c-f691-0019",
+                    "hidden": false,
+                    "import": true,
+                    "sortIndex": 5,
+                    "targetId": "a99e-382c-f691-0014",
+                    "type": "selectionEntry",
+                    "constraints": [
+                      {
+                        "id": "a99e-382c-f691-001a",
+                        "field": "selections",
+                        "includeChildSelections": false,
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Arachnus Volley Cannon",
+                    "id": "a99e-382c-f691-0023",
+                    "hidden": false,
+                    "import": true,
+                    "sortIndex": 6,
+                    "targetId": "a99e-382c-f691-001d",
+                    "type": "selectionEntry",
+                    "constraints": [
+                      {
+                        "id": "a99e-382c-f691-0024",
+                        "field": "selections",
+                        "includeChildSelections": false,
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
                         "value": 1
                       }
                     ]
@@ -30895,22 +30953,6 @@
                     "scope": "c11a-f70a-2877-ed27",
                     "shared": true,
                     "type": "atLeast",
-                    "value": 3
-                  }
-                ]
-              },
-              {
-                "field": "51b2-306e-1021-d207",
-                "type": "increment",
-                "value": 5,
-                "conditions": [
-                  {
-                    "childId": "4e12-4f65-a7fb-eb4d",
-                    "field": "selections",
-                    "includeChildSelections": true,
-                    "scope": "c11a-f70a-2877-ed27",
-                    "shared": true,
-                    "type": "atLeast",
                     "value": 4
                   }
                 ]
@@ -30944,6 +30986,22 @@
                     "shared": true,
                     "type": "atLeast",
                     "value": 6
+                  }
+                ]
+              },
+              {
+                "field": "51b2-306e-1021-d207",
+                "type": "increment",
+                "value": 5,
+                "conditions": [
+                  {
+                    "childId": "4e12-4f65-a7fb-eb4d",
+                    "field": "selections",
+                    "includeChildSelections": true,
+                    "scope": "c11a-f70a-2877-ed27",
+                    "shared": true,
+                    "type": "atLeast",
+                    "value": 7
                   }
                 ]
               }
@@ -36766,6 +36824,362 @@
                 "typeId": "7f1b-8591-2fcf-d01c"
               }
             ]
+          }
+        ]
+      },
+      {
+        "name": "Adrathic Devastator",
+        "id": "a99e-382c-f691-0001",
+        "collective": true,
+        "hidden": false,
+        "import": true,
+        "sortIndex": 3,
+        "type": "upgrade",
+        "entryLinks": [
+          {
+            "name": "Weapon Modifications",
+            "id": "a99e-382c-f691-0002",
+            "flatten": false,
+            "hidden": false,
+            "import": true,
+            "targetId": "f9da-852a-d7f0-92e9",
+            "type": "selectionEntryGroup"
+          }
+        ],
+        "profiles": [
+          {
+            "name": "Adrathic Devastator",
+            "id": "a99e-382c-f691-0003",
+            "hidden": false,
+            "typeId": "f77d-b953-8fa4-b762",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+              {
+                "name": "Range",
+                "$text": "18\"",
+                "typeId": "9896-9419-16a1-92fc"
+              },
+              {
+                "name": "A",
+                "$text": "3",
+                "typeId": "3bb-c35f-f54-fb08"
+              },
+              {
+                "name": "BS",
+                "$text": "2+",
+                "typeId": "94d-8a98-cf90-183e"
+              },
+              {
+                "name": "S",
+                "$text": "8",
+                "typeId": "2229-f494-25db-c5d3"
+              },
+              {
+                "name": "AP",
+                "$text": "-2",
+                "typeId": "9ead-8a10-520-de15"
+              },
+              {
+                "name": "D",
+                "$text": "3",
+                "typeId": "a354-c1c8-a745-f9e3"
+              },
+              {
+                "name": "Keywords",
+                "$text": "Anti-Infantry 5+, Devastating Wounds",
+                "typeId": "7f1b-8591-2fcf-d01c"
+              }
+            ]
+          }
+        ],
+        "infoLinks": [
+          {
+            "name": "Anti",
+            "id": "a99e-382c-f691-0004",
+            "hidden": false,
+            "targetId": "4111-82e3-9444-e942",
+            "type": "rule"
+          },
+          {
+            "name": "Devastating Wounds",
+            "id": "a99e-382c-f691-0005",
+            "hidden": false,
+            "targetId": "be1e-ac8e-1e2c-3528",
+            "type": "rule"
+          }
+        ],
+        "constraints": [
+          {
+            "id": "a99e-382c-f691-0006",
+            "field": "selections",
+            "includeChildSelections": false,
+            "scope": "parent",
+            "shared": true,
+            "type": "max",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "name": "Lastrum Bolt Cannon",
+        "id": "a99e-382c-f691-000b",
+        "collective": true,
+        "hidden": false,
+        "import": true,
+        "sortIndex": 4,
+        "type": "upgrade",
+        "entryLinks": [
+          {
+            "name": "Weapon Modifications",
+            "id": "a99e-382c-f691-000c",
+            "flatten": false,
+            "hidden": false,
+            "import": true,
+            "targetId": "f9da-852a-d7f0-92e9",
+            "type": "selectionEntryGroup"
+          }
+        ],
+        "infoLinks": [
+          {
+            "name": "Sustained Hits",
+            "id": "a99e-382c-f691-000d",
+            "hidden": false,
+            "targetId": "1897-c22c-9597-12b1",
+            "type": "rule"
+          }
+        ],
+        "profiles": [
+          {
+            "name": "Lastrum Bolt Cannon",
+            "id": "a99e-382c-f691-000e",
+            "hidden": false,
+            "typeId": "f77d-b953-8fa4-b762",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+              {
+                "name": "Range",
+                "$text": "36\"",
+                "typeId": "9896-9419-16a1-92fc"
+              },
+              {
+                "name": "A",
+                "$text": "4",
+                "typeId": "3bb-c35f-f54-fb08"
+              },
+              {
+                "name": "BS",
+                "$text": "2+",
+                "typeId": "94d-8a98-cf90-183e"
+              },
+              {
+                "name": "S",
+                "$text": "9",
+                "typeId": "2229-f494-25db-c5d3"
+              },
+              {
+                "name": "AP",
+                "$text": "-2",
+                "typeId": "9ead-8a10-520-de15"
+              },
+              {
+                "name": "D",
+                "$text": "2",
+                "typeId": "a354-c1c8-a745-f9e3"
+              },
+              {
+                "name": "Keywords",
+                "$text": "Sustained Hits 1",
+                "typeId": "7f1b-8591-2fcf-d01c"
+              }
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "id": "a99e-382c-f691-000f",
+            "field": "selections",
+            "includeChildSelections": false,
+            "scope": "parent",
+            "shared": true,
+            "type": "max",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "name": "Twin Corvae Las-pulser",
+        "id": "a99e-382c-f691-0014",
+        "collective": true,
+        "hidden": false,
+        "import": true,
+        "sortIndex": 5,
+        "type": "upgrade",
+        "entryLinks": [
+          {
+            "name": "Weapon Modifications",
+            "id": "a99e-382c-f691-0015",
+            "flatten": false,
+            "hidden": false,
+            "import": true,
+            "targetId": "f9da-852a-d7f0-92e9",
+            "type": "selectionEntryGroup"
+          }
+        ],
+        "infoLinks": [
+          {
+            "name": "Twin-linked",
+            "id": "a99e-382c-f691-0016",
+            "hidden": false,
+            "targetId": "cf93-ad4d-2f08-a79d",
+            "type": "rule"
+          }
+        ],
+        "profiles": [
+          {
+            "name": "Twin Corvae Las-pulser",
+            "id": "a99e-382c-f691-0017",
+            "hidden": false,
+            "typeId": "f77d-b953-8fa4-b762",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+              {
+                "name": "Range",
+                "$text": "18\"",
+                "typeId": "9896-9419-16a1-92fc"
+              },
+              {
+                "name": "A",
+                "$text": "2",
+                "typeId": "3bb-c35f-f54-fb08"
+              },
+              {
+                "name": "BS",
+                "$text": "2+",
+                "typeId": "94d-8a98-cf90-183e"
+              },
+              {
+                "name": "S",
+                "$text": "12",
+                "typeId": "2229-f494-25db-c5d3"
+              },
+              {
+                "name": "AP",
+                "$text": "-4",
+                "typeId": "9ead-8a10-520-de15"
+              },
+              {
+                "name": "D",
+                "$text": "4",
+                "typeId": "a354-c1c8-a745-f9e3"
+              },
+              {
+                "name": "Keywords",
+                "$text": "Twin-linked",
+                "typeId": "7f1b-8591-2fcf-d01c"
+              }
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "id": "a99e-382c-f691-0018",
+            "field": "selections",
+            "includeChildSelections": false,
+            "scope": "parent",
+            "shared": true,
+            "type": "max",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "name": "Arachnus Volley Cannon",
+        "id": "a99e-382c-f691-001d",
+        "hidden": false,
+        "import": true,
+        "sortIndex": 6,
+        "type": "upgrade",
+        "infoLinks": [
+          {
+            "name": "Devastating Wounds",
+            "id": "a99e-382c-f691-001e",
+            "hidden": false,
+            "targetId": "be1e-ac8e-1e2c-3528",
+            "type": "rule"
+          },
+          {
+            "name": "Sustained Hits",
+            "id": "a99e-382c-f691-001f",
+            "hidden": false,
+            "targetId": "1897-c22c-9597-12b1",
+            "type": "rule"
+          }
+        ],
+        "profiles": [
+          {
+            "name": "Arachnus Volley Cannon",
+            "id": "a99e-382c-f691-0020",
+            "hidden": false,
+            "typeId": "f77d-b953-8fa4-b762",
+            "typeName": "Ranged Weapons",
+            "characteristics": [
+              {
+                "name": "Range",
+                "$text": "24\"",
+                "typeId": "9896-9419-16a1-92fc"
+              },
+              {
+                "name": "A",
+                "$text": "8",
+                "typeId": "3bb-c35f-f54-fb08"
+              },
+              {
+                "name": "BS",
+                "$text": "2+",
+                "typeId": "94d-8a98-cf90-183e"
+              },
+              {
+                "name": "S",
+                "$text": "5",
+                "typeId": "2229-f494-25db-c5d3"
+              },
+              {
+                "name": "AP",
+                "$text": "-1",
+                "typeId": "9ead-8a10-520-de15"
+              },
+              {
+                "name": "D",
+                "$text": "1",
+                "typeId": "a354-c1c8-a745-f9e3"
+              },
+              {
+                "name": "Keywords",
+                "$text": "Devastating Wounds, Sustained Hits 1",
+                "typeId": "7f1b-8591-2fcf-d01c"
+              }
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "id": "a99e-382c-f691-0021",
+            "field": "selections",
+            "includeChildSelections": false,
+            "scope": "parent",
+            "shared": true,
+            "type": "max",
+            "value": 1
+          }
+        ],
+        "entryLinks": [
+          {
+            "name": "Weapon Modifications",
+            "id": "a99e-382c-f691-0022",
+            "hidden": false,
+            "import": true,
+            "targetId": "f9da-852a-d7f0-92e9",
+            "type": "selectionEntryGroup"
           }
         ]
       }
@@ -47701,7 +48115,7 @@
                     "scope": "parent",
                     "shared": true,
                     "type": "max",
-                    "value": 1
+                    "value": 2
                   }
                 ],
                 "selectionEntries": [
@@ -47928,7 +48342,7 @@
                   {
                     "field": "00fe-f0e6-62d8-73a3",
                     "type": "set",
-                    "value": 1,
+                    "value": 2,
                     "conditions": [
                       {
                         "childId": "14a0-40c9-2748-ae6e",
@@ -47937,6 +48351,88 @@
                         "scope": "ancestor",
                         "shared": true,
                         "type": "instanceOf",
+                        "value": 1
+                      }
+                    ]
+                  }
+                ],
+                "entryLinks": [
+                  {
+                    "name": "Adrathic Devastator",
+                    "id": "a99e-382c-f691-0009",
+                    "hidden": false,
+                    "import": true,
+                    "sortIndex": 3,
+                    "targetId": "a99e-382c-f691-0001",
+                    "type": "selectionEntry",
+                    "constraints": [
+                      {
+                        "id": "a99e-382c-f691-000a",
+                        "field": "selections",
+                        "includeChildSelections": false,
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Lastrum Bolt Cannon",
+                    "id": "a99e-382c-f691-0012",
+                    "hidden": false,
+                    "import": true,
+                    "sortIndex": 4,
+                    "targetId": "a99e-382c-f691-000b",
+                    "type": "selectionEntry",
+                    "constraints": [
+                      {
+                        "id": "a99e-382c-f691-0013",
+                        "field": "selections",
+                        "includeChildSelections": false,
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Twin Corvae Las-pulser",
+                    "id": "a99e-382c-f691-001b",
+                    "hidden": false,
+                    "import": true,
+                    "sortIndex": 5,
+                    "targetId": "a99e-382c-f691-0014",
+                    "type": "selectionEntry",
+                    "constraints": [
+                      {
+                        "id": "a99e-382c-f691-001c",
+                        "field": "selections",
+                        "includeChildSelections": false,
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Arachnus Volley Cannon",
+                    "id": "a99e-382c-f691-0025",
+                    "hidden": false,
+                    "import": true,
+                    "sortIndex": 6,
+                    "targetId": "a99e-382c-f691-001d",
+                    "type": "selectionEntry",
+                    "constraints": [
+                      {
+                        "id": "a99e-382c-f691-0026",
+                        "field": "selections",
+                        "includeChildSelections": false,
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
                         "value": 1
                       }
                     ]
