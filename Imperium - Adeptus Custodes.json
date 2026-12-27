@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 76,
+    "revision": 77,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -32440,7 +32440,7 @@
             "characteristics": [
               {
                 "name": "Range",
-                "$text": "18\"",
+                "$text": "24\"",
                 "typeId": "9896-9419-16a1-92fc"
               },
               {
@@ -48190,7 +48190,7 @@
                         "characteristics": [
                           {
                             "name": "Range",
-                            "$text": "18\"",
+                            "$text": "24\"",
                             "typeId": "9896-9419-16a1-92fc"
                           },
                           {
