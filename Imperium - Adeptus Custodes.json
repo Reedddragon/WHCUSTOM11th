@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 71,
+    "revision": 72,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -18644,7 +18644,7 @@
                           },
                           {
                             "name": "A",
-                            "$text": "3",
+                            "$text": "4",
                             "typeId": "3bb-c35f-f54-fb08"
                           },
                           {
@@ -18719,7 +18719,7 @@
                           },
                           {
                             "name": "A",
-                            "$text": "1",
+                            "$text": "2",
                             "typeId": "3bb-c35f-f54-fb08"
                           },
                           {
@@ -18739,7 +18739,7 @@
                           },
                           {
                             "name": "D",
-                            "$text": "D3+3",
+                            "$text": "D3+1",
                             "typeId": "a354-c1c8-a745-f9e3"
                           },
                           {
