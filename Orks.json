@@ -8,7 +8,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 9,
+    "revision": 10,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -17509,7 +17509,7 @@
             ]
           },
           {
-            "name": "Makari, Hoist Dat Banner! (Once per battle, per army)",
+            "name": "MAKARIII!!!",
             "id": "1f74-9a0a-cff7-fc6e",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
@@ -17517,7 +17517,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "In your Movement phase, you can select a number of friendly **ORKS** units equal to or less than the current battle round number. Those units are **riled up** until the start of your next turn.\n*Place one Makari token next to the unit, removing it after this ability is used.*",
+                "$text": "At the start of the first battle round, add one Makari model to this model’s unit, acting as a bodyguard model with 1 Wound, a 6+ Save and a 2+ invulnerable save.\nAt the start of your Command phase, you can choose for Ghazghkull to eat Makari (remove Makari from this unit). If you do, you can call a second **Waaagh!** for your entire army. If Makari is destroyed, you can instead call this second **Waaagh!** at the start of your next Command phase.\nThis second Waaagh! can only be called once per battle. All friendly **ORKS** units with the **Waaagh!** ability are **riled up** until the start of your next turn.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
