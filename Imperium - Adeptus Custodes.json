@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 75,
+    "revision": 76,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -32455,7 +32455,7 @@
               },
               {
                 "name": "S",
-                "$text": "5",
+                "$text": "6",
                 "typeId": "2229-f494-25db-c5d3"
               },
               {
@@ -48205,7 +48205,7 @@
                           },
                           {
                             "name": "S",
-                            "$text": "5",
+                            "$text": "6",
                             "typeId": "2229-f494-25db-c5d3"
                           },
                           {
