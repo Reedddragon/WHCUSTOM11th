@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 77,
+    "revision": 78,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -11052,6 +11052,26 @@
                 ],
                 "entryLinks": [
                   {
+                    "name": "Arachnus Volley Cannon",
+                    "id": "a99e-382c-f691-0023",
+                    "hidden": false,
+                    "import": true,
+                    "sortIndex": 1,
+                    "targetId": "a99e-382c-f691-001d",
+                    "type": "selectionEntry",
+                    "constraints": [
+                      {
+                        "id": "a99e-382c-f691-0024",
+                        "field": "selections",
+                        "includeChildSelections": false,
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
                     "name": "Hurricane bolter",
                     "id": "96ff-afb4-9741-3b46",
                     "collective": false,
@@ -11078,7 +11098,7 @@
                     "id": "5600-a8b6-0ff5-a4d3",
                     "collective": false,
                     "hidden": false,
-                    "sortIndex": 1,
+                    "sortIndex": 3,
                     "targetId": "1576-174e-e5d6-82ea",
                     "type": "selectionEntry",
                     "constraints": [
@@ -11100,7 +11120,7 @@
                     "id": "a99e-382c-f691-0007",
                     "hidden": false,
                     "import": true,
-                    "sortIndex": 3,
+                    "sortIndex": 4,
                     "targetId": "a99e-382c-f691-0001",
                     "type": "selectionEntry",
                     "constraints": [
@@ -11120,7 +11140,7 @@
                     "id": "a99e-382c-f691-0010",
                     "hidden": false,
                     "import": true,
-                    "sortIndex": 4,
+                    "sortIndex": 5,
                     "targetId": "a99e-382c-f691-000b",
                     "type": "selectionEntry",
                     "constraints": [
@@ -11140,32 +11160,12 @@
                     "id": "a99e-382c-f691-0019",
                     "hidden": false,
                     "import": true,
-                    "sortIndex": 5,
+                    "sortIndex": 6,
                     "targetId": "a99e-382c-f691-0014",
                     "type": "selectionEntry",
                     "constraints": [
                       {
                         "id": "a99e-382c-f691-001a",
-                        "field": "selections",
-                        "includeChildSelections": false,
-                        "scope": "parent",
-                        "shared": true,
-                        "type": "max",
-                        "value": 1
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Arachnus Volley Cannon",
-                    "id": "a99e-382c-f691-0023",
-                    "hidden": false,
-                    "import": true,
-                    "sortIndex": 6,
-                    "targetId": "a99e-382c-f691-001d",
-                    "type": "selectionEntry",
-                    "constraints": [
-                      {
-                        "id": "a99e-382c-f691-0024",
                         "field": "selections",
                         "includeChildSelections": false,
                         "scope": "parent",
@@ -15566,7 +15566,7 @@
                         "id": "d5b1-b243-92cb-e4fe",
                         "hidden": false,
                         "import": true,
-                        "sortIndex": 1,
+                        "sortIndex": 3,
                         "targetId": "1576-174e-e5d6-82ea",
                         "type": "selectionEntry"
                       }
@@ -15577,7 +15577,7 @@
                         "id": "eefa-d605-b03f-6d67",
                         "hidden": false,
                         "import": true,
-                        "sortIndex": 2,
+                        "sortIndex": 1,
                         "type": "upgrade",
                         "infoLinks": [
                           {
@@ -18583,7 +18583,7 @@
                     "collective": true,
                     "hidden": false,
                     "import": true,
-                    "sortIndex": 3,
+                    "sortIndex": 4,
                     "type": "upgrade",
                     "entryLinks": [
                       {
@@ -18665,7 +18665,7 @@
                     "collective": true,
                     "hidden": false,
                     "import": true,
-                    "sortIndex": 1,
+                    "sortIndex": 5,
                     "type": "upgrade",
                     "entryLinks": [
                       {
@@ -18740,7 +18740,7 @@
                     "collective": true,
                     "hidden": false,
                     "import": true,
-                    "sortIndex": 4,
+                    "sortIndex": 6,
                     "type": "upgrade",
                     "entryLinks": [
                       {
@@ -32389,7 +32389,8 @@
             "targetId": "6c1f-1cf7-ff25-c99e",
             "type": "rule"
           }
-        ]
+        ],
+        "sortIndex": 3
       },
       {
         "name": "Hurricane bolter",
@@ -32501,7 +32502,8 @@
               }
             ]
           }
-        ]
+        ],
+        "sortIndex": 2
       },
       {
         "name": "Sentinel Guard Sodality",
@@ -36833,7 +36835,7 @@
         "collective": true,
         "hidden": false,
         "import": true,
-        "sortIndex": 3,
+        "sortIndex": 4,
         "type": "upgrade",
         "entryLinks": [
           {
@@ -36926,7 +36928,7 @@
         "collective": true,
         "hidden": false,
         "import": true,
-        "sortIndex": 4,
+        "sortIndex": 5,
         "type": "upgrade",
         "entryLinks": [
           {
@@ -37012,7 +37014,7 @@
         "collective": true,
         "hidden": false,
         "import": true,
-        "sortIndex": 5,
+        "sortIndex": 6,
         "type": "upgrade",
         "entryLinks": [
           {
@@ -37097,7 +37099,7 @@
         "id": "a99e-382c-f691-001d",
         "hidden": false,
         "import": true,
-        "sortIndex": 6,
+        "sortIndex": 1,
         "type": "upgrade",
         "infoLinks": [
           {
@@ -48225,7 +48227,8 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "sortIndex": 2
                   },
                   {
                     "name": "Salvo launcher",
@@ -48335,7 +48338,8 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "sortIndex": 3
                   }
                 ],
                 "modifiers": [
@@ -48358,11 +48362,31 @@
                 ],
                 "entryLinks": [
                   {
+                    "name": "Arachnus Volley Cannon",
+                    "id": "a99e-382c-f691-0025",
+                    "hidden": false,
+                    "import": true,
+                    "sortIndex": 1,
+                    "targetId": "a99e-382c-f691-001d",
+                    "type": "selectionEntry",
+                    "constraints": [
+                      {
+                        "id": "a99e-382c-f691-0026",
+                        "field": "selections",
+                        "includeChildSelections": false,
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
                     "name": "Adrathic Devastator",
                     "id": "a99e-382c-f691-0009",
                     "hidden": false,
                     "import": true,
-                    "sortIndex": 3,
+                    "sortIndex": 4,
                     "targetId": "a99e-382c-f691-0001",
                     "type": "selectionEntry",
                     "constraints": [
@@ -48382,7 +48406,7 @@
                     "id": "a99e-382c-f691-0012",
                     "hidden": false,
                     "import": true,
-                    "sortIndex": 4,
+                    "sortIndex": 5,
                     "targetId": "a99e-382c-f691-000b",
                     "type": "selectionEntry",
                     "constraints": [
@@ -48402,32 +48426,12 @@
                     "id": "a99e-382c-f691-001b",
                     "hidden": false,
                     "import": true,
-                    "sortIndex": 5,
+                    "sortIndex": 6,
                     "targetId": "a99e-382c-f691-0014",
                     "type": "selectionEntry",
                     "constraints": [
                       {
                         "id": "a99e-382c-f691-001c",
-                        "field": "selections",
-                        "includeChildSelections": false,
-                        "scope": "parent",
-                        "shared": true,
-                        "type": "max",
-                        "value": 1
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Arachnus Volley Cannon",
-                    "id": "a99e-382c-f691-0025",
-                    "hidden": false,
-                    "import": true,
-                    "sortIndex": 6,
-                    "targetId": "a99e-382c-f691-001d",
-                    "type": "selectionEntry",
-                    "constraints": [
-                      {
-                        "id": "a99e-382c-f691-0026",
                         "field": "selections",
                         "includeChildSelections": false,
                         "scope": "parent",
