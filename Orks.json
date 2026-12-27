@@ -8,7 +8,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 10,
+    "revision": 11,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -17313,7 +17313,7 @@
         "id": "4ea0-6b70-c17c-bc00",
         "hidden": false,
         "import": true,
-        "type": "model",
+        "type": "unit",
         "categoryLinks": [
           {
             "name": "Infantry",
@@ -17517,7 +17517,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "At the start of the first battle round, add one Makari model to this model’s unit, acting as a bodyguard model with 1 Wound, a 6+ Save and a 2+ invulnerable save.\nAt the start of your Command phase, you can choose for Ghazghkull to eat Makari (remove Makari from this unit). If you do, you can call a second **Waaagh!** for your entire army. If Makari is destroyed, you can instead call this second **Waaagh!** at the start of your next Command phase.\nThis second Waaagh! can only be called once per battle. All friendly **ORKS** units with the **Waaagh!** ability are **riled up** until the start of your next turn.",
+                "$text": "At the start of the first battle round, add the Makari model listed on this datasheet to Ghazghkull’s unit, acting as a bodyguard model with 1 Wound, a 6+ Save and a 2+ invulnerable save.\nAt the start of your Command phase, you can choose for Ghazghkull to eat Makari (remove Makari from this unit). If you do, you can call a second **Waaagh!** for your entire army. If Makari is destroyed, you can instead call this second **Waaagh!** at the start of your next Command phase.\nThis second Waaagh! can only be called once per battle. All friendly **ORKS** units with the **Waaagh!** ability are **riled up** until the start of your next turn.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -17537,55 +17537,6 @@
             ]
           },
           {
-            "name": "Ghazghkull Thraka",
-            "id": "8f58-f1c7-8132-c72d",
-            "hidden": false,
-            "typeId": "c547-1836-d8a-ff4f",
-            "typeName": "Unit",
-            "characteristics": [
-              {
-                "name": "M",
-                "$text": "8\"",
-                "typeId": "e703-ecb6-5ce7-aec1"
-              },
-              {
-                "name": "T",
-                "$text": "10",
-                "typeId": "d29d-cf75-fc2d-34a4"
-              },
-              {
-                "name": "Sv",
-                "$text": "2+",
-                "typeId": "450-a17e-9d5e-29da"
-              },
-              {
-                "name": "W",
-                "$text": "16",
-                "typeId": "750a-a2ec-90d3-21fe"
-              },
-              {
-                "name": "LD",
-                "$text": "6+",
-                "typeId": "58d2-b879-49c7-43bc"
-              },
-              {
-                "name": "OC",
-                "$text": "4",
-                "typeId": "bef7-942a-1a23-59f8"
-              },
-              {
-                "name": "InSv",
-                "$text": "4+",
-                "typeId": "55a7-5b54-c60d-11dc"
-              },
-              {
-                "name": "Base",
-                "$text": "80mm",
-                "typeId": "nr-base-size"
-              }
-            ]
-          },
-          {
             "name": "Prophet of Da Great Waaagh! (Aura)",
             "id": "4c60-9f79-8895-7b27",
             "hidden": false,
@@ -17600,266 +17551,450 @@
             ]
           }
         ],
-        "selectionEntries": [
-          {
-            "name": "Adamantine 'Eadbutt",
-            "id": "7f5-23ea-19ab-176",
-            "hidden": false,
-            "import": true,
-            "type": "upgrade",
-            "constraints": [
-              {
-                "id": "12f7-6e7e-bb83-8518",
-                "field": "selections",
-                "scope": "parent",
-                "shared": true,
-                "type": "min",
-                "value": 1
-              },
-              {
-                "id": "68b3-d00e-e944-4c28",
-                "field": "selections",
-                "scope": "parent",
-                "shared": true,
-                "type": "max",
-                "value": 1
-              }
-            ],
-            "profiles": [
-              {
-                "name": "Adamantine 'Eadbutt",
-                "id": "e688-c82d-9852-48ab",
-                "hidden": false,
-                "typeId": "8a40-4aaa-c780-9046",
-                "typeName": "Melee Weapons",
-                "characteristics": [
-                  {
-                    "name": "Range",
-                    "$text": "Melee",
-                    "typeId": "914c-b413-91e3-a132"
-                  },
-                  {
-                    "name": "A",
-                    "$text": "1",
-                    "typeId": "2337-daa1-6682-b110"
-                  },
-                  {
-                    "name": "WS",
-                    "$text": "2+",
-                    "typeId": "95d1-95f-45b4-11d6"
-                  },
-                  {
-                    "name": "S",
-                    "$text": "14",
-                    "typeId": "ab33-d393-96ce-ccba"
-                  },
-                  {
-                    "name": "AP",
-                    "$text": "-2",
-                    "typeId": "41a0-1301-112a-e2f2"
-                  },
-                  {
-                    "name": "D",
-                    "$text": "D3+3",
-                    "typeId": "3254-9fe6-d824-513e"
-                  },
-                  {
-                    "name": "Keywords",
-                    "$text": "DEVASTATING WOUNDS, EXTRA ATTACKS, PRECISION",
-                    "typeId": "893f-9000-ccf7-648e"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "name": "Mork’s Roar",
-            "id": "4325-5811-1915-3c15",
-            "hidden": false,
-            "import": true,
-            "type": "upgrade",
-            "constraints": [
-              {
-                "id": "2da6-a7d0-77c0-6295",
-                "field": "selections",
-                "scope": "parent",
-                "shared": true,
-                "type": "min",
-                "value": 1
-              },
-              {
-                "id": "270a-eff7-d374-cc0f",
-                "field": "selections",
-                "scope": "parent",
-                "shared": true,
-                "type": "max",
-                "value": 1
-              }
-            ],
-            "profiles": [
-              {
-                "name": "➤ Mork’s Roar - Point Blank",
-                "id": "2b34-6be2-6c96-75de",
-                "hidden": false,
-                "typeId": "f77d-b953-8fa4-b762",
-                "typeName": "Ranged Weapons",
-                "characteristics": [
-                  {
-                    "name": "Range",
-                    "$text": "9\"",
-                    "typeId": "9896-9419-16a1-92fc"
-                  },
-                  {
-                    "name": "A",
-                    "$text": "2D6+2",
-                    "typeId": "3bb-c35f-f54-fb08"
-                  },
-                  {
-                    "name": "BS",
-                    "$text": "-",
-                    "typeId": "94d-8a98-cf90-183e"
-                  },
-                  {
-                    "name": "S",
-                    "$text": "6",
-                    "typeId": "2229-f494-25db-c5d3"
-                  },
-                  {
-                    "name": "AP",
-                    "$text": "-1",
-                    "typeId": "9ead-8a10-520-de15"
-                  },
-                  {
-                    "name": "D",
-                    "$text": "1",
-                    "typeId": "a354-c1c8-a745-f9e3"
-                  },
-                  {
-                    "name": "Keywords",
-                    "$text": "CLOSE-QUARTERS, TORRENT",
-                    "typeId": "7f1b-8591-2fcf-d01c"
-                  }
-                ]
-              },
-              {
-                "name": "➤ Mork’s Roar - Aimed",
-                "id": "7a71-1148-5a31-47bd",
-                "hidden": false,
-                "typeId": "f77d-b953-8fa4-b762",
-                "typeName": "Ranged Weapons",
-                "characteristics": [
-                  {
-                    "name": "Range",
-                    "$text": "36\"",
-                    "typeId": "9896-9419-16a1-92fc"
-                  },
-                  {
-                    "name": "A",
-                    "$text": "12",
-                    "typeId": "3bb-c35f-f54-fb08"
-                  },
-                  {
-                    "name": "BS",
-                    "$text": "5+",
-                    "typeId": "94d-8a98-cf90-183e"
-                  },
-                  {
-                    "name": "S",
-                    "$text": "6",
-                    "typeId": "2229-f494-25db-c5d3"
-                  },
-                  {
-                    "name": "AP",
-                    "$text": "-1",
-                    "typeId": "9ead-8a10-520-de15"
-                  },
-                  {
-                    "name": "D",
-                    "$text": "1",
-                    "typeId": "a354-c1c8-a745-f9e3"
-                  },
-                  {
-                    "name": "Keywords",
-                    "$text": "LETHAL HITS: non-MONSTER/VEHICLE, RAPID FIRE 4",
-                    "typeId": "7f1b-8591-2fcf-d01c"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "name": "Gork’s Klaw",
-            "id": "07b7-836e-524b-7227",
-            "hidden": false,
-            "import": true,
-            "type": "upgrade",
-            "constraints": [
-              {
-                "id": "5424-6980-7189-18f2",
-                "field": "selections",
-                "scope": "parent",
-                "shared": true,
-                "type": "min",
-                "value": 1
-              },
-              {
-                "id": "98df-095d-4f00-c0a1",
-                "field": "selections",
-                "scope": "parent",
-                "shared": true,
-                "type": "max",
-                "value": 1
-              }
-            ],
-            "profiles": [
-              {
-                "name": "Gork’s Klaw",
-                "id": "dc83-e912-2eea-2756",
-                "hidden": false,
-                "typeId": "8a40-4aaa-c780-9046",
-                "typeName": "Melee Weapons",
-                "characteristics": [
-                  {
-                    "name": "Range",
-                    "$text": "Melee",
-                    "typeId": "914c-b413-91e3-a132"
-                  },
-                  {
-                    "name": "A",
-                    "$text": "7",
-                    "typeId": "2337-daa1-6682-b110"
-                  },
-                  {
-                    "name": "WS",
-                    "$text": "2+",
-                    "typeId": "95d1-95f-45b4-11d6"
-                  },
-                  {
-                    "name": "S",
-                    "$text": "14",
-                    "typeId": "ab33-d393-96ce-ccba"
-                  },
-                  {
-                    "name": "AP",
-                    "$text": "-3",
-                    "typeId": "41a0-1301-112a-e2f2"
-                  },
-                  {
-                    "name": "D",
-                    "$text": "4",
-                    "typeId": "3254-9fe6-d824-513e"
-                  },
-                  {
-                    "name": "Keywords",
-                    "$text": "CLEAVE 2, DEVASTATING WOUNDS",
-                    "typeId": "893f-9000-ccf7-648e"
-                  }
-                ]
-              }
-            ]
-          }
-        ],
         "selectionEntryGroups": [
+          {
+            "name": "Unit Composition",
+            "id": "a99e-382c-f689-0008",
+            "hidden": false,
+            "sortIndex": 1,
+            "constraints": [
+              {
+                "id": "a99e-382c-f689-0009",
+                "field": "selections",
+                "includeChildSelections": false,
+                "scope": "parent",
+                "shared": true,
+                "type": "min",
+                "value": 2
+              },
+              {
+                "id": "a99e-382c-f689-000a",
+                "field": "selections",
+                "includeChildSelections": false,
+                "scope": "parent",
+                "shared": true,
+                "type": "max",
+                "value": 2
+              }
+            ],
+            "selectionEntries": [
+              {
+                "name": "Ghazghkull Thraka",
+                "id": "a99e-382c-f689-0001",
+                "hidden": false,
+                "import": true,
+                "type": "model",
+                "constraints": [
+                  {
+                    "id": "a99e-382c-f689-0002",
+                    "field": "selections",
+                    "includeChildSelections": false,
+                    "scope": "parent",
+                    "shared": true,
+                    "type": "min",
+                    "value": 1
+                  },
+                  {
+                    "id": "a99e-382c-f689-0003",
+                    "field": "selections",
+                    "includeChildSelections": false,
+                    "scope": "parent",
+                    "shared": true,
+                    "type": "max",
+                    "value": 1
+                  }
+                ],
+                "profiles": [
+                  {
+                    "name": "Ghazghkull Thraka",
+                    "id": "8f58-f1c7-8132-c72d",
+                    "hidden": false,
+                    "typeId": "c547-1836-d8a-ff4f",
+                    "typeName": "Unit",
+                    "characteristics": [
+                      {
+                        "name": "M",
+                        "$text": "8\"",
+                        "typeId": "e703-ecb6-5ce7-aec1"
+                      },
+                      {
+                        "name": "T",
+                        "$text": "10",
+                        "typeId": "d29d-cf75-fc2d-34a4"
+                      },
+                      {
+                        "name": "Sv",
+                        "$text": "2+",
+                        "typeId": "450-a17e-9d5e-29da"
+                      },
+                      {
+                        "name": "W",
+                        "$text": "16",
+                        "typeId": "750a-a2ec-90d3-21fe"
+                      },
+                      {
+                        "name": "LD",
+                        "$text": "6+",
+                        "typeId": "58d2-b879-49c7-43bc"
+                      },
+                      {
+                        "name": "OC",
+                        "$text": "4",
+                        "typeId": "bef7-942a-1a23-59f8"
+                      },
+                      {
+                        "name": "InSv",
+                        "$text": "4+",
+                        "typeId": "55a7-5b54-c60d-11dc"
+                      },
+                      {
+                        "name": "Base",
+                        "$text": "80mm",
+                        "typeId": "nr-base-size"
+                      }
+                    ]
+                  }
+                ],
+                "selectionEntries": [
+                  {
+                    "name": "Adamantine 'Eadbutt",
+                    "id": "7f5-23ea-19ab-176",
+                    "hidden": false,
+                    "import": true,
+                    "type": "upgrade",
+                    "constraints": [
+                      {
+                        "id": "12f7-6e7e-bb83-8518",
+                        "field": "selections",
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "min",
+                        "value": 1
+                      },
+                      {
+                        "id": "68b3-d00e-e944-4c28",
+                        "field": "selections",
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
+                        "value": 1
+                      }
+                    ],
+                    "profiles": [
+                      {
+                        "name": "Adamantine 'Eadbutt",
+                        "id": "e688-c82d-9852-48ab",
+                        "hidden": false,
+                        "typeId": "8a40-4aaa-c780-9046",
+                        "typeName": "Melee Weapons",
+                        "characteristics": [
+                          {
+                            "name": "Range",
+                            "$text": "Melee",
+                            "typeId": "914c-b413-91e3-a132"
+                          },
+                          {
+                            "name": "A",
+                            "$text": "1",
+                            "typeId": "2337-daa1-6682-b110"
+                          },
+                          {
+                            "name": "WS",
+                            "$text": "2+",
+                            "typeId": "95d1-95f-45b4-11d6"
+                          },
+                          {
+                            "name": "S",
+                            "$text": "14",
+                            "typeId": "ab33-d393-96ce-ccba"
+                          },
+                          {
+                            "name": "AP",
+                            "$text": "-2",
+                            "typeId": "41a0-1301-112a-e2f2"
+                          },
+                          {
+                            "name": "D",
+                            "$text": "D3+3",
+                            "typeId": "3254-9fe6-d824-513e"
+                          },
+                          {
+                            "name": "Keywords",
+                            "$text": "DEVASTATING WOUNDS, EXTRA ATTACKS, PRECISION",
+                            "typeId": "893f-9000-ccf7-648e"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Mork’s Roar",
+                    "id": "4325-5811-1915-3c15",
+                    "hidden": false,
+                    "import": true,
+                    "type": "upgrade",
+                    "constraints": [
+                      {
+                        "id": "2da6-a7d0-77c0-6295",
+                        "field": "selections",
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "min",
+                        "value": 1
+                      },
+                      {
+                        "id": "270a-eff7-d374-cc0f",
+                        "field": "selections",
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
+                        "value": 1
+                      }
+                    ],
+                    "profiles": [
+                      {
+                        "name": "➤ Mork’s Roar - Point Blank",
+                        "id": "2b34-6be2-6c96-75de",
+                        "hidden": false,
+                        "typeId": "f77d-b953-8fa4-b762",
+                        "typeName": "Ranged Weapons",
+                        "characteristics": [
+                          {
+                            "name": "Range",
+                            "$text": "9\"",
+                            "typeId": "9896-9419-16a1-92fc"
+                          },
+                          {
+                            "name": "A",
+                            "$text": "2D6+2",
+                            "typeId": "3bb-c35f-f54-fb08"
+                          },
+                          {
+                            "name": "BS",
+                            "$text": "-",
+                            "typeId": "94d-8a98-cf90-183e"
+                          },
+                          {
+                            "name": "S",
+                            "$text": "6",
+                            "typeId": "2229-f494-25db-c5d3"
+                          },
+                          {
+                            "name": "AP",
+                            "$text": "-1",
+                            "typeId": "9ead-8a10-520-de15"
+                          },
+                          {
+                            "name": "D",
+                            "$text": "1",
+                            "typeId": "a354-c1c8-a745-f9e3"
+                          },
+                          {
+                            "name": "Keywords",
+                            "$text": "CLOSE-QUARTERS, TORRENT",
+                            "typeId": "7f1b-8591-2fcf-d01c"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "➤ Mork’s Roar - Aimed",
+                        "id": "7a71-1148-5a31-47bd",
+                        "hidden": false,
+                        "typeId": "f77d-b953-8fa4-b762",
+                        "typeName": "Ranged Weapons",
+                        "characteristics": [
+                          {
+                            "name": "Range",
+                            "$text": "36\"",
+                            "typeId": "9896-9419-16a1-92fc"
+                          },
+                          {
+                            "name": "A",
+                            "$text": "12",
+                            "typeId": "3bb-c35f-f54-fb08"
+                          },
+                          {
+                            "name": "BS",
+                            "$text": "5+",
+                            "typeId": "94d-8a98-cf90-183e"
+                          },
+                          {
+                            "name": "S",
+                            "$text": "6",
+                            "typeId": "2229-f494-25db-c5d3"
+                          },
+                          {
+                            "name": "AP",
+                            "$text": "-1",
+                            "typeId": "9ead-8a10-520-de15"
+                          },
+                          {
+                            "name": "D",
+                            "$text": "1",
+                            "typeId": "a354-c1c8-a745-f9e3"
+                          },
+                          {
+                            "name": "Keywords",
+                            "$text": "LETHAL HITS: non-MONSTER/VEHICLE, RAPID FIRE 4",
+                            "typeId": "7f1b-8591-2fcf-d01c"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Gork’s Klaw",
+                    "id": "07b7-836e-524b-7227",
+                    "hidden": false,
+                    "import": true,
+                    "type": "upgrade",
+                    "constraints": [
+                      {
+                        "id": "5424-6980-7189-18f2",
+                        "field": "selections",
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "min",
+                        "value": 1
+                      },
+                      {
+                        "id": "98df-095d-4f00-c0a1",
+                        "field": "selections",
+                        "scope": "parent",
+                        "shared": true,
+                        "type": "max",
+                        "value": 1
+                      }
+                    ],
+                    "profiles": [
+                      {
+                        "name": "Gork’s Klaw",
+                        "id": "dc83-e912-2eea-2756",
+                        "hidden": false,
+                        "typeId": "8a40-4aaa-c780-9046",
+                        "typeName": "Melee Weapons",
+                        "characteristics": [
+                          {
+                            "name": "Range",
+                            "$text": "Melee",
+                            "typeId": "914c-b413-91e3-a132"
+                          },
+                          {
+                            "name": "A",
+                            "$text": "7",
+                            "typeId": "2337-daa1-6682-b110"
+                          },
+                          {
+                            "name": "WS",
+                            "$text": "2+",
+                            "typeId": "95d1-95f-45b4-11d6"
+                          },
+                          {
+                            "name": "S",
+                            "$text": "14",
+                            "typeId": "ab33-d393-96ce-ccba"
+                          },
+                          {
+                            "name": "AP",
+                            "$text": "-3",
+                            "typeId": "41a0-1301-112a-e2f2"
+                          },
+                          {
+                            "name": "D",
+                            "$text": "4",
+                            "typeId": "3254-9fe6-d824-513e"
+                          },
+                          {
+                            "name": "Keywords",
+                            "$text": "CLEAVE 2, DEVASTATING WOUNDS",
+                            "typeId": "893f-9000-ccf7-648e"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Makari",
+                "id": "a99e-382c-f689-0005",
+                "hidden": false,
+                "import": true,
+                "type": "model",
+                "constraints": [
+                  {
+                    "id": "a99e-382c-f689-0006",
+                    "field": "selections",
+                    "includeChildSelections": false,
+                    "scope": "parent",
+                    "shared": true,
+                    "type": "min",
+                    "value": 1
+                  },
+                  {
+                    "id": "a99e-382c-f689-0007",
+                    "field": "selections",
+                    "includeChildSelections": false,
+                    "scope": "parent",
+                    "shared": true,
+                    "type": "max",
+                    "value": 1
+                  }
+                ],
+                "profiles": [
+                  {
+                    "name": "Makari",
+                    "id": "a99e-382c-f689-0004",
+                    "hidden": false,
+                    "typeId": "c547-1836-d8a-ff4f",
+                    "typeName": "Unit",
+                    "characteristics": [
+                      {
+                        "name": "M",
+                        "$text": "8\"",
+                        "typeId": "e703-ecb6-5ce7-aec1"
+                      },
+                      {
+                        "name": "T",
+                        "$text": "10",
+                        "typeId": "d29d-cf75-fc2d-34a4"
+                      },
+                      {
+                        "name": "Sv",
+                        "$text": "6+",
+                        "typeId": "450-a17e-9d5e-29da"
+                      },
+                      {
+                        "name": "W",
+                        "$text": "1",
+                        "typeId": "750a-a2ec-90d3-21fe"
+                      },
+                      {
+                        "name": "LD",
+                        "$text": "8+",
+                        "typeId": "58d2-b879-49c7-43bc"
+                      },
+                      {
+                        "name": "OC",
+                        "$text": "1",
+                        "typeId": "bef7-942a-1a23-59f8"
+                      },
+                      {
+                        "name": "InSv",
+                        "$text": "2+",
+                        "typeId": "55a7-5b54-c60d-11dc"
+                      },
+                      {
+                        "name": "Base",
+                        "$text": "25mm",
+                        "typeId": "nr-base-size"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           {
             "name": "Crusade",
             "id": "9d3a-3796-cd9f-f492",
