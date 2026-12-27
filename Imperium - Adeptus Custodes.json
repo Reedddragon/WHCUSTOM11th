@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 70,
+    "revision": 71,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -15150,6 +15150,70 @@
                 ]
               }
             ]
+          },
+          {
+            "field": "error",
+            "type": "add",
+            "value": "All models must be equipped with the same weapon",
+            "conditionGroups": [
+              {
+                "type": "and",
+                "conditions": [
+                  {
+                    "childId": "58c3-4e14-bc1a-318b",
+                    "childName": "Hurricane bolter",
+                    "field": "selections",
+                    "includeChildSelections": true,
+                    "scope": "unit-self",
+                    "shared": true,
+                    "type": "atLeast",
+                    "value": 1
+                  },
+                  {
+                    "childId": "eefa-d605-b03f-6d67",
+                    "childName": "Arachnus Volley Cannon",
+                    "field": "selections",
+                    "includeChildSelections": true,
+                    "scope": "unit-self",
+                    "shared": true,
+                    "type": "atLeast",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "error",
+            "type": "add",
+            "value": "All models must be equipped with the same weapon",
+            "conditionGroups": [
+              {
+                "type": "and",
+                "conditions": [
+                  {
+                    "childId": "1576-174e-e5d6-82ea",
+                    "childName": "Salvo launcher",
+                    "field": "selections",
+                    "includeChildSelections": true,
+                    "scope": "unit-self",
+                    "shared": true,
+                    "type": "atLeast",
+                    "value": 1
+                  },
+                  {
+                    "childId": "eefa-d605-b03f-6d67",
+                    "childName": "Arachnus Volley Cannon",
+                    "field": "selections",
+                    "includeChildSelections": true,
+                    "scope": "unit-self",
+                    "shared": true,
+                    "type": "atLeast",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
           }
         ],
         "profiles": [
@@ -15447,6 +15511,78 @@
                         "sortIndex": 1,
                         "targetId": "1576-174e-e5d6-82ea",
                         "type": "selectionEntry"
+                      }
+                    ],
+                    "selectionEntries": [
+                      {
+                        "name": "Arachnus Volley Cannon",
+                        "id": "eefa-d605-b03f-6d67",
+                        "hidden": false,
+                        "import": true,
+                        "sortIndex": 2,
+                        "type": "upgrade",
+                        "infoLinks": [
+                          {
+                            "name": "Devastating Wounds",
+                            "id": "eb34-62a5-9eb2-739e",
+                            "hidden": false,
+                            "targetId": "be1e-ac8e-1e2c-3528",
+                            "type": "rule"
+                          },
+                          {
+                            "name": "Sustained Hits",
+                            "id": "28dc-79fb-50cc-30b8",
+                            "hidden": false,
+                            "targetId": "1897-c22c-9597-12b1",
+                            "type": "rule"
+                          }
+                        ],
+                        "profiles": [
+                          {
+                            "name": "Arachnus Volley Cannon",
+                            "id": "5350-9e09-52ce-7a0a",
+                            "hidden": false,
+                            "typeId": "f77d-b953-8fa4-b762",
+                            "typeName": "Ranged Weapons",
+                            "characteristics": [
+                              {
+                                "name": "Range",
+                                "$text": "24\"",
+                                "typeId": "9896-9419-16a1-92fc"
+                              },
+                              {
+                                "name": "A",
+                                "$text": "8",
+                                "typeId": "3bb-c35f-f54-fb08"
+                              },
+                              {
+                                "name": "BS",
+                                "$text": "2+",
+                                "typeId": "94d-8a98-cf90-183e"
+                              },
+                              {
+                                "name": "S",
+                                "$text": "5",
+                                "typeId": "2229-f494-25db-c5d3"
+                              },
+                              {
+                                "name": "AP",
+                                "$text": "-1",
+                                "typeId": "9ead-8a10-520-de15"
+                              },
+                              {
+                                "name": "D",
+                                "$text": "1",
+                                "typeId": "a354-c1c8-a745-f9e3"
+                              },
+                              {
+                                "name": "Keywords",
+                                "$text": "Devastating Wounds, Sustained Hits 1",
+                                "typeId": "7f1b-8591-2fcf-d01c"
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   }
@@ -18593,92 +18729,22 @@
                           },
                           {
                             "name": "S",
-                            "$text": "10",
+                            "$text": "12",
                             "typeId": "2229-f494-25db-c5d3"
                           },
                           {
                             "name": "AP",
-                            "$text": "-3",
+                            "$text": "-4",
                             "typeId": "9ead-8a10-520-de15"
                           },
                           {
                             "name": "D",
-                            "$text": "D3+2",
+                            "$text": "D3+3",
                             "typeId": "a354-c1c8-a745-f9e3"
                           },
                           {
                             "name": "Keywords",
                             "$text": "Twin-linked",
-                            "typeId": "7f1b-8591-2fcf-d01c"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Arachnus Volley Cannon",
-                    "id": "eefa-d605-b03f-6d67",
-                    "hidden": false,
-                    "import": true,
-                    "sortIndex": 2,
-                    "type": "upgrade",
-                    "infoLinks": [
-                      {
-                        "name": "Devastating Wounds",
-                        "id": "eb34-62a5-9eb2-739e",
-                        "hidden": false,
-                        "targetId": "be1e-ac8e-1e2c-3528",
-                        "type": "rule"
-                      },
-                      {
-                        "name": "Sustained Hits",
-                        "id": "28dc-79fb-50cc-30b8",
-                        "hidden": false,
-                        "targetId": "1897-c22c-9597-12b1",
-                        "type": "rule"
-                      }
-                    ],
-                    "profiles": [
-                      {
-                        "name": "Arachnus Volley Cannon",
-                        "id": "5350-9e09-52ce-7a0a",
-                        "hidden": false,
-                        "typeId": "f77d-b953-8fa4-b762",
-                        "typeName": "Ranged Weapons",
-                        "characteristics": [
-                          {
-                            "name": "Range",
-                            "$text": "24\"",
-                            "typeId": "9896-9419-16a1-92fc"
-                          },
-                          {
-                            "name": "A",
-                            "$text": "8",
-                            "typeId": "3bb-c35f-f54-fb08"
-                          },
-                          {
-                            "name": "BS",
-                            "$text": "2+",
-                            "typeId": "94d-8a98-cf90-183e"
-                          },
-                          {
-                            "name": "S",
-                            "$text": "5",
-                            "typeId": "2229-f494-25db-c5d3"
-                          },
-                          {
-                            "name": "AP",
-                            "$text": "-1",
-                            "typeId": "9ead-8a10-520-de15"
-                          },
-                          {
-                            "name": "D",
-                            "$text": "1",
-                            "typeId": "a354-c1c8-a745-f9e3"
-                          },
-                          {
-                            "name": "Keywords",
-                            "$text": "Devastating Wounds, Sustained Hits 1",
                             "typeId": "7f1b-8591-2fcf-d01c"
                           }
                         ]
@@ -32200,7 +32266,7 @@
               },
               {
                 "name": "A",
-                "$text": "2",
+                "$text": "4",
                 "typeId": "3bb-c35f-f54-fb08"
               },
               {
@@ -32210,7 +32276,7 @@
               },
               {
                 "name": "S",
-                "$text": "10",
+                "$text": "6",
                 "typeId": "2229-f494-25db-c5d3"
               },
               {
@@ -32220,12 +32286,12 @@
               },
               {
                 "name": "D",
-                "$text": "D3+2",
+                "$text": "2",
                 "typeId": "a354-c1c8-a745-f9e3"
               },
               {
                 "name": "Keywords",
-                "$text": "\n",
+                "$text": "Blast 1",
                 "typeId": "7f1b-8591-2fcf-d01c"
               }
             ]
@@ -32255,6 +32321,15 @@
                 "type": "selectionEntryGroup"
               }
             ]
+          }
+        ],
+        "infoLinks": [
+          {
+            "name": "Blast",
+            "id": "a99e-382c-f690-0001",
+            "hidden": false,
+            "targetId": "6c1f-1cf7-ff25-c99e",
+            "type": "rule"
           }
         ]
       },
@@ -32312,7 +32387,7 @@
               },
               {
                 "name": "A",
-                "$text": "3",
+                "$text": "6",
                 "typeId": "3bb-c35f-f54-fb08"
               },
               {
@@ -32332,7 +32407,7 @@
               },
               {
                 "name": "D",
-                "$text": "2",
+                "$text": "1",
                 "typeId": "a354-c1c8-a745-f9e3"
               },
               {
@@ -47706,7 +47781,7 @@
                           },
                           {
                             "name": "A",
-                            "$text": "3",
+                            "$text": "6",
                             "typeId": "3bb-c35f-f54-fb08"
                           },
                           {
@@ -47726,7 +47801,7 @@
                           },
                           {
                             "name": "D",
-                            "$text": "2",
+                            "$text": "1",
                             "typeId": "a354-c1c8-a745-f9e3"
                           },
                           {
@@ -47774,7 +47849,15 @@
                         "type": "selectionEntryGroup"
                       }
                     ],
-                    "infoLinks": [],
+                    "infoLinks": [
+                      {
+                        "name": "Blast",
+                        "id": "a99e-382c-f690-0002",
+                        "hidden": false,
+                        "targetId": "6c1f-1cf7-ff25-c99e",
+                        "type": "rule"
+                      }
+                    ],
                     "modifiers": [
                       {
                         "field": "hidden",
@@ -47808,7 +47891,7 @@
                           },
                           {
                             "name": "A",
-                            "$text": "2",
+                            "$text": "4",
                             "typeId": "3bb-c35f-f54-fb08"
                           },
                           {
@@ -47818,7 +47901,7 @@
                           },
                           {
                             "name": "S",
-                            "$text": "10",
+                            "$text": "6",
                             "typeId": "2229-f494-25db-c5d3"
                           },
                           {
@@ -47828,12 +47911,12 @@
                           },
                           {
                             "name": "D",
-                            "$text": "D3+2",
+                            "$text": "2",
                             "typeId": "a354-c1c8-a745-f9e3"
                           },
                           {
                             "name": "Keywords",
-                            "$text": "",
+                            "$text": "Blast 1",
                             "typeId": "7f1b-8591-2fcf-d01c"
                           }
                         ]
