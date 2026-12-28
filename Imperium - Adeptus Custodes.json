@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 85,
+    "revision": 86,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -828,7 +828,7 @@
               },
               {
                 "name": "Effect",
-                "$text": "When your unit makes a **normal/advance/fall-back move**, your unit can move through all types of model.",
+                "$text": "When your unit makes a **normal/advance/fall-back move**, your unit can move through all types of model and terrain features.",
                 "typeId": "4fec-69c5-da3b-7ffa"
               }
             ]
@@ -852,7 +852,7 @@
               },
               {
                 "name": "Effect",
-                "$text": "Until the end of the turn:\n- This unit can start actions even while **Engaged** or **Battle-shocked**. This expressly overrides those restrictions on starting actions; it does not end Battle-shock or restore control of objectives.\n- Starting an action does not prevent this unit from remaining eligible to shoot.\n- Add 1 to the Objective Control characteristic of each model in this unit (this does not replace an OC of '-' due to Battle-shock).",
+                "$text": "Until the end of the turn:\n- This unit can start actions even while **Engaged** or **Battle-shocked**. This expressly overrides those restrictions on starting actions; it does not end Battle-shock or restore control of objectives.\n- Starting an action does not prevent this unit from remaining eligible to shoot.\n- **Objective Secured:** At the end of your Command phase, secure one objective marker controlled by your unit.",
                 "typeId": "4fec-69c5-da3b-7ffa"
               }
             ]
