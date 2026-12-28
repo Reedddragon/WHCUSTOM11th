@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 86,
+    "revision": 87,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -6571,7 +6571,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "When an enemy unit (excluding MONSTERS/VEHICLES) **engaged** with this unit makes a **fall-back move**, that enemy unit must use the **desperate escape mode**. If that enemy unit is **battle-shocked**, -1 from those **hazard rolls**.",
+                "$text": "Engaged enemy units (excluding MONSTERS and VEHICLES) must use the **desperate escape mode** when making a **fall-back move** from this unit. If that enemy unit is **battle-shocked**, subtract 1 from those **hazard rolls**.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -7815,7 +7815,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "Each time a model in this unit makes a ranged attack that targets a PSYKER unit, that attack has the [PRECISION] and [DEVASTATING WOUNDS] abilities.",
+                "$text": "Ranged attacks made by models in this unit against PSYKER units have [PRECISION] and [DEVASTATING WOUNDS].",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -7830,7 +7830,7 @@
               {
                 "name": "Description",
                 "typeId": "9b8f-694b-e5e-b573",
-                "$text": "If you control an objective marker at the end of your Command phase and this unit is within range of that objective marker, that objective marker remains under your control, even if you have no models within range of it, until your opponent controls it at the start or end of any turn."
+                "$text": "At the end of your Command phase, secure each objective marker you control within range of this unit."
               }
             ]
           }
@@ -16166,7 +16166,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "Melee attacks that target this unit have -1 to **hit rolls**.",
+                "$text": "Melee attacks that target this unit suffer -1 to **hit rolls**.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -16915,7 +16915,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "In your Shooting phase, after this unit has shot, select one enemy unit that was hit by one or more of those attacks. That unit must take a Battle-shock test.",
+                "$text": "In your Shooting phase, after this unit shoots, select one enemy unit hit by one or more of those attacks. It must take a Battle-shock test.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -16930,7 +16930,7 @@
               {
                 "name": "Description",
                 "typeId": "9b8f-694b-e5e-b573",
-                "$text": "Enemy units that are set up on the battlefield from Reserves cannot be set up within 12\" of this unit."
+                "$text": "Enemy units making Ingress moves cannot be set up within 12\" of this unit."
               }
             ]
           }
