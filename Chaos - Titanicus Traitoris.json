@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 2,
+    "revision": 3,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -15,6 +15,72 @@
       {"name": "Chaos - Chaos Knights Library", "id": "ba56-2301-e237-f162", "importRootEntries": true, "targetId": "8106-aad2-918a-9ac", "type": "catalogue"}
     ],
     "entryLinks": [
+      {
+        "name": "Warmaster Titan",
+        "id": "ac71-f90e-0182-c725",
+        "hidden": false,
+        "import": true,
+        "targetId": "ac71-f90e-0002-c725",
+        "type": "selectionEntry",
+        "categoryLinks": [
+          {
+            "name": "Faction: Titanicus Traitoris",
+            "id": "ac71-f90e-0183-c725",
+            "primary": false,
+            "targetId": "fe43-3689-1f33-b408"
+          },
+          {
+            "name": "Chaos",
+            "id": "ac71-f90e-0184-c725",
+            "primary": false,
+            "targetId": "4c00-2578-faf5-6918"
+          }
+        ],
+        "entryLinks": [
+          {
+            "name": "Warlord",
+            "id": "ac71-f90e-0185-c725",
+            "hidden": false,
+            "import": true,
+            "sortIndex": 2,
+            "targetId": "581a-c238-bcf5-7e22",
+            "type": "selectionEntry"
+          }
+        ]
+      },
+      {
+        "name": "Warmaster Iconoclast Titan",
+        "id": "ac71-f90e-0186-c725",
+        "hidden": false,
+        "import": true,
+        "targetId": "ac71-f90e-00b2-c725",
+        "type": "selectionEntry",
+        "categoryLinks": [
+          {
+            "name": "Faction: Titanicus Traitoris",
+            "id": "ac71-f90e-0187-c725",
+            "primary": false,
+            "targetId": "fe43-3689-1f33-b408"
+          },
+          {
+            "name": "Chaos",
+            "id": "ac71-f90e-0188-c725",
+            "primary": false,
+            "targetId": "4c00-2578-faf5-6918"
+          }
+        ],
+        "entryLinks": [
+          {
+            "name": "Warlord",
+            "id": "ac71-f90e-0189-c725",
+            "hidden": false,
+            "import": true,
+            "sortIndex": 2,
+            "targetId": "581a-c238-bcf5-7e22",
+            "type": "selectionEntry"
+          }
+        ]
+      },
       {
         "name": "Reaver Titan",
         "id": "f1e5-9e28-9096-27be",
