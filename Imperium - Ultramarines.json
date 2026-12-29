@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 10,
+    "revision": 11,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -4447,6 +4447,16 @@
                     "sortIndex": 7,
                     "type": "instanceOf",
                     "value": 1
+                  },
+                  {
+                    "childId": "22cb-9e28-8b9f-bbdf",
+                    "childName": "Victrix Honour Guard",
+                    "field": "selections",
+                    "scope": "self",
+                    "shared": true,
+                    "sortIndex": 8,
+                    "type": "instanceOf",
+                    "value": 1
                   }
                 ]
               }
@@ -4572,7 +4582,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "This model can be attached to the following units: \nASSAULT INTERCESSOR SQUAD, BLADEGUARD VETERAN SQUAD, HELLBLASTER SQUAD, INFERNUS SQUAD, INTERCESSOR SQUAD, STERNGUARD VETERAN SQUAD, VANGUARD VETERAN SQUAD",
+                "$text": "This model can be attached to the following units: \nASSAULT INTERCESSOR SQUAD, BLADEGUARD VETERAN SQUAD, HELLBLASTER SQUAD, INFERNUS SQUAD, INTERCESSOR SQUAD, STERNGUARD VETERAN SQUAD, VANGUARD VETERAN SQUAD, VICTRIX HONOUR GUARD",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -4740,6 +4750,16 @@
                     "sortIndex": 5,
                     "type": "instanceOf",
                     "value": 1
+                  },
+                  {
+                    "childId": "22cb-9e28-8b9f-bbdf",
+                    "childName": "Victrix Honour Guard",
+                    "field": "selections",
+                    "scope": "self",
+                    "shared": true,
+                    "sortIndex": 6,
+                    "type": "instanceOf",
+                    "value": 1
                   }
                 ]
               }
@@ -4809,7 +4829,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "This model can be attached to the following units: ASSAULT INTERCESSOR SQUAD, BLADEGUARD VETERAN SQUAD, INTERCESSOR SQUAD, STERNGUARD VETERAN SQUAD, VANGUARD VETERAN SQUAD",
+                "$text": "This model can be attached to the following units: ASSAULT INTERCESSOR SQUAD, BLADEGUARD VETERAN SQUAD, INTERCESSOR SQUAD, STERNGUARD VETERAN SQUAD, VANGUARD VETERAN SQUAD, VICTRIX HONOUR GUARD",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
