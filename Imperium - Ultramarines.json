@@ -2109,7 +2109,7 @@
       {
         "name": "Uriel Ventris",
         "id": "169a-7229-ea50-1c4f",
-        "hidden": true,
+        "hidden": false,
         "import": true,
         "type": "model",
         "associations": [
