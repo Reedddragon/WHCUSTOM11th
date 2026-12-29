@@ -6,7 +6,7 @@
     "gameSystemId": "sys-352e-adc2-7639-d610",
     "gameSystemRevision": 1,
     "library": false,
-    "revision": 11,
+    "revision": 12,
     "type": "catalogue",
     "xmlns": "http://www.battlescribe.net/schema/catalogueSchema",
     "catalogueLinks": [
@@ -2228,7 +2228,8 @@
         ],
         "infoLinks": [
           {"name": "Leader", "id": "5e12-82ba-1e40-709", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
-          {"name": "Combat Doctrines", "id": "eab4-1a23-d8ef-95d3", "hidden": false, "targetId": "3b76-4053-ece9-6e7d", "type": "rule"}
+          {"name": "Combat Doctrines", "id": "eab4-1a23-d8ef-95d3", "hidden": false, "targetId": "3b76-4053-ece9-6e7d", "type": "rule"},
+          {"name": "Transhuman Strategist", "id": "b65d-9f12-d4b1-7a31", "hidden": false, "targetId": "c6cc-c38c-dfe6-dbb8", "type": "rule"}
         ],
         "profiles": [
           {
@@ -2239,7 +2240,7 @@
             "typeName": "Unit",
             "characteristics": [
               {"name": "M", "$text": "6\"", "typeId": "e703-ecb6-5ce7-aec1"},
-              {"name": "T", "$text": "4", "typeId": "d29d-cf75-fc2d-34a4"},
+              {"name": "T", "$text": "5", "typeId": "d29d-cf75-fc2d-34a4"},
               {"name": "Sv", "$text": "3+", "typeId": "450-a17e-9d5e-29da"},
               {"name": "W", "$text": "5", "typeId": "750a-a2ec-90d3-21fe"},
               {"name": "LD", "$text": "6+", "typeId": "58d2-b879-49c7-43bc"},
@@ -2257,7 +2258,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "Each time your opponent targets a unit from their army with a  stratagem, if that unit is within 12\" of this model, increase the cost of that use of that Stratagem by 1CP (this is not cumulative with any other rules that would increase the CP cost of that Stratagem).",
+                "$text": "Each time your opponent targets a unit from their army with a Stratagem, if that unit is within 12\" of this model, increase the CP cost of that use of the Stratagem by 1. This is not cumulative with any other rules that increase the CP cost of that Stratagem.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -2271,7 +2272,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "During the Declare Battle Formations step, if your army includes this model, select one Phobos, Gravis, or Tacticus Adeptus Astartes Infantry unit from your army.  That unit gains the Deep Strike ability.",
+                "$text": "During the Declare Battle Formations step, if your army includes this model, select one friendly ADEPTUS ASTARTES INFANTRY unit with the PHOBOS, GRAVIS or TACTICUS keyword. That unit gains the Deep Strike ability.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -2313,10 +2314,10 @@
                   {"name": "Range", "$text": "24\"", "typeId": "9896-9419-16a1-92fc"},
                   {"name": "A", "$text": "2", "typeId": "3bb-c35f-f54-fb08"},
                   {"name": "BS", "$text": "2+", "typeId": "94d-8a98-cf90-183e"},
-                  {"name": "S", "$text": "4", "typeId": "2229-f494-25db-c5d3"},
+                  {"name": "S", "$text": "5", "typeId": "2229-f494-25db-c5d3"},
                   {"name": "AP", "$text": "-1", "typeId": "9ead-8a10-520-de15"},
                   {"name": "D", "$text": "2", "typeId": "a354-c1c8-a745-f9e3"},
-                  {"name": "Keywords", "typeId": "7f1b-8591-2fcf-d01c"}
+                  {"name": "Keywords", "$text": "Assault, Heavy, Rapid Fire 1", "typeId": "7f1b-8591-2fcf-d01c"}
                 ]
               }
             ]
@@ -2344,7 +2345,7 @@
                   {"name": "A", "$text": "6", "typeId": "2337-daa1-6682-b110"},
                   {"name": "WS", "$text": "2+", "typeId": "95d1-95f-45b4-11d6"},
                   {"name": "S", "$text": "6", "typeId": "ab33-d393-96ce-ccba"},
-                  {"name": "AP", "$text": "-2", "typeId": "41a0-1301-112a-e2f2"},
+                  {"name": "AP", "$text": "-3", "typeId": "41a0-1301-112a-e2f2"},
                   {"name": "D", "$text": "2", "typeId": "3254-9fe6-d824-513e"},
                   {"name": "Keywords", "$text": "Sustained Hits 1", "typeId": "893f-9000-ccf7-648e"}
                 ]
